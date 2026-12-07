@@ -1,0 +1,575 @@
+{
+ "schemaVersion": 1,
+ "id": "system-design",
+ "hero": "queen",
+ "bonus": true,
+ "title": "System Design",
+ "short": "SYS DESIGN",
+ "color": "neonPurple",
+ "icon": "square.stack.3d.up.fill",
+ "deadline": {
+  "week": 6,
+  "label": "Bonus line: 18 quests, play on 3-hour days"
+ },
+ "doneDefinition": [
+  "18 quests cleared",
+  "6 Hello Interview problems talked through out loud"
+ ],
+ "notes": [
+  "Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party."
+ ],
+ "sources": [
+  {
+   "title": "Hello Interview (your subscription)",
+   "url": "https://www.hellointerview.com"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-01",
+      "title": "The interview framework",
+      "depth": "deep",
+      "outcome": "Run a 45-minute design with a fixed structure.",
+      "keyPoints": [
+       "Requirements (functional + non-functional) -> core entities -> API -> high-level design -> deep dives.",
+       "Write numbers down: users, QPS, storage, latency target.",
+       "Drive the session; check in at each step."
+      ],
+      "terms": [
+       "functional requirement",
+       "non-functional requirement",
+       "core entity",
+       "deep dive"
+      ],
+      "build": "Free: do one Hello Interview guided problem and time each step.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain the interview framework as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-02",
+      "title": "Back-of-envelope estimation",
+      "depth": "deep",
+      "outcome": "Estimate QPS, storage and bandwidth in under 3 minutes.",
+      "keyPoints": [
+       "DAU x actions per day / 86,400 = average QPS; peak is 2-10x.",
+       "Storage = items x size x retention.",
+       "Round aggressively: the order of magnitude decides the design."
+      ],
+      "terms": [
+       "QPS",
+       "peak load",
+       "order of magnitude",
+       "retention"
+      ],
+      "build": "Free: estimate for 3 apps you use daily.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain back-of-envelope estimation as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-03",
+      "title": "Building blocks map",
+      "depth": "deep",
+      "outcome": "Know when to reach for each core component.",
+      "keyPoints": [
+       "Load balancer, cache, CDN, queue, relational DB, key-value store, blob storage, search index.",
+       "Each block solves one bottleneck: latency, throughput, durability or decoupling.",
+       "Add a block only to fix a named problem."
+      ],
+      "terms": [
+       "load balancer",
+       "CDN",
+       "blob storage",
+       "search index"
+      ],
+      "build": "Free: one-page cheat sheet: block -> problem it solves -> cost.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain building blocks map as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-04",
+      "title": "Choosing a database and modeling data",
+      "depth": "deep",
+      "outcome": "Pick SQL vs NoSQL from access patterns.",
+      "keyPoints": [
+       "Start from queries, not entities.",
+       "Relational for joins and transactions; key-value/wide-column for scale and simple access.",
+       "Denormalize deliberately and say why."
+      ],
+      "terms": [
+       "access pattern",
+       "denormalization",
+       "secondary index"
+      ],
+      "build": "Free: model a booking system twice (SQL and DynamoDB-style) and compare.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain choosing a database and modeling data as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-05",
+      "title": "Sharding and consistent hashing",
+      "depth": "deep",
+      "outcome": "Partition data without hot spots.",
+      "keyPoints": [
+       "Shard key choice decides balance and query cost.",
+       "Consistent hashing moves few keys when nodes change.",
+       "Hot keys need special handling (splitting, caching)."
+      ],
+      "terms": [
+       "shard key",
+       "consistent hashing",
+       "hot partition",
+       "rebalancing"
+      ],
+      "build": "Free: simulate consistent hashing with 3 to 4 nodes in a 40-line script.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain sharding and consistent hashing as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-06",
+      "title": "Replication and leader election",
+      "depth": "deep",
+      "outcome": "Explain leader-follower, multi-leader and quorums.",
+      "keyPoints": [
+       "Leader-follower: simple, read scaling, failover needed.",
+       "Quorums (R + W > N) give tunable consistency.",
+       "Leader election uses consensus (Raft) or a coordination service."
+      ],
+      "terms": [
+       "replication lag",
+       "quorum",
+       "failover",
+       "Raft"
+      ],
+      "build": "Free: draw what happens to writes during a leader failover.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain replication and leader election as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-07",
+      "title": "Caching at scale",
+      "depth": "deep",
+      "outcome": "Place caches and handle invalidation in a design.",
+      "keyPoints": [
+       "Client, CDN, app cache, DB cache: each layer has a cost.",
+       "Pick cache-aside vs write-through by read/write ratio.",
+       "Protect against stampedes: request coalescing, jittered TTLs."
+      ],
+      "terms": [
+       "cache hit ratio",
+       "request coalescing",
+       "eviction policy"
+      ],
+      "build": "Free: add caching to your URL shortener design and estimate hit ratio.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain caching at scale as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-08",
+      "title": "Async processing with queues",
+      "depth": "deep",
+      "outcome": "Move slow work off the request path.",
+      "keyPoints": [
+       "Accept fast, process later, notify when done.",
+       "Queues absorb spikes; workers scale independently.",
+       "Design for retries, DLQs and idempotent consumers."
+      ],
+      "terms": [
+       "work queue",
+       "fan-out",
+       "dead-letter queue",
+       "at-least-once"
+      ],
+      "build": "Free: design an image-processing pipeline with a queue.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain async processing with queues as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-09",
+      "title": "Real-time updates",
+      "depth": "deep",
+      "outcome": "Choose polling, long polling, SSE or WebSockets.",
+      "keyPoints": [
+       "Polling is simple; WebSockets are bidirectional and stateful.",
+       "SSE fits server-to-client streams.",
+       "Stateful connections need sticky routing or a pub/sub layer."
+      ],
+      "terms": [
+       "long polling",
+       "Server-Sent Events",
+       "WebSocket",
+       "pub/sub"
+      ],
+      "build": "Free: compare the 4 options in a table for a live order-status page.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain real-time updates as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-10",
+      "title": "Design a URL shortener",
+      "depth": "deep",
+      "outcome": "Complete design incl. ID generation and redirects at scale.",
+      "keyPoints": [
+       "Short code: counter + base62 or hash with collision checks.",
+       "Reads dominate: cache and CDN the redirect.",
+       "Analytics go async."
+      ],
+      "terms": [
+       "base62",
+       "collision",
+       "301 vs 302",
+       "read-heavy"
+      ],
+      "build": "Free: Hello Interview problem, recorded talk-through.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain design a url shortener as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-11",
+      "title": "Design a distributed rate limiter",
+      "depth": "deep",
+      "outcome": "Limit per user across many servers.",
+      "keyPoints": [
+       "Token bucket or sliding window in a shared fast store.",
+       "Atomic operations (Lua/INCR) avoid races.",
+       "Fail open or closed: decide and justify."
+      ],
+      "terms": [
+       "sliding window",
+       "atomic increment",
+       "fail open"
+      ],
+      "build": "Free: draw it and write the Redis operations.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain design a distributed rate limiter as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-12",
+      "title": "Design a notification system",
+      "depth": "deep",
+      "outcome": "Send push, email and SMS reliably at scale.",
+      "keyPoints": [
+       "Ingest -> preferences -> per-channel queues -> providers.",
+       "Deduplicate and rate-limit per user.",
+       "Track delivery status; retries with backoff."
+      ],
+      "terms": [
+       "fan-out",
+       "provider",
+       "delivery status",
+       "deduplication"
+      ],
+      "build": "Free: full design doc, one page.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain design a notification system as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-13",
+      "title": "Design a news feed",
+      "depth": "deep",
+      "outcome": "Choose fan-out on write vs read.",
+      "keyPoints": [
+       "Fan-out on write: fast reads, expensive for celebrities.",
+       "Hybrid: push for most, pull for high-follower accounts.",
+       "Feed ranking can be a separate service."
+      ],
+      "terms": [
+       "fan-out on write",
+       "fan-out on read",
+       "hybrid feed",
+       "timeline"
+      ],
+      "build": "Free: Hello Interview feed problem.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain design a news feed as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-14",
+      "title": "Design a chat app",
+      "depth": "deep",
+      "outcome": "Deliver 1:1 and group messages in order.",
+      "keyPoints": [
+       "Persistent connections via a gateway; route by user.",
+       "Per-conversation ordering with sequence numbers.",
+       "Offline delivery from storage; receipts as events."
+      ],
+      "terms": [
+       "connection gateway",
+       "sequence number",
+       "delivery receipt"
+      ],
+      "build": "Free: recorded 30-minute talk-through.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain design a chat app as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-15",
+      "title": "Design a ticket booking system",
+      "depth": "deep",
+      "outcome": "Handle contention for limited seats.",
+      "keyPoints": [
+       "Reserve with a time-limited hold, then confirm on payment.",
+       "Use locks or conditional writes to avoid double booking.",
+       "Virtual waiting room for spikes."
+      ],
+      "terms": [
+       "reservation hold",
+       "optimistic locking",
+       "double booking",
+       "waiting room"
+      ],
+      "build": "Free: Hello Interview Ticketmaster problem.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain design a ticket booking system as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "System Design",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sd-16",
+      "title": "Design ride matching",
+      "depth": "deep",
+      "outcome": "Find nearby drivers fast.",
+      "keyPoints": [
+       "Geospatial indexing: geohash, quadtree or S2 cells.",
+       "Driver locations are high-write, short-lived data.",
+       "Matching needs locks to avoid double assignment."
+      ],
+      "terms": [
+       "geohash",
+       "quadtree",
+       "location update rate"
+      ],
+      "build": "Free: Hello Interview Uber problem.",
+      "learn": [
+       {
+        "title": "Hello Interview (your subscription)",
+        "url": "https://www.hellointerview.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain design ride matching as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sd-17",
+      "title": "Design a payment system",
+      "depth": "deep",
+      "outcome": "Move money correctly with retries and audits.",
+      "keyPoints": [
+       "Idempotency keys on every external call.",
+       "Double-entry ledger as the source of truth.",
+       "Reconciliation with provider reports catches drift."
+      ],
+      "terms": [
+       "idempotency key",
+       "double-entry ledger",
+       "reconciliation"
+      ],
+      "build": "Free: draw the payment state machine with failure states.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain design a payment system as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sd-18",
+      "title": "Design an order fulfillment pipeline (generic)",
+      "depth": "deep",
+      "outcome": "Design order -> verify -> pick -> ship with clear states.",
+      "keyPoints": [
+       "Explicit order state machine with allowed transitions.",
+       "Each step async with retries and compensation.",
+       "Observability per order: where is it stuck and why."
+      ],
+      "terms": [
+       "state machine",
+       "compensation",
+       "SLA",
+       "stuck order"
+      ],
+      "build": "Free: generic e-commerce version only, no employer or client details.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain design an order fulfillment pipeline (generic) as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Design",
+      "minutes": 90
+     }
+    }
+   ]
+  }
+ ]
+}

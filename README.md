@@ -6,6 +6,8 @@ Retro-arcade iPhone app for a 6-month plan across 5 goals: Claude Certified Arch
 - Each quest: **LEARN** (outcome, key points, terms, links) → **TEST** (quiz) → **EXPLAIN** (60 s out loud, scored) → **BUILD** (zero-budget practical) → **XP**.
 - Scoring and quiz generation run **on-device** with Apple Intelligence (iOS 26+); falls back to simple matching otherwise.
 - Glossary of every term, lit up when you use it correctly.
+- **Your party:** each goal is a pixel hero (knight = AWS, bishop = Claude, pawn = future-proofing, bard = comms, king = money, queen = system design, rook = system architecture). Clear quests for coins, XP, rank-ups and chests; miss a scheduled quest and the hero gets hurt until you make it up.
+- **Bonus quest lines** for 3-hour days: System Design (18) and System Architecture (16).
 
 ## Run it
 

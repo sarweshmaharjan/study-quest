@@ -21,6 +21,11 @@ struct SessionView: View {
     @State private var scoring = false
     @State private var buildDone = false
     @State private var earnedXP = 0
+    @State private var gainedXP = 0
+    @State private var pendingEvents: [GameFX.Event] = []
+    @State private var reaction: HeroReaction = .none
+    @State private var reactionStart: Date = .distantPast
+    @State private var heroLine = "LET'S GO!"
 
     enum Stage: Int, CaseIterable {
         case learn, test, explain, build, result
@@ -38,6 +43,7 @@ struct SessionView: View {
         NavigationStack {
             RetroScreen {
                 stageBar
+                heroBar
                 switch stage {
                 case .learn: learnStage
                 case .test: testStage
@@ -68,6 +74,29 @@ struct SessionView: View {
                     .background(s == stage ? color : Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
             }
         }
+    }
+
+    private var heroBar: some View {
+        HStack(spacing: 12) {
+            HeroSprite(rows: PixelArt.hero(goal.hero), pixel: 4, reaction: reaction, reactionStart: reactionStart)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(PixelArt.heroTitle(goal.hero))
+                    .font(.caption2.weight(.black))
+                    .foregroundStyle(color)
+                Text(heroLine)
+                    .font(.subheadline.weight(.black))
+                    .foregroundStyle(reaction == .hit ? Theme.neonRed : .white)
+                    .lineLimit(2)
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 4)
+    }
+
+    private func react(_ r: HeroReaction, _ line: String) {
+        reaction = r
+        reactionStart = .now
+        heroLine = line
     }
 
     private func go(_ next: Stage) {
@@ -144,7 +173,14 @@ struct SessionView: View {
                     guard picked == nil else { return }
                     picked = i
                     answered += 1
-                    if i == q.answer { correct += 1; Haptics.success() } else { Haptics.warning() }
+                    if i == q.answer {
+                        correct += 1
+                        Haptics.success()
+                        react(.cheer, ["NICE HIT! +5 XP", "CRITICAL HIT!", "BULLSEYE!"][correct % 3])
+                    } else {
+                        Haptics.warning()
+                        react(.hit, "OUCH! READ THE WHY.")
+                    }
                 } label: {
                     Text(choice)
                         .font(.subheadline.weight(.bold))
@@ -215,6 +251,14 @@ struct SessionView: View {
             if let r = result {
                 scorePanel(r)
                 RetroPrimaryButton(title: "Next: build", color: color) { go(.build) }
+                Button {
+                    result = nil
+                    recorder.transcript = ""
+                    react(.none, "AGAIN! POINT FIRST.")
+                } label: {
+                    Text("↻ RETRY EXPLANATION").font(.caption.weight(.black)).foregroundStyle(Theme.neonCyan)
+                }
+                .buttonStyle(.plain)
             } else {
                 RetroPrimaryButton(title: scoring ? "Scoring…" : "Score me", color: Theme.neonGreen,
                                    enabled: !scoring && recorder.transcript.split(separator: " ").count >= 5) {
@@ -224,7 +268,13 @@ struct SessionView: View {
                         let r = await Scorer.score(topic: topic, transcript: recorder.transcript)
                         result = r
                         scoring = false
-                        if r.total >= 7 { Haptics.success() } else { Haptics.warning() }
+                        if r.total >= 7 {
+                            Haptics.success()
+                            react(.cheer, r.total >= 9 ? "LEGENDARY EXPLAIN!" : "STRONG EXPLAIN!")
+                        } else {
+                            Haptics.warning()
+                            react(.hit, r.total >= 5 ? "ALMOST. FIX THE TIP AND RETRY." : "TOO WEAK. TRY AGAIN!")
+                        }
                     }
                 }
                 Text(Scorer.aiAvailable ? "Scored on-device with Apple Intelligence." : "Scored with simple matching (Apple Intelligence not available).")
@@ -287,9 +337,13 @@ struct SessionView: View {
         let score = result?.total ?? 0
         earnedXP = XP.award(quizCorrect: correct, explainScore: score, buildDone: buildDone)
         let id = topic.id
-        let existing = try? context.fetch(FetchDescriptor<TopicProgress>(predicate: #Predicate { $0.topicID == id })).first
+        let before = (try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []
+        let xpBefore = before.reduce(0) { $0 + $1.xp }
+        let existing = before.first { $0.topicID == id }
         let p = existing ?? TopicProgress(topicID: topic.id, goalID: goal.id)
         if existing == nil { context.insert(p) }
+        let wasDone = p.isDone
+        let oldBest = p.xp
         p.attempts += 1
         // Keep the best run; never lower XP.
         if earnedXP >= p.xp {
@@ -309,7 +363,24 @@ struct SessionView: View {
         p.buildDone = p.buildDone || buildDone
         if p.completedAt == nil { p.completedAt = .now }
         try? context.save()
+        gainedXP = max(0, p.xp - oldBest)
+
+        // Queue the celebration for when the session closes.
+        let xpAfter = xpBefore + gainedXP
+        let perfect = (answered > 0 && correct == answered) && score >= 9
+        var events: [GameFX.Event] = [.cleared(hero: goal.hero, title: topic.title, xp: gainedXP, perfect: perfect)]
+        let rankBefore = XP.rank(for: xpBefore).name
+        let rankAfter = XP.rank(for: xpAfter).name
+        if rankAfter != rankBefore { events.append(.rankUp(name: rankAfter)) }
+        if !wasDone {
+            let doneIDs = Set(((try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []).filter(\.isDone).map(\.topicID))
+            if goal.allTopics.allSatisfy({ doneIDs.contains($0.id) }) {
+                events.append(.goalComplete(hero: goal.hero, title: goal.title))
+            }
+        }
+        pendingEvents = events
         Haptics.success()
+        react(.cheer, "QUEST CLEARED!")
         go(.result)
     }
 
@@ -317,11 +388,19 @@ struct SessionView: View {
         Group {
             RetroHeader(title: "QUEST CLEARED", subtitle: topic.title.uppercased(), color: Theme.neonGreen)
             RetroSection("Loot", icon: "star.fill", color: Theme.neonYellow) {
-                Text("+\(earnedXP) XP").font(.largeTitle.weight(.black)).foregroundStyle(Theme.neonYellow)
+                Text("+\(gainedXP) XP").font(.largeTitle.weight(.black)).foregroundStyle(Theme.neonYellow)
+                if gainedXP < earnedXP {
+                    Text("THIS RUN: \(earnedXP) XP · BEST RUN KEPT")
+                        .font(.caption2.weight(.black)).foregroundStyle(.white.opacity(0.6))
+                }
                 Text("Quiz \(correct)/\(answered) · Explain \(result?.total ?? 0)/10 · Build \(buildDone ? "✓" : "later")")
                     .font(.caption.weight(.bold)).foregroundStyle(.white.opacity(0.75))
             }
-            RetroPrimaryButton(title: "Finish", color: Theme.neonGreen) { dismiss() }
+            RetroPrimaryButton(title: "Finish", color: Theme.neonGreen) {
+                let events = pendingEvents
+                dismiss()
+                GameFX.shared.play(events, after: 0.6)
+            }
         }
     }
 }

@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "aws-saa-c03",
+ "hero": "knight",
+ "bonus": false,
  "title": "AWS Solutions Architect Associate",
  "short": "AWS SAA",
  "color": "neonOrange",

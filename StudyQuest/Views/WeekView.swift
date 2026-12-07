@@ -16,7 +16,7 @@ struct WeekView: View {
 
     var body: some View {
         RetroScreen {
-            RetroHeader(title: "WEEK \(week.week)", subtitle: week.theme.uppercased(), color: color)
+            RetroHeader(title: goal.isBonus ? "STAGE \(week.week)" : "WEEK \(week.week)", subtitle: week.theme.uppercased(), color: color)
 
             ForEach(week.days) { day in
                 NavigationLink {
@@ -33,10 +33,13 @@ struct WeekView: View {
     private func dayRow(_ day: PlanDay) -> some View {
         let p = progress.first { $0.topicID == day.topic.id }
         let date = store.date(week: week.week, weekday: day.weekday)
-        let isToday = Calendar.current.isDateInToday(date)
+        let isToday = !goal.isBonus && Calendar.current.isDateInToday(date)
+        let label = goal.isBonus
+            ? "QUEST \(day.weekday)"
+            : "\(Weekday.name(day.weekday)) · \(date.formatted(.dateTime.day().month(.abbreviated)).uppercased())"
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("\(Weekday.name(day.weekday)) · \(date.formatted(.dateTime.day().month(.abbreviated)).uppercased())")
+                Text(label)
                     .font(.caption.weight(.black))
                     .foregroundStyle(isToday ? Theme.neonYellow : color)
                 Spacer()

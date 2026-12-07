@@ -12,13 +12,26 @@ One target: `StudyQuest`. The project uses a file-system synchronized group, so 
   topic's `keyPoints`; it must not add facts. Quizzes come from the plan, else are generated on-device from `keyPoints`.
 - **Speech:** `SpeechRecorder` (on-device recognition when supported). The transcript is always editable so typing works too.
 - **Progress:** `TopicProgress` (SwiftData), one row per topic, best run kept. **Never take XP away.**
+- **Bonus quest lines** (`bonus: true` in the plan, e.g. System Design, System Architecture): not on the calendar, played in order
+  on long days. `week` = stage, `weekday` = order. They never count as missed.
+
+## Game layer
+- Every goal has a hero class (`hero` in the plan): knight, bishop, pawn, bard, king, queen, rook. Sprites are original, drawn in code
+  in `Views/Game/PixelArt.swift` (`PixelSprite`, `HeroSprite`). Add new classes there.
+- Hero state is **derived**, never stored: scheduled quests missed in the last 7 days -> READY / WOUNDED / CRITICAL / K.O.
+  Clearing a missed quest heals. Penalties hit looks and HP only, never XP.
+- `GameFX` (`Views/Game/GameFX.swift`) plays full-screen scenes over the app: `.cleared`, `.rankUp`, `.missed`, `.goalComplete`.
+  SessionView queues them and plays them **after** the full-screen cover closes. Home calls `checkMisses` on appear (plays once per new miss).
+  Respect the `gameAnimations` setting and Reduce Motion.
+- In a session the hero cheers on right answers / strong explanations and takes a hit on wrong ones (`HeroReaction`).
+- App icon: `tools/make_icon.py` (Pillow) regenerates `AppIcon.png`.
 
 ## Design system (same as Coin Quest)
 - Dark only, monospaced, neon colours from `Theme` only. Headers, labels and buttons UPPERCASE, `.black` weight.
 - Build screens from `Views/RetroUI.swift`: `RetroScreen`, `RetroHeader`, `RetroSection`, `RetroPrimaryButton` (`▶`), `RetroChip`,
   `PixelBar`, `Bullets`, `ChipFlow`, `.panel()`, `.neonField()`.
 - No `Form` or grouped `List`. Buttons in panels use `.buttonStyle(.plain)`. Haptics via `Haptics`.
-- Game words: topics are **quests**, finishing is **cleared**, rewards are **XP** and **ranks**.
+- Game words: topics are **quests**, finishing is **cleared**, rewards are **XP** and **ranks**, goals are **quest lines**, the heroes are your **party**.
 
 ## Engineering rules
 - Swift 5 language mode. Explicit `init`s on views with `private` stored properties.

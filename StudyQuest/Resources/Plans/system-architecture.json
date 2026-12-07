@@ -1,0 +1,480 @@
+{
+ "schemaVersion": 1,
+ "id": "system-architecture",
+ "hero": "rook",
+ "bonus": true,
+ "title": "System Architecture",
+ "short": "SYS ARCH",
+ "color": "neonRed",
+ "icon": "building.columns.fill",
+ "deadline": {
+  "week": 5,
+  "label": "Bonus line: 16 quests, play on 3-hour days"
+ },
+ "doneDefinition": [
+  "16 quests cleared",
+  "Target architecture capstone published"
+ ],
+ "notes": [
+  "Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party."
+ ],
+ "sources": [],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "System Architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sa-01",
+      "title": "What an architect actually does",
+      "depth": "deep",
+      "outcome": "Explain architecture vs design and the architect's job.",
+      "keyPoints": [
+       "Architecture = decisions that are expensive to change.",
+       "Every decision is a trade-off; document the why.",
+       "Architects align technical choices with business drivers."
+      ],
+      "terms": [
+       "architecture decision",
+       "trade-off",
+       "business driver"
+      ],
+      "build": "Free: list the 5 most expensive-to-change decisions in a system you know (generic).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain what an architect actually does as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sa-02",
+      "title": "Quality attributes",
+      "depth": "deep",
+      "outcome": "Turn vague goals into measurable quality attribute scenarios.",
+      "keyPoints": [
+       "Availability, performance, security, modifiability, cost, operability...",
+       "Scenario: source, stimulus, environment, response, measure.",
+       "Prioritize: you cannot maximize all."
+      ],
+      "terms": [
+       "quality attribute",
+       "scenario",
+       "utility tree"
+      ],
+      "build": "Free: write 5 quality attribute scenarios for study-quest.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain quality attributes as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sa-03",
+      "title": "Fitness functions",
+      "depth": "deep",
+      "outcome": "Protect architecture characteristics automatically.",
+      "keyPoints": [
+       "A fitness function is an automated check of a characteristic.",
+       "Examples: dependency rules, latency budgets, bundle size.",
+       "Run them in CI like tests."
+      ],
+      "terms": [
+       "fitness function",
+       "architecture characteristic",
+       "dependency rule"
+      ],
+      "build": "Free: write one dependency-rule test for a project of yours.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain fitness functions as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "System Architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sa-04",
+      "title": "Layered and modular monoliths",
+      "depth": "deep",
+      "outcome": "Know when a monolith is the right answer.",
+      "keyPoints": [
+       "A modular monolith keeps one deployable with strict module boundaries.",
+       "Most systems should start here.",
+       "Boundaries enforced in code make later extraction easy."
+      ],
+      "terms": [
+       "modular monolith",
+       "module boundary",
+       "deployable"
+      ],
+      "build": "Free: draw module boundaries for a monolith you know (generic).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain layered and modular monoliths as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sa-05",
+      "title": "Microservices: when and when not",
+      "depth": "deep",
+      "outcome": "Decide if microservices are worth their cost.",
+      "keyPoints": [
+       "Benefits: independent deploys and scaling, team autonomy.",
+       "Costs: network failures, data consistency, ops overhead.",
+       "Team structure drives service boundaries (Conway's law)."
+      ],
+      "terms": [
+       "microservice",
+       "Conway's law",
+       "distributed monolith"
+      ],
+      "build": "Free: write a one-page for/against for splitting a service.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain microservices: when and when not as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sa-06",
+      "title": "Event-driven and serverless styles",
+      "depth": "deep",
+      "outcome": "Pick event-driven or serverless for the right workloads.",
+      "keyPoints": [
+       "Events decouple producers from consumers but hide flow.",
+       "Serverless removes servers, adds limits and cold starts.",
+       "Choreography vs orchestration is an explicit choice."
+      ],
+      "terms": [
+       "event-driven",
+       "serverless",
+       "choreography",
+       "orchestration"
+      ],
+      "build": "Free: redraw a request/response flow as events and list what you lose.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain event-driven and serverless styles as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "System Architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sa-07",
+      "title": "Domain-Driven Design: strategic",
+      "depth": "deep",
+      "outcome": "Find bounded contexts and draw a context map.",
+      "keyPoints": [
+       "Bounded context: a model with one clear language.",
+       "Context map shows relationships: upstream/downstream, ACL.",
+       "Ubiquitous language reduces translation errors."
+      ],
+      "terms": [
+       "bounded context",
+       "context map",
+       "anti-corruption layer",
+       "ubiquitous language"
+      ],
+      "build": "Free: context map for a generic online pharmacy or shop.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain domain-driven design: strategic as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sa-08",
+      "title": "Service boundaries and data ownership",
+      "depth": "deep",
+      "outcome": "Assign data ownership so services don't share tables.",
+      "keyPoints": [
+       "Each service owns its data; others go through its API or events.",
+       "Shared databases couple services.",
+       "Reference data can be replicated read-only."
+      ],
+      "terms": [
+       "data ownership",
+       "shared database",
+       "read model"
+      ],
+      "build": "Free: find one shared-table dependency in a generic design and remove it.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain service boundaries and data ownership as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sa-09",
+      "title": "Strangler fig migration",
+      "depth": "deep",
+      "outcome": "Plan a monolith-to-services migration safely.",
+      "keyPoints": [
+       "Route traffic through a facade; move one capability at a time.",
+       "Keep both paths until the new one proves itself.",
+       "Dual writes and data sync are the hardest part."
+      ],
+      "terms": [
+       "strangler fig",
+       "facade",
+       "parallel run",
+       "cutover"
+      ],
+      "build": "Free: migration plan (generic) with phases, rollback and success metric.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain strangler fig migration as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "System Architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sa-10",
+      "title": "API design and versioning",
+      "depth": "deep",
+      "outcome": "Choose REST, gRPC or GraphQL and version safely.",
+      "keyPoints": [
+       "REST for broad compatibility; gRPC for internal, typed, fast calls; GraphQL for client-shaped reads.",
+       "Backward-compatible changes first; version only on breaking changes.",
+       "Contracts are tested (consumer-driven)."
+      ],
+      "terms": [
+       "breaking change",
+       "gRPC",
+       "contract test",
+       "backward compatibility"
+      ],
+      "build": "Free: write an API changelog policy.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain api design and versioning as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sa-11",
+      "title": "Integration patterns",
+      "depth": "deep",
+      "outcome": "Pick sync vs async, API gateway, BFF.",
+      "keyPoints": [
+       "Sync couples availability; async couples schemas.",
+       "API gateway handles cross-cutting concerns.",
+       "BFF tailors APIs per client."
+      ],
+      "terms": [
+       "API gateway",
+       "BFF",
+       "temporal coupling"
+      ],
+      "build": "Free: integration diagram for a mobile + web app.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain integration patterns as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sa-12",
+      "title": "Resilience patterns",
+      "depth": "deep",
+      "outcome": "Apply timeouts, retries, circuit breakers and bulkheads.",
+      "keyPoints": [
+       "Every remote call needs a timeout.",
+       "Circuit breakers stop hammering a failing dependency.",
+       "Bulkheads isolate failures to one pool."
+      ],
+      "terms": [
+       "timeout",
+       "circuit breaker",
+       "bulkhead",
+       "graceful degradation"
+      ],
+      "build": "Free: add the 4 patterns to a diagram of 3 services.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain resilience patterns as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "System Architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "sa-13",
+      "title": "Documenting architecture: C4 + arc42",
+      "depth": "deep",
+      "outcome": "Produce docs people actually read.",
+      "keyPoints": [
+       "C4 for diagrams; arc42 as a section template.",
+       "Write for an audience: new joiner, reviewer, operator.",
+       "Keep docs next to code and review them like code."
+      ],
+      "terms": [
+       "arc42",
+       "docs as code",
+       "audience"
+      ],
+      "build": "Free: arc42-lite doc for study-quest.",
+      "learn": [
+       {
+        "title": "arc42",
+        "url": "https://arc42.org"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain documenting architecture: c4 + arc42 as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "sa-14",
+      "title": "Architecture reviews and trade-off analysis",
+      "depth": "deep",
+      "outcome": "Run a lightweight ATAM-style review.",
+      "keyPoints": [
+       "Start from quality attribute scenarios.",
+       "Find sensitivity points, trade-offs and risks.",
+       "Output: risks with owners, not opinions."
+      ],
+      "terms": [
+       "sensitivity point",
+       "risk",
+       "ATAM"
+      ],
+      "build": "Free: review your own study-quest design and list 3 risks.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain architecture reviews and trade-off analysis as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "sa-15",
+      "title": "Evolutionary architecture and tech debt",
+      "depth": "deep",
+      "outcome": "Manage change and debt on purpose.",
+      "keyPoints": [
+       "Make reversible decisions fast and irreversible ones slowly.",
+       "Track debt with cost of delay.",
+       "Small, incremental change beats big rewrites."
+      ],
+      "terms": [
+       "technical debt",
+       "reversible decision",
+       "cost of delay"
+      ],
+      "build": "Free: tech-debt register for a project you own (personal).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain evolutionary architecture and tech debt as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "sa-16",
+      "title": "Capstone: target architecture",
+      "depth": "deep",
+      "outcome": "Write a target architecture with a roadmap.",
+      "keyPoints": [
+       "Current state, target state, gaps, phased roadmap.",
+       "ADRs for the key decisions.",
+       "Success metrics and risks."
+      ],
+      "terms": [
+       "target architecture",
+       "roadmap",
+       "gap analysis"
+      ],
+      "build": "Free: generic monolith -> modular services target, publish on your portfolio.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain capstone: target architecture as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "System Architecture",
+      "minutes": 90
+     }
+    }
+   ]
+  }
+ ]
+}

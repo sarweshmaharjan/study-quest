@@ -16,6 +16,8 @@ struct GoalView: View {
         RetroScreen {
             RetroHeader(title: goal.short, subtitle: goal.title.uppercased(), color: color)
 
+            heroPanel
+
             RetroSection("Done means", icon: "checkmark.seal.fill", color: color) {
                 Bullets(items: goal.doneDefinition, color: color)
                 Text(goal.deadline.label.uppercased())
@@ -35,7 +37,7 @@ struct GoalView: View {
                 }
             }
 
-            SectionHeader(title: "WEEKS", icon: "calendar", color: color)
+            SectionHeader(title: goal.isBonus ? "STAGES" : "WEEKS", icon: goal.isBonus ? "star.circle" : "calendar", color: color)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             ForEach(goal.weeks) { week in
@@ -50,10 +52,36 @@ struct GoalView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    private var heroPanel: some View {
+        let done = Set(progress.filter(\.isDone).map(\.topicID))
+        let missed = store.missed(goal: goal, done: done, withinDays: 7).count
+        let st = HeroState.from(missed: missed)
+        let topics = goal.allTopics
+        let cleared = topics.filter { done.contains($0.id) }.count
+        return HStack(spacing: 14) {
+            HeroSprite(rows: PixelArt.hero(goal.hero), state: st, pixel: 5)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("\(PixelArt.heroTitle(goal.hero)) · \(st.label)")
+                    .font(.headline.weight(.black))
+                    .foregroundStyle(st.color)
+                PixelBar(progress: st.hp, color: st.color, segments: 10, height: 8)
+                Text("\(cleared) / \(topics.count) QUESTS CLEARED")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.7))
+                if missed > 0 {
+                    Text("\(missed) MISSED THIS WEEK: PLAY THEM TO HEAL")
+                        .font(.caption2.weight(.black))
+                        .foregroundStyle(Theme.neonOrange)
+                }
+            }
+        }
+        .panel(color)
+    }
+
     private func weekRow(_ week: PlanWeek) -> some View {
         let ids = Set(week.days.map(\.topic.id))
         let done = progress.filter { ids.contains($0.topicID) && $0.isDone }.count
-        let isCurrent = week.week == store.currentWeek
+        let isCurrent = !goal.isBonus && week.week == store.currentWeek
         let rowColor = isCurrent ? Theme.neonYellow : color
         return HStack(spacing: 12) {
             Text(String(format: "%02d", week.week))

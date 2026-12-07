@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "financial-literacy",
+ "hero": "king",
+ "bonus": false,
  "title": "Financial Literacy",
  "short": "MONEY",
  "color": "neonYellow",

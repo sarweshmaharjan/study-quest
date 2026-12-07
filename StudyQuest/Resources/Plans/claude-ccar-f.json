@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "claude-ccar-f",
+ "hero": "bishop",
+ "bonus": false,
  "title": "Claude Certified Architect",
  "short": "CLAUDE CERT",
  "color": "neonPink",

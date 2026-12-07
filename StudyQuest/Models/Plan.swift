@@ -13,6 +13,8 @@ struct PlanIndex: Codable {
 
 struct GoalRef: Codable, Hashable, Identifiable {
     let id: String
+    let hero: String?
+    let bonus: Bool?
     let title: String
     let short: String
     let color: String
@@ -24,6 +26,10 @@ struct GoalRef: Codable, Hashable, Identifiable {
 struct GoalPlan: Codable, Hashable, Identifiable {
     let schemaVersion: Int
     let id: String
+    /// Sprite class: knight, bishop, pawn, bard, king, queen, rook.
+    let hero: String?
+    /// Bonus quest lines are not on the calendar; played in order on long days.
+    let bonus: Bool?
     let title: String
     let short: String
     let color: String
@@ -35,6 +41,7 @@ struct GoalPlan: Codable, Hashable, Identifiable {
     let weeks: [PlanWeek]
 
     var allTopics: [Topic] { weeks.flatMap { $0.days.map(\.topic) } }
+    var isBonus: Bool { bonus ?? false }
 }
 
 struct Deadline: Codable, Hashable {

@@ -4,6 +4,7 @@ struct SettingsView: View {
     @EnvironmentObject private var store: PlanStore
     @State private var start: Date = .now
     @State private var loaded = false
+    @AppStorage("gameAnimations") private var animations = true
 
     var body: some View {
         RetroScreen {
@@ -25,6 +26,15 @@ struct SettingsView: View {
                                    enabled: !store.isRefreshing) {
                     Task { await store.refresh() }
                 }
+            }
+
+            RetroSection("Game", icon: "gamecontroller.fill", color: Theme.neonPurple) {
+                Toggle(isOn: $animations.animation(.snappy)) {
+                    Text("PLAY ANIMATIONS").font(.subheadline.weight(.bold))
+                }
+                .tint(Theme.neonPurple)
+                Text("Quest cleared, rank up and missed-quest reactions.")
+                    .font(.caption2).foregroundStyle(.white.opacity(0.55))
             }
 
             RetroSection("Apple Intelligence", icon: "sparkles", color: Theme.neonPink) {

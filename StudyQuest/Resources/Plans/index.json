@@ -6,6 +6,8 @@
  "goals": [
   {
    "id": "claude-ccar-f",
+   "hero": "bishop",
+   "bonus": false,
    "title": "Claude Certified Architect",
    "short": "CLAUDE CERT",
    "color": "neonPink",
@@ -15,6 +17,8 @@
   },
   {
    "id": "aws-saa-c03",
+   "hero": "knight",
+   "bonus": false,
    "title": "AWS Solutions Architect Associate",
    "short": "AWS SAA",
    "color": "neonOrange",
@@ -24,6 +28,8 @@
   },
   {
    "id": "future-proofing",
+   "hero": "pawn",
+   "bonus": false,
    "title": "Future-Proof Engineer",
    "short": "FUTURE",
    "color": "neonCyan",
@@ -33,6 +39,8 @@
   },
   {
    "id": "communication",
+   "hero": "bard",
+   "bonus": false,
    "title": "Technical Communication",
    "short": "COMMS",
    "color": "neonGreen",
@@ -42,12 +50,36 @@
   },
   {
    "id": "financial-literacy",
+   "hero": "king",
+   "bonus": false,
    "title": "Financial Literacy",
    "short": "MONEY",
    "color": "neonYellow",
    "icon": "banknote",
    "file": "financial-literacy.json",
    "topics": 26
+  },
+  {
+   "id": "system-design",
+   "hero": "queen",
+   "bonus": true,
+   "title": "System Design",
+   "short": "SYS DESIGN",
+   "color": "neonPurple",
+   "icon": "square.stack.3d.up.fill",
+   "file": "system-design.json",
+   "topics": 18
+  },
+  {
+   "id": "system-architecture",
+   "hero": "rook",
+   "bonus": true,
+   "title": "System Architecture",
+   "short": "SYS ARCH",
+   "color": "neonRed",
+   "icon": "building.columns.fill",
+   "file": "system-architecture.json",
+   "topics": 16
   }
  ]
 }

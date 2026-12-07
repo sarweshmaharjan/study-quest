@@ -57,7 +57,7 @@ final class PlanStore: ObservableObject {
     var today: (goal: GoalPlan, day: PlanDay)? {
         let w = currentWeek
         let d = hasStarted ? Weekday.today() : 1
-        for g in goals {
+        for g in goals where !g.isBonus {
             if let week = g.weeks.first(where: { $0.week == w }),
                let day = week.days.first(where: { $0.weekday == d }) {
                 return (g, day)
@@ -67,6 +67,26 @@ final class PlanStore: ObservableObject {
     }
 
     func goal(id: String) -> GoalPlan? { goals.first { $0.id == id } }
+
+    var scheduledGoals: [GoalPlan] { goals.filter { !$0.isBonus } }
+    var bonusGoals: [GoalPlan] { goals.filter(\.isBonus) }
+
+    /// Scheduled sessions strictly before today that are not cleared, per goal.
+    /// `withinDays` limits the window (nil = since the start).
+    func missed(goal: GoalPlan, done: Set<String>, withinDays: Int? = nil) -> [Topic] {
+        guard !goal.isBonus else { return [] }
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: .now)
+        let from = withinDays.flatMap { cal.date(byAdding: .day, value: -$0, to: today) } ?? .distantPast
+        var out: [Topic] = []
+        for week in goal.weeks {
+            for day in week.days {
+                let d = cal.startOfDay(for: date(week: week.week, weekday: day.weekday))
+                if d < today, d >= from, !done.contains(day.topic.id) { out.append(day.topic) }
+            }
+        }
+        return out
+    }
 
     var allTerms: [GlossaryItem] {
         var seen = Set<String>()

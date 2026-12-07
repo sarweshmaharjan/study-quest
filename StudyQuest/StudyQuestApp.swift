@@ -9,6 +9,7 @@ struct StudyQuestApp: App {
         WindowGroup {
             HomeView()
                 .environmentObject(store)
+                .gameFXOverlay()
                 .preferredColorScheme(.dark)
                 .fontDesign(.monospaced)
                 .tint(Theme.neonCyan)

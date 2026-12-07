@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "communication",
+ "hero": "bard",
+ "bonus": false,
  "title": "Technical Communication",
  "short": "COMMS",
  "color": "neonGreen",

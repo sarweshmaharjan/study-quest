@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "future-proofing",
+ "hero": "pawn",
+ "bonus": false,
  "title": "Future-Proof Engineer",
  "short": "FUTURE",
  "color": "neonCyan",
