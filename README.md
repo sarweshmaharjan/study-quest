@@ -15,3 +15,20 @@ Retro-arcade iPhone app for a 6-month plan across 5 goals: Claude Certified Arch
 4. On the phone: allow microphone + speech recognition the first time you tap the mic.
 
 New plans show up on launch or with pull-to-refresh: no rebuild needed.
+
+## Plan content (lives in this repo too)
+
+| Path | What |
+|---|---|
+| `StudyQuest/Resources/Plans/*.json` | The 5 goal plans bundled in the app (works offline) |
+| `tools/plangen/content_*.py` | The topic content: edit here |
+| `tools/plangen/build.py` | Rebuilds the JSON |
+| `tools/plangen/PLANS.md` | Schema, weekly grid, caveats |
+
+Change a topic:
+
+```
+python3 tools/plangen/build.py StudyQuest/Resources/Plans
+```
+
+Then rebuild in Xcode. (The app also checks the public `knowledge` repo for newer plans; this repo is private, so it can't serve them.)
