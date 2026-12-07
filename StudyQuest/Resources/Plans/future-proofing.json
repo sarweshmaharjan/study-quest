@@ -1,0 +1,881 @@
+{
+ "schemaVersion": 1,
+ "id": "future-proofing",
+ "title": "Future-Proof Engineer",
+ "short": "FUTURE",
+ "color": "neonCyan",
+ "icon": "bolt.fill",
+ "deadline": {
+  "week": 26,
+  "label": "20 topics + app shipped"
+ },
+ "doneDefinition": [
+  "20 topics completed with practicals",
+  "study-quest shipped and written up as a case study"
+ ],
+ "notes": [
+  "Weighted toward AI/agent engineering, distributed systems and architecture, the areas employers report as gaps in 2026."
+ ],
+ "sources": [],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-01",
+      "title": "How LLMs work",
+      "depth": "working",
+      "outcome": "Explain tokens, context windows and sampling to a non-ML engineer.",
+      "keyPoints": [
+       "Text becomes tokens; the model predicts the next token from the context.",
+       "The context window is everything the model can see at once.",
+       "Temperature and sampling trade determinism for variety."
+      ],
+      "terms": [
+       "token",
+       "context window",
+       "temperature",
+       "inference"
+      ],
+      "build": "Free: count tokens of 3 of your prompts with any tokenizer tool and note the cost.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain how llms work in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-02",
+      "title": "Agentic coding workflow",
+      "depth": "working",
+      "outcome": "Run a plan -> implement -> verify loop with Claude Code on a real task.",
+      "keyPoints": [
+       "Plan first, then implement in small steps, then verify with tests.",
+       "Give the agent context (CLAUDE.md) and checks (tests, linters).",
+       "Your job shifts to direction, review and verification."
+      ],
+      "terms": [
+       "agentic workflow",
+       "verification",
+       "review"
+      ],
+      "build": "Free: build one feature of study-quest with Claude Code; write what you reviewed and what you changed.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain agentic coding workflow in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-03",
+      "title": "Evals for LLM features",
+      "depth": "working",
+      "outcome": "Write an eval set with graders for an LLM feature.",
+      "keyPoints": [
+       "Collect real cases, define pass criteria, automate grading.",
+       "Mix code checks, rubric grading and human spot checks.",
+       "Run on every prompt or model change."
+      ],
+      "terms": [
+       "eval",
+       "rubric",
+       "golden set",
+       "regression"
+      ],
+      "build": "Free: 20-case eval for the app's explanation scorer.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain evals for llm features in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-04",
+      "title": "RAG fundamentals",
+      "depth": "working",
+      "outcome": "Explain retrieval-augmented generation and its failure points.",
+      "keyPoints": [
+       "Chunk documents, embed, retrieve top-k, put them in the prompt.",
+       "Most failures are retrieval failures, not generation failures.",
+       "Measure retrieval recall separately from answer quality."
+      ],
+      "terms": [
+       "embedding",
+       "chunking",
+       "top-k",
+       "recall"
+      ],
+      "build": "Free: build a tiny RAG over your notes repo with a local embedding model.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain rag fundamentals in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-05",
+      "title": "Vector and hybrid search",
+      "depth": "working",
+      "outcome": "Choose between keyword, vector and hybrid search.",
+      "keyPoints": [
+       "Vectors capture meaning; keywords capture exact terms (codes, IDs).",
+       "Hybrid search combines both with re-ranking.",
+       "Domain terms like drug codes need keyword search."
+      ],
+      "terms": [
+       "vector index",
+       "BM25",
+       "re-ranking",
+       "hybrid search"
+      ],
+      "build": "Free: compare keyword vs vector results on 10 queries over your notes.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain vector and hybrid search in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-06",
+      "title": "LLM observability",
+      "depth": "working",
+      "outcome": "Trace an LLM call: inputs, outputs, tokens, latency, cost.",
+      "keyPoints": [
+       "Log prompts, responses, tool calls, tokens and latency per request.",
+       "Tracing standards (OpenTelemetry GenAI conventions) are emerging.",
+       "Redact sensitive data before logging."
+      ],
+      "terms": [
+       "trace",
+       "span",
+       "token usage",
+       "redaction"
+      ],
+      "build": "Free: add structured logging around one LLM call in a script.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain llm observability in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-07",
+      "title": "Prompt injection and LLM security",
+      "depth": "working",
+      "outcome": "Name the top LLM risks and one mitigation each.",
+      "keyPoints": [
+       "Untrusted content can carry instructions: treat it as data.",
+       "Limit tool permissions; require approval for high-impact actions.",
+       "OWASP Top 10 for LLM apps is the checklist."
+      ],
+      "terms": [
+       "prompt injection",
+       "excessive agency",
+       "data exfiltration",
+       "least privilege"
+      ],
+      "build": "Free: try to inject your own toy agent and write the fix.",
+      "learn": [
+       {
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://genai.owasp.org"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain prompt injection and llm security in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-08",
+      "title": "Cost and latency engineering for LLM apps",
+      "depth": "working",
+      "outcome": "Cut an LLM feature's cost by half without losing quality.",
+      "keyPoints": [
+       "Prompt caching, smaller models for easy steps, batching for offline work.",
+       "Shorter outputs and structured formats save tokens.",
+       "Measure quality with evals before and after."
+      ],
+      "terms": [
+       "model routing",
+       "batching",
+       "prompt caching",
+       "token budget"
+      ],
+      "build": "Free: design a router: which requests go to a small vs large model.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain cost and latency engineering for llm apps in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-09",
+      "title": "Consistency models and CAP/PACELC",
+      "depth": "working",
+      "outcome": "Explain strong vs eventual consistency with a real example.",
+      "keyPoints": [
+       "Under a partition you choose consistency or availability.",
+       "PACELC: even without partitions you trade latency for consistency.",
+       "Pick per use case: payments strong, feeds eventual."
+      ],
+      "terms": [
+       "eventual consistency",
+       "linearizability",
+       "partition",
+       "PACELC"
+      ],
+      "build": "Free: classify 6 features of a pharmacy-style app (generic) as strong or eventual.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain consistency models and cap/pacelc in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-10",
+      "title": "Idempotency and retries",
+      "depth": "working",
+      "outcome": "Design an idempotent API with safe retries.",
+      "keyPoints": [
+       "Networks fail; clients retry; servers must handle duplicates.",
+       "Idempotency keys store the first result and replay it.",
+       "Exponential backoff with jitter prevents retry storms."
+      ],
+      "terms": [
+       "idempotency key",
+       "at-least-once",
+       "backoff with jitter",
+       "deduplication"
+      ],
+      "build": "Free: implement an idempotency-key middleware in 50 lines.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain idempotency and retries in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-11",
+      "title": "Event-driven architecture and the outbox pattern",
+      "depth": "working",
+      "outcome": "Publish events reliably with a database write.",
+      "keyPoints": [
+       "Dual writes (DB + queue) can diverge.",
+       "Outbox: write the event to a table in the same transaction, relay it later.",
+       "Consumers must be idempotent."
+      ],
+      "terms": [
+       "outbox",
+       "dual write",
+       "event relay",
+       "CDC"
+      ],
+      "build": "Free: draw the outbox flow for an 'order shipped' event.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain event-driven architecture and the outbox pattern in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-12",
+      "title": "Sagas and distributed transactions",
+      "depth": "working",
+      "outcome": "Design a saga with compensations.",
+      "keyPoints": [
+       "Long business transactions span services; no global lock.",
+       "Each step has a compensating action.",
+       "Orchestration (central) vs choreography (events)."
+      ],
+      "terms": [
+       "saga",
+       "compensation",
+       "orchestration",
+       "choreography"
+      ],
+      "build": "Free: write the saga for order -> payment -> fulfillment with compensations.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain sagas and distributed transactions in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-13",
+      "title": "Rate limiting and backpressure",
+      "depth": "working",
+      "outcome": "Protect a service under load.",
+      "keyPoints": [
+       "Token bucket and sliding window algorithms.",
+       "Backpressure: slow producers when consumers fall behind.",
+       "Return 429 with Retry-After; shed load gracefully."
+      ],
+      "terms": [
+       "token bucket",
+       "backpressure",
+       "load shedding",
+       "429"
+      ],
+      "build": "Free: implement a token bucket and test it with a loop.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain rate limiting and backpressure in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-14",
+      "title": "Caching strategies and invalidation",
+      "depth": "working",
+      "outcome": "Pick a caching pattern and invalidation rule.",
+      "keyPoints": [
+       "Cache-aside, write-through, write-behind.",
+       "Invalidation by TTL, events or versioned keys.",
+       "Watch for stampedes and stale reads."
+      ],
+      "terms": [
+       "cache-aside",
+       "TTL",
+       "stampede",
+       "versioned key"
+      ],
+      "build": "Free: add caching to one slow function and measure.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain caching strategies and invalidation in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-15",
+      "title": "Database internals: indexes and isolation",
+      "depth": "working",
+      "outcome": "Explain B-tree vs LSM and isolation levels.",
+      "keyPoints": [
+       "B-trees favor reads; LSM trees favor writes.",
+       "Isolation levels trade anomalies for throughput.",
+       "EXPLAIN plans show whether indexes are used."
+      ],
+      "terms": [
+       "B-tree",
+       "LSM tree",
+       "isolation level",
+       "phantom read"
+      ],
+      "build": "Free: run EXPLAIN on 3 queries in a local Postgres.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain database internals: indexes and isolation in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-16",
+      "title": "SLIs, SLOs and error budgets",
+      "depth": "working",
+      "outcome": "Define SLOs for a service and use an error budget.",
+      "keyPoints": [
+       "SLI: measured signal; SLO: target; error budget: allowed failure.",
+       "Alert on burn rate, not every error.",
+       "SLOs guide when to ship vs stabilize."
+      ],
+      "terms": [
+       "SLI",
+       "SLO",
+       "error budget",
+       "burn rate"
+      ],
+      "build": "Free: write SLOs for study-quest's plan endpoint.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain slis, slos and error budgets in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-17",
+      "title": "Platform engineering and IaC",
+      "depth": "working",
+      "outcome": "Explain golden paths and policy as code.",
+      "keyPoints": [
+       "Platforms give teams paved roads: templates, pipelines, guardrails.",
+       "Terraform modules encode standards; policy as code enforces them.",
+       "Developer experience is a product."
+      ],
+      "terms": [
+       "golden path",
+       "Terraform module",
+       "policy as code",
+       "drift"
+      ],
+      "build": "Free: refactor one Terraform snippet into a reusable module (personal repo).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain platform engineering and iac in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-18",
+      "title": "Software supply chain security",
+      "depth": "working",
+      "outcome": "Secure dependencies and builds.",
+      "keyPoints": [
+       "Pin dependencies; scan them; generate SBOMs.",
+       "Sign artifacts and verify signatures (Sigstore).",
+       "Least-privilege CI tokens."
+      ],
+      "terms": [
+       "SBOM",
+       "artifact signing",
+       "dependency pinning",
+       "SLSA"
+      ],
+      "build": "Free: enable Dependabot and secret scanning on your 3 repos.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain software supply chain security in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-19",
+      "title": "OAuth 2.0 and OIDC",
+      "depth": "working",
+      "outcome": "Explain the authorization code flow with PKCE.",
+      "keyPoints": [
+       "OAuth delegates authorization; OIDC adds identity (ID token).",
+       "PKCE protects public clients like mobile apps.",
+       "Access tokens are short-lived; refresh tokens are guarded."
+      ],
+      "terms": [
+       "authorization code",
+       "PKCE",
+       "ID token",
+       "scope"
+      ],
+      "build": "Free: draw the PKCE flow for a mobile app.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain oauth 2.0 and oidc in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-20",
+      "title": "C4 model",
+      "depth": "working",
+      "outcome": "Draw context, container and component diagrams for a system.",
+      "keyPoints": [
+       "Context: system and users; container: apps and data stores; component: inside one container.",
+       "Use consistent notation and a legend.",
+       "Diagrams are for a specific audience."
+      ],
+      "terms": [
+       "C4 context",
+       "container diagram",
+       "component"
+      ],
+      "build": "Free: C4 diagrams of study-quest (context + container).",
+      "learn": [
+       {
+        "title": "c4model.com",
+        "url": "https://c4model.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain c4 model in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-21",
+      "title": "Architecture Decision Records",
+      "depth": "working",
+      "outcome": "Write an ADR with options and consequences.",
+      "keyPoints": [
+       "Context, decision, options considered, consequences.",
+       "Short and immutable; supersede instead of editing.",
+       "ADRs make trade-offs visible to future readers."
+      ],
+      "terms": [
+       "ADR",
+       "trade-off",
+       "superseded"
+      ],
+      "build": "Free: write ADR-001 for 'Cloudflare Workers over S3+CloudFront'.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain architecture decision records in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-22",
+      "title": "Design docs and RFCs",
+      "depth": "working",
+      "outcome": "Write a one-page design doc a reviewer can approve.",
+      "keyPoints": [
+       "Problem, goals, non-goals, proposal, alternatives, risks.",
+       "Non-goals prevent scope creep.",
+       "Ask for specific feedback."
+      ],
+      "terms": [
+       "non-goal",
+       "RFC",
+       "reviewer"
+      ],
+      "build": "Free: design doc for the study-quest quiz bot (phase 2).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain design docs and rfcs in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-23",
+      "title": "Data engineering basics",
+      "depth": "working",
+      "outcome": "Explain batch vs streaming and CDC.",
+      "keyPoints": [
+       "Batch: periodic, simpler; streaming: continuous, lower latency.",
+       "CDC captures database changes as events.",
+       "Medallion layers: bronze, silver, gold."
+      ],
+      "terms": [
+       "batch",
+       "streaming",
+       "CDC",
+       "medallion"
+      ],
+      "build": "Free: sketch a pipeline from an OLTP DB to a dashboard.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain data engineering basics in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-24",
+      "title": "Compliance engineering basics",
+      "depth": "working",
+      "outcome": "List technical safeguards common in regulated systems (generic).",
+      "keyPoints": [
+       "Access control, audit logs, encryption, integrity checks.",
+       "Minimum necessary access; log who accessed what.",
+       "Compliance is designed in, not bolted on."
+      ],
+      "terms": [
+       "audit log",
+       "access control",
+       "data minimization"
+      ],
+      "build": "Free: write a generic checklist (no client details) for a new service.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain compliance engineering basics in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-25",
+      "title": "Leading through code review and mentoring",
+      "depth": "working",
+      "outcome": "Give reviews that teach, not just block.",
+      "keyPoints": [
+       "Separate blocking issues from nits.",
+       "Ask questions; explain the why.",
+       "Grow others by delegating with context."
+      ],
+      "terms": [
+       "blocking comment",
+       "nit",
+       "delegation"
+      ],
+      "build": "Free: review one teammate PR using the blocking/nit/question labels.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain leading through code review and mentoring in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "theme": "Future-proofing",
+   "days": [
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "fut-26",
+      "title": "Capstone: write the case study",
+      "depth": "working",
+      "outcome": "Publish a portfolio case study of study-quest.",
+      "keyPoints": [
+       "Problem, architecture, decisions, results.",
+       "Include diagrams and ADR links.",
+       "No client information."
+      ],
+      "terms": [
+       "case study"
+      ],
+      "build": "Free: publish on your portfolio site.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain capstone: write the case study in 60 seconds: point first, then why, then an example.",
+      "kind": "review",
+      "domain": "Future-proofing",
+      "minutes": 60
+     }
+    }
+   ]
+  }
+ ]
+}

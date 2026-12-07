@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "id": "financial-literacy",
+ "title": "Financial Literacy",
+ "short": "MONEY",
+ "color": "neonYellow",
+ "icon": "banknote",
+ "deadline": {
+  "week": 26,
+  "label": "3 deliverables done"
+ },
+ "doneDefinition": [
+  "Emergency fund plan written",
+  "Savings rate tracked monthly",
+  "Investment Policy Statement written"
+ ],
+ "notes": [
+  "Education only, not financial advice. No practical asks you to buy anything.",
+  "Nepal tax and fund rules change each fiscal year: always confirm on the official sites."
+ ],
+ "sources": [
+  {
+   "title": "Inland Revenue Department Nepal (verify current slabs)",
+   "url": "https://ird.gov.np"
+  },
+  {
+   "title": "Social Security Fund Nepal",
+   "url": "https://ssf.gov.np"
+  },
+  {
+   "title": "Securities Board of Nepal (investor education)",
+   "url": "https://www.sebon.gov.np"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-01",
+      "title": "Net worth and cash flow",
+      "depth": "working",
+      "outcome": "Calculate your net worth and monthly cash flow.",
+      "keyPoints": [
+       "Net worth = assets - liabilities.",
+       "Cash flow = income - spending, monthly.",
+       "Track the trend, not one number."
+      ],
+      "terms": [
+       "net worth",
+       "asset",
+       "liability",
+       "cash flow"
+      ],
+      "build": "Free: build a one-page net-worth sheet (private, not in any repo).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain net worth and cash flow in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-02",
+      "title": "Savings rate",
+      "depth": "working",
+      "outcome": "Know your savings rate and set a target.",
+      "keyPoints": [
+       "Savings rate = saved / take-home income.",
+       "It matters more than returns early on.",
+       "Use the expense tracker data to measure it."
+      ],
+      "terms": [
+       "savings rate",
+       "take-home pay"
+      ],
+      "build": "Free: compute last month's savings rate from Coin Quest data. Deliverable: savings rate tracked monthly.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain savings rate in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-03",
+      "title": "Emergency fund",
+      "depth": "working",
+      "outcome": "Decide the size and location of your emergency fund.",
+      "keyPoints": [
+       "Common rule: 3-6 months of essential expenses.",
+       "Keep it liquid and safe: savings account or short FD.",
+       "It is insurance, not an investment."
+      ],
+      "terms": [
+       "emergency fund",
+       "liquidity",
+       "fixed deposit"
+      ],
+      "build": "Free: write the emergency fund plan. Deliverable #1.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain emergency fund in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-04",
+      "title": "Compounding and the rule of 72",
+      "depth": "working",
+      "outcome": "Calculate how fast money doubles at a given rate.",
+      "keyPoints": [
+       "Years to double is about 72 / annual rate %.",
+       "Time matters more than amount early.",
+       "Fees and inflation compound too."
+      ],
+      "terms": [
+       "compound interest",
+       "rule of 72",
+       "CAGR"
+      ],
+      "build": "Free: spreadsheet of 10,000/month for 20 years at 4%, 8%, 12%.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain compounding and the rule of 72 in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-05",
+      "title": "Inflation and real returns",
+      "depth": "working",
+      "outcome": "Convert nominal returns to real returns.",
+      "keyPoints": [
+       "Real return is roughly nominal return minus inflation.",
+       "A savings rate below inflation loses purchasing power.",
+       "Use Nepal's CPI from Nepal Rastra Bank."
+      ],
+      "terms": [
+       "inflation",
+       "real return",
+       "purchasing power"
+      ],
+      "build": "Free: compare your savings account rate to current CPI inflation.",
+      "learn": [
+       {
+        "title": "Nepal Rastra Bank",
+        "url": "https://www.nrb.org.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain inflation and real returns in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-06",
+      "title": "Nepal income tax and TDS",
+      "depth": "working",
+      "outcome": "Explain how your salary tax is calculated this fiscal year.",
+      "keyPoints": [
+       "Nepal uses progressive slabs; FY 2083/84 raised the tax-free threshold (confirm final slabs on IRD).",
+       "Employers deduct TDS monthly; you may still need to file.",
+       "Deductions (SSF/CIT/insurance) reduce taxable income within limits."
+      ],
+      "terms": [
+       "progressive tax",
+       "TDS",
+       "taxable income",
+       "fiscal year"
+      ],
+      "build": "Free: rebuild your payslip tax with the official slab table.",
+      "learn": [
+       {
+        "title": "Inland Revenue Department Nepal (verify current slabs)",
+        "url": "https://ird.gov.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain nepal income tax and tds in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-07",
+      "title": "SSF, CIT and EPF",
+      "depth": "working",
+      "outcome": "Compare Nepal's retirement schemes and their tax effect.",
+      "keyPoints": [
+       "SSF: employee 11% + employer 20% contributions (verify current rules).",
+       "CIT and EPF are other retirement vehicles; deductions are capped.",
+       "Know withdrawal rules before contributing more."
+      ],
+      "terms": [
+       "SSF",
+       "CIT",
+       "EPF",
+       "deduction cap"
+      ],
+      "build": "Free: list what your employer contributes and your current deduction total.",
+      "learn": [
+       {
+        "title": "Social Security Fund Nepal",
+        "url": "https://ssf.gov.np"
+       },
+       {
+        "title": "Inland Revenue Department Nepal (verify current slabs)",
+        "url": "https://ird.gov.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain ssf, cit and epf in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-08",
+      "title": "Insurance basics",
+      "depth": "working",
+      "outcome": "Choose term life vs endowment and health cover.",
+      "keyPoints": [
+       "Term life: pure protection, cheapest per cover.",
+       "Endowment mixes savings and insurance, usually lower returns.",
+       "Health insurance protects savings from medical shocks; premiums have tax deductions within limits."
+      ],
+      "terms": [
+       "term insurance",
+       "endowment",
+       "premium",
+       "sum assured"
+      ],
+      "build": "Free: list your current policies with cover vs premium.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain insurance basics in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-09",
+      "title": "Debt and interest math",
+      "depth": "working",
+      "outcome": "Calculate EMI and the true cost of a loan.",
+      "keyPoints": [
+       "EMI depends on principal, rate and tenure.",
+       "Prepaying high-interest debt is a guaranteed return.",
+       "Compare loans by total interest paid."
+      ],
+      "terms": [
+       "EMI",
+       "principal",
+       "amortization",
+       "prepayment"
+      ],
+      "build": "Free: amortization table for a sample loan.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain debt and interest math in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-10",
+      "title": "Bank products in Nepal",
+      "depth": "working",
+      "outcome": "Compare savings accounts, FDs and their real returns.",
+      "keyPoints": [
+       "FD rates change with liquidity; compare after tax on interest.",
+       "Interest income has tax withheld at source.",
+       "Check bank's financial health, not only the rate."
+      ],
+      "terms": [
+       "fixed deposit",
+       "interest rate",
+       "withholding tax"
+      ],
+      "build": "Free: compare 5 banks' current FD rates in a table.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain bank products in nepal in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-11",
+      "title": "Stock market basics: NEPSE",
+      "depth": "working",
+      "outcome": "Explain how buying a share works in Nepal.",
+      "keyPoints": [
+       "Demat account + Meroshare + broker TMS.",
+       "IPOs vs secondary market.",
+       "Settlement and fees affect returns."
+      ],
+      "terms": [
+       "demat",
+       "Meroshare",
+       "TMS",
+       "IPO"
+      ],
+      "build": "Free: paper-trade watchlist of 5 companies for 4 weeks (no buying).",
+      "learn": [
+       {
+        "title": "Nepal Stock Exchange",
+        "url": "https://www.nepalstock.com"
+       },
+       {
+        "title": "Securities Board of Nepal (investor education)",
+        "url": "https://www.sebon.gov.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain stock market basics: nepse in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-12",
+      "title": "Reading a company",
+      "depth": "working",
+      "outcome": "Read EPS, P/E, book value and dividend history.",
+      "keyPoints": [
+       "EPS: profit per share; P/E: price relative to earnings.",
+       "Book value per share and P/B.",
+       "Look at trends over years, not one quarter."
+      ],
+      "terms": [
+       "EPS",
+       "P/E ratio",
+       "book value",
+       "dividend yield"
+      ],
+      "build": "Free: one-page analysis of one listed company (learning only).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain reading a company in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-13",
+      "title": "Mutual funds and SIP in Nepal",
+      "depth": "working",
+      "outcome": "Explain open-ended vs closed-ended funds and SIP.",
+      "keyPoints": [
+       "Open-ended: buy/sell at NAV; closed-ended: trade on exchange, can be at discount.",
+       "SIP: fixed monthly investing, averages purchase price.",
+       "Compare expense ratios and track records."
+      ],
+      "terms": [
+       "NAV",
+       "open-ended fund",
+       "SIP",
+       "expense ratio"
+      ],
+      "build": "Free: compare 3 funds' NAV history and fees.",
+      "learn": [
+       {
+        "title": "Securities Board of Nepal (investor education)",
+        "url": "https://www.sebon.gov.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain mutual funds and sip in nepal in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-14",
+      "title": "Diversification and asset allocation",
+      "depth": "working",
+      "outcome": "Draft a target asset allocation.",
+      "keyPoints": [
+       "Spread across asset types: cash, fixed income, equity, others.",
+       "Allocation drives most of long-term risk and return.",
+       "Rebalance on a schedule."
+      ],
+      "terms": [
+       "asset allocation",
+       "diversification",
+       "rebalancing"
+      ],
+      "build": "Free: draft your target allocation percentages.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain diversification and asset allocation in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-15",
+      "title": "Risk, volatility and time horizon",
+      "depth": "working",
+      "outcome": "Match investments to time horizon.",
+      "keyPoints": [
+       "Short-term money belongs in safe, liquid places.",
+       "Long horizons can absorb volatility.",
+       "Max drawdown shows the worst fall."
+      ],
+      "terms": [
+       "volatility",
+       "drawdown",
+       "time horizon",
+       "risk tolerance"
+      ],
+      "build": "Free: assign each of your goals a horizon and risk level.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain risk, volatility and time horizon in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-16",
+      "title": "Behavioral finance",
+      "depth": "working",
+      "outcome": "Spot 5 biases in your own decisions.",
+      "keyPoints": [
+       "Loss aversion, herd behavior, overconfidence, recency, anchoring.",
+       "Rules beat willpower: automate saving.",
+       "Write decisions down before acting."
+      ],
+      "terms": [
+       "loss aversion",
+       "herd behavior",
+       "anchoring"
+      ],
+      "build": "Free: journal one money decision this week and the bias risk.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain behavioral finance in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-17",
+      "title": "Fees and costs",
+      "depth": "working",
+      "outcome": "Calculate how fees reduce long-term wealth.",
+      "keyPoints": [
+       "A 1% yearly fee compounds into a large gap over 20 years.",
+       "Include brokerage, DP fees, taxes.",
+       "Cheaper is not always better, but must be justified."
+      ],
+      "terms": [
+       "fee drag",
+       "brokerage",
+       "total cost"
+      ],
+      "build": "Free: spreadsheet of 0.5% vs 1.5% fee over 20 years.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain fees and costs in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-18",
+      "title": "Investment Policy Statement",
+      "depth": "working",
+      "outcome": "Write your personal investing rules.",
+      "keyPoints": [
+       "Goals, horizon, allocation, what you will and won't do.",
+       "Rebalancing and review schedule.",
+       "Rules for market crashes."
+      ],
+      "terms": [
+       "investment policy statement",
+       "rebalancing rule"
+      ],
+      "build": "Free: write your IPS. Deliverable #3.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain investment policy statement in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-19",
+      "title": "Gold, land and real estate",
+      "depth": "working",
+      "outcome": "Compare these assets on liquidity, cost and return.",
+      "keyPoints": [
+       "Land/real estate: illiquid, high transaction costs, concentrated.",
+       "Gold: inflation hedge in some periods, no income.",
+       "Count all costs: tax, fees, maintenance."
+      ],
+      "terms": [
+       "liquidity",
+       "transaction cost",
+       "concentration risk"
+      ],
+      "build": "Free: compare one property idea vs a diversified fund in a table.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain gold, land and real estate in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-20",
+      "title": "Foreign-currency income basics",
+      "depth": "working",
+      "outcome": "Understand rules for earning or holding USD (verify current NRB rules).",
+      "keyPoints": [
+       "Foreign currency rules are set by Nepal Rastra Bank and change.",
+       "Know conversion costs and limits.",
+       "Keep records for tax."
+      ],
+      "terms": [
+       "exchange rate",
+       "remittance",
+       "conversion cost"
+      ],
+      "build": "Free: read the current NRB notices relevant to individuals and note 3 rules.",
+      "learn": [
+       {
+        "title": "Nepal Rastra Bank",
+        "url": "https://www.nrb.org.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain foreign-currency income basics in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-21",
+      "title": "Retirement math",
+      "depth": "working",
+      "outcome": "Estimate a retirement number and its assumptions.",
+      "keyPoints": [
+       "Needed corpus depends on spending, inflation and returns.",
+       "The 4% rule is US-based; adjust for local inflation.",
+       "Run conservative and optimistic cases."
+      ],
+      "terms": [
+       "corpus",
+       "withdrawal rate",
+       "assumption"
+      ],
+      "build": "Free: three-scenario retirement spreadsheet.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain retirement math in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-22",
+      "title": "Goal-based planning",
+      "depth": "working",
+      "outcome": "Plan for house, car and education goals.",
+      "keyPoints": [
+       "Each goal: amount, date, priority.",
+       "Short goals in safe assets; long goals can take more risk.",
+       "Review yearly."
+      ],
+      "terms": [
+       "goal",
+       "priority",
+       "sinking fund"
+      ],
+      "build": "Free: goal table with monthly amounts needed.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain goal-based planning in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-23",
+      "title": "Couples finance",
+      "depth": "working",
+      "outcome": "Agree a system for shared vs personal money.",
+      "keyPoints": [
+       "Shared costs, personal spending, joint goals.",
+       "Transparency and a regular money talk.",
+       "Coin Quest already separates SOLO vs CO-OP."
+      ],
+      "terms": [
+       "joint account",
+       "shared budget"
+      ],
+      "build": "Free: monthly money check-in with your partner using Coin Quest reports.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain couples finance in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-24",
+      "title": "Tax planning review",
+      "depth": "working",
+      "outcome": "Use legal deductions fully this fiscal year.",
+      "keyPoints": [
+       "Retirement contributions, insurance premiums within limits.",
+       "Keep receipts and statements.",
+       "File on time."
+      ],
+      "terms": [
+       "deduction",
+       "filing deadline"
+      ],
+      "build": "Free: checklist of your deductions with amounts.",
+      "learn": [
+       {
+        "title": "Inland Revenue Department Nepal (verify current slabs)",
+        "url": "https://ird.gov.np"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain tax planning review in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-25",
+      "title": "Annual money review",
+      "depth": "working",
+      "outcome": "Run a yearly review in one hour.",
+      "keyPoints": [
+       "Net worth change, savings rate, allocation drift, goals progress.",
+       "One change for next year.",
+       "Update the IPS if needed."
+      ],
+      "terms": [
+       "annual review",
+       "drift"
+      ],
+      "build": "Free: template for the review.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain annual money review in 60 seconds: point first, then why, then an example.",
+      "kind": "review",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "theme": "Financial literacy",
+   "days": [
+    {
+     "weekday": 5,
+     "topic": {
+      "id": "fin-26",
+      "title": "Final check: deliverables",
+      "depth": "working",
+      "outcome": "Confirm all 3 deliverables are done.",
+      "keyPoints": [
+       "Emergency fund plan written.",
+       "Savings rate tracked monthly.",
+       "IPS written."
+      ],
+      "terms": [
+       "deliverable"
+      ],
+      "build": "Free: app checklist.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain final check: deliverables in 60 seconds: point first, then why, then an example.",
+      "kind": "exam",
+      "domain": "Financial literacy",
+      "minutes": 60
+     }
+    }
+   ]
+  }
+ ]
+}

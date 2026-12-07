@@ -1,0 +1,3005 @@
+{
+ "schemaVersion": 1,
+ "id": "aws-saa-c03",
+ "title": "AWS Solutions Architect Associate",
+ "short": "AWS SAA",
+ "color": "neonOrange",
+ "icon": "cloud",
+ "deadline": {
+  "week": 26,
+  "label": "Exam end of week 26"
+ },
+ "doneDefinition": [
+  "Pass SAA-C03 (720/1000)",
+  "Practice exams at 75%+ and 80%+"
+ ],
+ "notes": [
+  "65 questions, 130 minutes. Domains: Secure 30%, Resilient 26%, High-performing 24%, Cost-optimized 20%.",
+  "Labs are design-only or free-tier. Set an AWS Budgets alarm at $1 before any lab."
+ ],
+ "sources": [
+  {
+   "title": "Official SAA-C03 exam guide",
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+  },
+  {
+   "title": "AWS Skill Builder: free Official Practice Question Set",
+   "url": "https://skillbuilder.aws"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-012",
+      "title": "IAM policy evaluation logic",
+      "depth": "working",
+      "outcome": "Predict the result of any request given identity, resource, SCP and boundary policies.",
+      "keyPoints": [
+       "Explicit deny always wins; otherwise you need an explicit allow.",
+       "Identity policies, resource policies, permission boundaries and SCPs all intersect.",
+       "Use least privilege and conditions (aws:SourceIp, aws:PrincipalOrgID) to narrow access."
+      ],
+      "terms": [
+       "explicit deny",
+       "permission boundary",
+       "resource-based policy",
+       "condition key"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): use the IAM policy simulator on a test user with 2 policies.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain iam policy evaluation logic as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-016",
+      "title": "IAM roles, STS and cross-account access",
+      "depth": "working",
+      "outcome": "Design cross-account access without long-lived keys.",
+      "keyPoints": [
+       "Roles issue temporary credentials via STS AssumeRole.",
+       "Trust policy says who can assume; permission policy says what they can do.",
+       "Use external ID for third parties; instance profiles for EC2."
+      ],
+      "terms": [
+       "AssumeRole",
+       "trust policy",
+       "external ID",
+       "instance profile"
+      ],
+      "build": "Design lab (no AWS cost): draw account A's Lambda reading account B's S3 bucket, with both policies written out.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain iam roles, sts and cross-account access as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-022",
+      "title": "AWS Organizations and SCPs",
+      "depth": "working",
+      "outcome": "Explain how to enforce guardrails across many accounts.",
+      "keyPoints": [
+       "SCPs set maximum permissions; they never grant.",
+       "Apply to OUs; the management account is not restricted by SCPs.",
+       "Control Tower automates landing zones with guardrails."
+      ],
+      "terms": [
+       "SCP",
+       "OU",
+       "landing zone",
+       "guardrail"
+      ],
+      "build": "Design lab (no AWS cost): write an SCP that denies leaving approved regions except for global services.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain aws organizations and scps as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-026",
+      "title": "VPC fundamentals",
+      "depth": "working",
+      "outcome": "Build a two-tier VPC on paper: public and private subnets across 2 AZs.",
+      "keyPoints": [
+       "Subnets live in one AZ; route tables decide public (route to IGW) vs private.",
+       "NAT gateway lets private subnets reach the internet outbound only.",
+       "Plan CIDR ranges so they never overlap with peers or on-prem."
+      ],
+      "terms": [
+       "CIDR",
+       "internet gateway",
+       "NAT gateway",
+       "route table"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create a VPC with public/private subnets (no NAT gateway, it costs money) and inspect routes.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain vpc fundamentals as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-032",
+      "title": "Security groups vs network ACLs",
+      "depth": "working",
+      "outcome": "Pick the right control for a traffic rule and explain statefulness.",
+      "keyPoints": [
+       "Security groups: stateful, instance/ENI level, allow rules only.",
+       "NACLs: stateless, subnet level, allow and deny, ordered rules.",
+       "Reference security groups by ID to allow tier-to-tier traffic."
+      ],
+      "terms": [
+       "stateful",
+       "stateless",
+       "ephemeral ports",
+       "SG referencing"
+      ],
+      "build": "Design lab (no AWS cost): write SG rules for ALB -> app -> RDS using SG references only.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain security groups vs network acls as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-036",
+      "title": "Encryption with KMS",
+      "depth": "working",
+      "outcome": "Choose between AWS managed keys, customer managed keys and CloudHSM.",
+      "keyPoints": [
+       "KMS uses envelope encryption: a data key encrypts data, the KMS key encrypts the data key.",
+       "Customer managed keys give key policies, rotation control and cross-account use.",
+       "Encryption at rest is per service; in transit is TLS."
+      ],
+      "terms": [
+       "envelope encryption",
+       "customer managed key",
+       "key policy",
+       "key rotation"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create a customer managed key (costs ~$1/month, delete after) or just read its key policy in docs.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain encryption with kms as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-042",
+      "title": "S3 security",
+      "depth": "working",
+      "outcome": "Lock down a bucket and share one object safely.",
+      "keyPoints": [
+       "Block Public Access at account level by default.",
+       "Bucket policies for resource access; presigned URLs for temporary sharing.",
+       "Object Ownership 'bucket owner enforced' disables ACLs."
+      ],
+      "terms": [
+       "Block Public Access",
+       "presigned URL",
+       "bucket policy",
+       "SSE-KMS"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create a private bucket and generate a presigned URL from the CLI.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain s3 security as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-046",
+      "title": "Secrets Manager vs Parameter Store",
+      "depth": "working",
+      "outcome": "Pick a secrets store for a given rotation and cost requirement.",
+      "keyPoints": [
+       "Secrets Manager: built-in rotation, cross-region replication, per-secret cost.",
+       "Parameter Store: cheaper, SecureString via KMS, no native rotation.",
+       "Never put secrets in code, AMIs or plain env files."
+      ],
+      "terms": [
+       "secret rotation",
+       "SecureString",
+       "replication"
+      ],
+      "build": "Design lab (no AWS cost): decide store + rotation for DB password, API key and feature flag.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain secrets manager vs parameter store as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-052",
+      "title": "VPC endpoints and PrivateLink",
+      "depth": "working",
+      "outcome": "Keep S3/DynamoDB and service traffic off the internet.",
+      "keyPoints": [
+       "Gateway endpoints: S3 and DynamoDB, route-table based, free.",
+       "Interface endpoints: ENIs with private IPs for most services, hourly cost.",
+       "PrivateLink exposes your own service to other VPCs privately."
+      ],
+      "terms": [
+       "gateway endpoint",
+       "interface endpoint",
+       "PrivateLink",
+       "endpoint policy"
+      ],
+      "build": "Design lab (no AWS cost): replace a NAT gateway path to S3 with a gateway endpoint and estimate savings.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain vpc endpoints and privatelink as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-056",
+      "title": "Edge protection: WAF, Shield, GuardDuty, Macie",
+      "depth": "working",
+      "outcome": "Map each threat to the right managed service.",
+      "keyPoints": [
+       "WAF: layer-7 rules on CloudFront/ALB/API Gateway.",
+       "Shield Standard is automatic; Advanced adds DDoS response and cost protection.",
+       "GuardDuty detects threats; Macie finds sensitive data in S3; Inspector scans vulnerabilities."
+      ],
+      "terms": [
+       "WAF rule",
+       "DDoS",
+       "threat detection",
+       "sensitive data discovery"
+      ],
+      "build": "Design lab (no AWS cost): build a threat -> service table for 8 threats.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain edge protection: waf, shield, guardduty, macie as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-062",
+      "title": "Cognito and app authentication",
+      "depth": "working",
+      "outcome": "Explain user pools vs identity pools.",
+      "keyPoints": [
+       "User pools: sign-up/sign-in, issue JWTs.",
+       "Identity pools: exchange tokens for temporary AWS credentials.",
+       "API Gateway can authorize with Cognito or Lambda authorizers."
+      ],
+      "terms": [
+       "user pool",
+       "identity pool",
+       "JWT",
+       "authorizer"
+      ],
+      "build": "Design lab (no AWS cost): sequence diagram: mobile app login -> upload to S3 with temporary credentials.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain cognito and app authentication as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-066",
+      "title": "Auditing: CloudTrail and Config",
+      "depth": "working",
+      "outcome": "Answer 'who changed what, when' and 'is it compliant'.",
+      "keyPoints": [
+       "CloudTrail records API calls; use an organization trail to a locked S3 bucket.",
+       "Config records resource configuration and evaluates rules.",
+       "Security Hub aggregates findings."
+      ],
+      "terms": [
+       "CloudTrail",
+       "Config rule",
+       "organization trail",
+       "Security Hub"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): look up the last 10 events in your CloudTrail event history (free).",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain auditing: cloudtrail and config as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-072",
+      "title": "Data protection and backups",
+      "depth": "working",
+      "outcome": "Design encryption and backup for S3, EBS and RDS.",
+      "keyPoints": [
+       "S3 versioning + Object Lock for WORM.",
+       "EBS snapshots are incremental; copy across regions for DR.",
+       "AWS Backup centralizes policies across services."
+      ],
+      "terms": [
+       "Object Lock",
+       "versioning",
+       "incremental snapshot",
+       "AWS Backup"
+      ],
+      "build": "Design lab (no AWS cost): write a backup policy table: data, RPO, method, retention.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain data protection and backups as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-076",
+      "title": "Secure application tiers",
+      "depth": "working",
+      "outcome": "Review a 3-tier architecture for security gaps.",
+      "keyPoints": [
+       "Only the load balancer is public; app and data tiers are private.",
+       "Use roles, not keys; encrypt everything; log everything.",
+       "Least privilege between tiers using SG references."
+      ],
+      "terms": [
+       "defense in depth",
+       "least privilege",
+       "blast radius"
+      ],
+      "build": "Design lab (no AWS cost): find 5 security issues in a deliberately bad diagram you draw.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain secure application tiers as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "Secure",
+   "days": [
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-082",
+      "title": "Domain 1 practice set",
+      "depth": "working",
+      "outcome": "Score 75%+ on 20 security questions.",
+      "keyPoints": [
+       "Do 20 timed questions (1.5 min each).",
+       "For each miss, write the rule you missed in one line.",
+       "Add those lines to the glossary."
+      ],
+      "terms": [
+       "question stem",
+       "distractor"
+      ],
+      "build": "Free: Skill Builder official practice question set, security questions.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain domain 1 practice set as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-086",
+      "title": "Security week review",
+      "depth": "working",
+      "outcome": "Explain IAM evaluation, VPC controls and KMS without notes.",
+      "keyPoints": [
+       "Redo the 3 weakest topics.",
+       "Record a 60s explanation of each.",
+       "Update weak-area list."
+      ],
+      "terms": [
+       "review"
+      ],
+      "build": "Free: re-run app tests on weeks 1-8 AWS topics.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain security week review as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Secure",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-091",
+      "title": "High availability: Multi-AZ vs multi-region",
+      "depth": "working",
+      "outcome": "Pick the right scope for an availability target.",
+      "keyPoints": [
+       "Multi-AZ protects against a data-center failure; multi-region against a regional outage.",
+       "Availability targets drive cost; don't over-engineer.",
+       "Stateless app tiers scale and fail over easily."
+      ],
+      "terms": [
+       "Availability Zone",
+       "RTO",
+       "RPO",
+       "stateless"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain high availability: multi-az vs multi-region as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-092",
+      "title": "Elastic Load Balancing and Auto Scaling",
+      "depth": "working",
+      "outcome": "Choose ALB, NLB or GWLB and a scaling policy.",
+      "keyPoints": [
+       "ALB: HTTP routing by path/host; NLB: TCP/UDP, static IPs, extreme performance; GWLB: third-party appliances.",
+       "Target tracking is the default scaling policy; step and scheduled for special cases.",
+       "Health checks + multiple AZs = self-healing."
+      ],
+      "terms": [
+       "target group",
+       "target tracking",
+       "health check",
+       "cross-zone"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain elastic load balancing and auto scaling as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-094",
+      "title": "Lab: ALB + Auto Scaling on paper, EC2 in free tier",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): launch one t-class instance behind no LB; practice user-data and termination. Draw the ALB/ASG version.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: alb + auto scaling on paper, ec2 in free tier as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-096",
+      "title": "Practice set: week 9 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 9 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-101",
+      "title": "SQS: queues, DLQs and visibility timeout",
+      "depth": "working",
+      "outcome": "Design a decoupled worker with retries and a DLQ.",
+      "keyPoints": [
+       "Standard: at-least-once, best-effort order; FIFO: exactly-once processing, ordered per group.",
+       "Visibility timeout must exceed processing time.",
+       "maxReceiveCount moves poison messages to a DLQ; redrive sends them back."
+      ],
+      "terms": [
+       "visibility timeout",
+       "DLQ",
+       "maxReceiveCount",
+       "message group ID"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain sqs: queues, dlqs and visibility timeout as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-102",
+      "title": "SNS fan-out and EventBridge",
+      "depth": "working",
+      "outcome": "Pick SNS, EventBridge or SQS for a messaging need.",
+      "keyPoints": [
+       "SNS: pub/sub push to many subscribers; SNS -> SQS fan-out for durable consumers.",
+       "EventBridge: event bus with content-based rules, SaaS and schedule sources.",
+       "Use filtering to avoid sending everything to everyone."
+      ],
+      "terms": [
+       "fan-out",
+       "event bus",
+       "event pattern",
+       "subscription filter"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain sns fan-out and eventbridge as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-104",
+      "title": "Lab: Queue + DLQ redrive",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create an SQS queue with a DLQ (maxReceiveCount 2), poison a message from the CLI, watch it move, redrive it. SQS free tier covers this.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: queue + dlq redrive as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-106",
+      "title": "Practice set: week 10 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 10 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-111",
+      "title": "Step Functions orchestration",
+      "depth": "working",
+      "outcome": "Choose Standard vs Express and the right wait pattern.",
+      "keyPoints": [
+       "Standard: long-running, exactly-once, auditable; Express: high-volume, short.",
+       "Wait state pauses for a time; .waitForTaskToken pauses until an external callback returns the token.",
+       "Built-in retry/catch replaces custom error code."
+      ],
+      "terms": [
+       "state machine",
+       "Wait state",
+       "task token",
+       "Retry/Catch"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain step functions orchestration as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-112",
+      "title": "Lambda resilience and limits",
+      "depth": "working",
+      "outcome": "Design Lambda for retries, concurrency and failures.",
+      "keyPoints": [
+       "Async invocations retry and can send failures to a destination or DLQ.",
+       "Reserved concurrency caps a function; provisioned concurrency removes cold starts.",
+       "15-minute max: use Step Functions or ECS for longer work."
+      ],
+      "terms": [
+       "reserved concurrency",
+       "provisioned concurrency",
+       "on-failure destination",
+       "cold start"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lambda resilience and limits as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-114",
+      "title": "Lab: Step Functions callback pattern",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): build a state machine with a Wait state and a Lambda task; then read how .waitForTaskToken differs. Delete after.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: step functions callback pattern as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-116",
+      "title": "Practice set: week 11 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 11 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-121",
+      "title": "RDS Multi-AZ and read replicas",
+      "depth": "working",
+      "outcome": "Explain HA vs read scaling for RDS.",
+      "keyPoints": [
+       "Multi-AZ: synchronous standby for failover, not for reads (classic).",
+       "Read replicas: async, for read scaling and cross-region DR.",
+       "RDS Proxy pools connections for Lambda-heavy apps."
+      ],
+      "terms": [
+       "synchronous replication",
+       "read replica",
+       "failover",
+       "RDS Proxy"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain rds multi-az and read replicas as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-122",
+      "title": "Aurora",
+      "depth": "working",
+      "outcome": "Choose Aurora features for scale and DR.",
+      "keyPoints": [
+       "Storage replicated 6 ways across 3 AZs; up to 15 replicas.",
+       "Aurora Global Database for low-latency global reads and fast regional recovery.",
+       "Serverless v2 scales capacity in fine steps."
+      ],
+      "terms": [
+       "cluster volume",
+       "Global Database",
+       "Serverless v2",
+       "reader endpoint"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain aurora as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-124",
+      "title": "Lab: RDS failover thought experiment",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): write the timeline of a Multi-AZ failover and what the app sees (DNS, connections, retries).",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: rds failover thought experiment as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-126",
+      "title": "Practice set: week 12 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 12 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-131",
+      "title": "DynamoDB design",
+      "depth": "working",
+      "outcome": "Model a table with keys and indexes for given access patterns.",
+      "keyPoints": [
+       "Partition key distributes data; sort key orders within a partition.",
+       "GSI: different keys, eventual consistency; LSI: same partition key, created at table creation.",
+       "On-demand vs provisioned capacity; DAX for microsecond reads; Streams for change events."
+      ],
+      "terms": [
+       "partition key",
+       "GSI",
+       "DAX",
+       "DynamoDB Streams"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain dynamodb design as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-132",
+      "title": "Disaster recovery strategies",
+      "depth": "working",
+      "outcome": "Match RTO/RPO to backup-restore, pilot light, warm standby or active-active.",
+      "keyPoints": [
+       "Backup & restore: cheapest, hours of RTO.",
+       "Pilot light: core data live, compute off; warm standby: scaled-down copy running.",
+       "Multi-site active-active: lowest RTO/RPO, highest cost."
+      ],
+      "terms": [
+       "pilot light",
+       "warm standby",
+       "active-active",
+       "RTO/RPO"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain disaster recovery strategies as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-134",
+      "title": "Lab: DynamoDB single-table model",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create an on-demand table for an orders app with a GSI; put/query 10 items from the CLI. Delete after.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: dynamodb single-table model as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-136",
+      "title": "Practice set: week 13 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 13 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "theme": "High-performing + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-141",
+      "title": "Route 53 routing policies",
+      "depth": "working",
+      "outcome": "Pick a routing policy for a scenario.",
+      "keyPoints": [
+       "Simple, weighted, latency, failover, geolocation, geoproximity, multivalue.",
+       "Health checks drive failover routing.",
+       "Alias records point to AWS resources at the zone apex for free."
+      ],
+      "terms": [
+       "alias record",
+       "failover routing",
+       "latency routing",
+       "health check"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain route 53 routing policies as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-142",
+      "title": "CloudFront and Global Accelerator",
+      "depth": "working",
+      "outcome": "Choose between caching at the edge and anycast acceleration.",
+      "keyPoints": [
+       "CloudFront caches HTTP content at edge; OAC keeps S3 origins private.",
+       "Global Accelerator: static anycast IPs, fast failover, non-HTTP traffic.",
+       "Cache behaviors and TTLs control hit ratio."
+      ],
+      "terms": [
+       "edge location",
+       "origin access control",
+       "anycast IP",
+       "cache hit ratio"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain cloudfront and global accelerator as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-144",
+      "title": "Lab: Route 53 + CloudFront design",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): design failover between two regions with health checks and CloudFront in front.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: route 53 + cloudfront design as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-146",
+      "title": "Practice set: week 14 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 14 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "theme": "High-performing + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-151",
+      "title": "EC2 instance types and placement groups",
+      "depth": "working",
+      "outcome": "Choose instance family and placement for a workload.",
+      "keyPoints": [
+       "Families: general, compute, memory, storage, accelerated.",
+       "Cluster placement: low latency in one AZ; spread: separate hardware; partition: large distributed systems.",
+       "Graviton often gives better price-performance."
+      ],
+      "terms": [
+       "instance family",
+       "cluster placement group",
+       "spread placement",
+       "Graviton"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain ec2 instance types and placement groups as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-152",
+      "title": "EBS, EFS, FSx and instance store",
+      "depth": "working",
+      "outcome": "Pick block, file or ephemeral storage for a workload.",
+      "keyPoints": [
+       "EBS: block, one AZ, gp3 default, io2 for high IOPS.",
+       "EFS: shared NFS across AZs for Linux; FSx for Windows/Lustre/NetApp/OpenZFS.",
+       "Instance store: fastest but lost on stop."
+      ],
+      "terms": [
+       "gp3",
+       "IOPS",
+       "EFS",
+       "instance store"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain ebs, efs, fsx and instance store as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-154",
+      "title": "Lab: Storage chooser",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): for 8 workloads pick EBS type / EFS / FSx / instance store and justify in one line each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: storage chooser as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-156",
+      "title": "Practice set: week 15 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 15 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "theme": "Cost-optimized + High-performing",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-161",
+      "title": "S3 storage classes and lifecycle",
+      "depth": "working",
+      "outcome": "Choose classes and lifecycle rules for access patterns.",
+      "keyPoints": [
+       "Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant/Flexible/Deep Archive.",
+       "Lifecycle rules transition and expire objects.",
+       "Intelligent-Tiering when access is unknown."
+      ],
+      "terms": [
+       "storage class",
+       "lifecycle rule",
+       "Intelligent-Tiering",
+       "retrieval time"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain s3 storage classes and lifecycle as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Cost-optimized",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-162",
+      "title": "S3 performance and data transfer",
+      "depth": "working",
+      "outcome": "Speed up large uploads and global access.",
+      "keyPoints": [
+       "Multipart upload for large objects; byte-range fetches for parallel reads.",
+       "Transfer Acceleration uses edge locations for long-distance uploads.",
+       "S3 scales per prefix; spread keys for very high request rates."
+      ],
+      "terms": [
+       "multipart upload",
+       "Transfer Acceleration",
+       "prefix",
+       "byte-range fetch"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain s3 performance and data transfer as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-164",
+      "title": "Lab: S3 lifecycle",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): create a bucket with a lifecycle rule to Standard-IA after 30 days and expiry after 365. Delete after.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: s3 lifecycle as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-166",
+      "title": "Practice set: week 16 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 16 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "theme": "High-performing + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-171",
+      "title": "Caching with ElastiCache",
+      "depth": "working",
+      "outcome": "Pick Redis vs Memcached and a caching strategy.",
+      "keyPoints": [
+       "Redis (Valkey/Redis OSS): persistence, replication, data structures; Memcached: simple, multithreaded.",
+       "Lazy loading vs write-through; set TTLs.",
+       "Cache in front of read-heavy DBs to cut cost and latency."
+      ],
+      "terms": [
+       "lazy loading",
+       "write-through",
+       "TTL",
+       "cache stampede"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain caching with elasticache as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-172",
+      "title": "API Gateway",
+      "depth": "working",
+      "outcome": "Choose REST vs HTTP API and protect a backend.",
+      "keyPoints": [
+       "HTTP API: cheaper, simpler; REST API: more features (usage plans, caching, request validation).",
+       "Throttling and usage plans protect backends.",
+       "Integrations: Lambda, HTTP, AWS services, VPC Link."
+      ],
+      "terms": [
+       "throttling",
+       "usage plan",
+       "VPC Link",
+       "stage"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain api gateway as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-174",
+      "title": "Lab: Cache strategy",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): add a cache to a read-heavy API; write the invalidation rule and the stampede protection.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: cache strategy as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-176",
+      "title": "Practice set: week 17 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 17 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "theme": "High-performing + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-181",
+      "title": "Containers: ECS, Fargate and EKS",
+      "depth": "working",
+      "outcome": "Pick a container platform.",
+      "keyPoints": [
+       "ECS: AWS-native orchestration; EKS: Kubernetes.",
+       "Fargate: serverless compute for both; EC2 launch type for control or GPUs.",
+       "ECR stores images."
+      ],
+      "terms": [
+       "task definition",
+       "Fargate",
+       "service",
+       "ECR"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain containers: ecs, fargate and eks as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-182",
+      "title": "Streaming: Kinesis, Firehose and MSK",
+      "depth": "working",
+      "outcome": "Pick a streaming service.",
+      "keyPoints": [
+       "Kinesis Data Streams: shards, custom consumers, replay.",
+       "Firehose: fully managed delivery to S3/Redshift/OpenSearch with buffering.",
+       "MSK: managed Kafka for Kafka compatibility."
+      ],
+      "terms": [
+       "shard",
+       "retention",
+       "delivery stream",
+       "consumer"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain streaming: kinesis, firehose and msk as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-184",
+      "title": "Lab: Container platform choice",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): same app on ECS/Fargate vs EKS vs Lambda: write a 3-row trade-off table.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: container platform choice as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-186",
+      "title": "Practice set: week 18 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 18 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "theme": "High-performing + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-191",
+      "title": "Analytics: Athena, Glue, Redshift, Lake Formation",
+      "depth": "working",
+      "outcome": "Design a basic data lake.",
+      "keyPoints": [
+       "S3 data lake + Glue Data Catalog + Athena for serverless SQL.",
+       "Columnar formats (Parquet) and partitioning cut Athena cost.",
+       "Redshift for warehousing; Lake Formation for fine-grained permissions."
+      ],
+      "terms": [
+       "data lake",
+       "Glue Data Catalog",
+       "Parquet",
+       "partitioning"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain analytics: athena, glue, redshift, lake formation as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-192",
+      "title": "Databases: picking the right engine",
+      "depth": "working",
+      "outcome": "Match workloads to RDS, Aurora, DynamoDB, ElastiCache, Neptune, OpenSearch, Timestream.",
+      "keyPoints": [
+       "Relational + joins: RDS/Aurora; key-value at scale: DynamoDB.",
+       "Graph: Neptune; search: OpenSearch; time series: Timestream.",
+       "Purpose-built beats one-size-fits-all."
+      ],
+      "terms": [
+       "purpose-built database",
+       "OLTP",
+       "OLAP"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain databases: picking the right engine as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-194",
+      "title": "Lab: Athena on sample data",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free-tier lab (set a $1 AWS Budgets alarm first, delete everything after): upload a small CSV to S3, crawl or define the table, query with Athena (charged per data scanned; tiny file costs ~0).",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: athena on sample data as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-196",
+      "title": "Practice set: week 19 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 19 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "theme": "Resilient + High-performing",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-201",
+      "title": "Hybrid networking: VPN, Direct Connect, Transit Gateway",
+      "depth": "working",
+      "outcome": "Connect on-prem and many VPCs.",
+      "keyPoints": [
+       "Site-to-Site VPN: fast to set up, over internet; Direct Connect: private, consistent, takes weeks.",
+       "Transit Gateway: hub for many VPCs and on-prem.",
+       "VPC peering is non-transitive."
+      ],
+      "terms": [
+       "Direct Connect",
+       "Transit Gateway",
+       "non-transitive",
+       "BGP"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain hybrid networking: vpn, direct connect, transit gateway as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-202",
+      "title": "Migration: DataSync, Snow, DMS, MGN",
+      "depth": "working",
+      "outcome": "Pick a migration tool by data size and type.",
+      "keyPoints": [
+       "DataSync: online file transfer; Snow Family: offline bulk.",
+       "DMS for databases (with SCT for engine changes).",
+       "Application Migration Service for lift-and-shift servers."
+      ],
+      "terms": [
+       "DataSync",
+       "Snowball",
+       "DMS",
+       "rehost"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain migration: datasync, snow, dms, mgn as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "High-performing",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-204",
+      "title": "Lab: Hybrid network diagram",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): connect 3 VPCs and an office using Transit Gateway + VPN; mark routing.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: hybrid network diagram as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-206",
+      "title": "Practice set: week 20 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 20 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "theme": "Cost-optimized + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-211",
+      "title": "EC2 purchasing options",
+      "depth": "working",
+      "outcome": "Cut compute cost with the right purchase model.",
+      "keyPoints": [
+       "On-Demand: flexible; Savings Plans/Reserved: 1-3 year commitment; Spot: up to large discounts, can be interrupted.",
+       "Mix: baseline on Savings Plans, spikes on On-Demand, batch on Spot.",
+       "Right-size before committing."
+      ],
+      "terms": [
+       "Savings Plans",
+       "Reserved Instance",
+       "Spot interruption",
+       "right-sizing"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain ec2 purchasing options as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Cost-optimized",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-212",
+      "title": "Cost visibility tools",
+      "depth": "working",
+      "outcome": "Find and control spend.",
+      "keyPoints": [
+       "Cost Explorer for trends; Budgets for alerts; Cost and Usage Report for detail.",
+       "Cost allocation tags per team/app.",
+       "Compute Optimizer and Trusted Advisor suggest savings."
+      ],
+      "terms": [
+       "cost allocation tag",
+       "AWS Budgets",
+       "CUR",
+       "Compute Optimizer"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain cost visibility tools as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Cost-optimized",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-214",
+      "title": "Lab: Cost review of your own account",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Free: open Cost Explorer and Budgets; tag 3 resources; create a $1 and $5 budget alert.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: cost review of your own account as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-216",
+      "title": "Practice set: week 21 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 21 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "theme": "Cost-optimized + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-221",
+      "title": "Network and data transfer cost",
+      "depth": "working",
+      "outcome": "Spot hidden network costs.",
+      "keyPoints": [
+       "Inter-AZ and internet egress cost money; ingress is usually free.",
+       "NAT gateway processing is expensive: use VPC endpoints for S3/DynamoDB.",
+       "CloudFront can lower egress cost for web content."
+      ],
+      "terms": [
+       "data transfer",
+       "NAT processing",
+       "egress"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain network and data transfer cost as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Cost-optimized",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-222",
+      "title": "Serverless and storage cost trade-offs",
+      "depth": "working",
+      "outcome": "Compare Lambda vs containers vs EC2 cost at different loads.",
+      "keyPoints": [
+       "Lambda is cheapest at low/spiky load; steady high load often favors containers or EC2.",
+       "Storage: lifecycle to colder classes; delete unused snapshots and volumes.",
+       "DynamoDB on-demand vs provisioned depends on predictability."
+      ],
+      "terms": [
+       "break-even",
+       "steady state",
+       "orphaned resources"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain serverless and storage cost trade-offs as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Cost-optimized",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-224",
+      "title": "Lab: Cost-cut a bad architecture",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): find 6 savings in a diagram with NAT-heavy S3 traffic, gp2 volumes, idle RDS, no lifecycle.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: cost-cut a bad architecture as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-226",
+      "title": "Practice set: week 22 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 22 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "theme": "Resilient + Hands-on",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-231",
+      "title": "Well-Architected Framework",
+      "depth": "working",
+      "outcome": "Review a design against the six pillars.",
+      "keyPoints": [
+       "Pillars: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.",
+       "The exam's domains map to four of them.",
+       "Use the WA Tool questions as a checklist."
+      ],
+      "terms": [
+       "pillar",
+       "trade-off",
+       "lens"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain well-architected framework as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-232",
+      "title": "Observability: CloudWatch and X-Ray",
+      "depth": "working",
+      "outcome": "Design monitoring and alerting for an app.",
+      "keyPoints": [
+       "Metrics, logs, alarms, dashboards in CloudWatch.",
+       "X-Ray traces requests across services.",
+       "Alarm on symptoms (latency, errors), not just CPU."
+      ],
+      "terms": [
+       "alarm",
+       "metric filter",
+       "trace",
+       "composite alarm"
+      ],
+      "build": "Design lab (no AWS cost): draw the architecture for this topic and list 3 failure modes and the AWS feature that handles each.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain observability: cloudwatch and x-ray as if answering a design-review question.",
+      "kind": "learn",
+      "domain": "Resilient",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-234",
+      "title": "Lab: Well-Architected self-review",
+      "depth": "working",
+      "outcome": "Finish the lab and write 3 lines: what you built, what surprised you, what it costs.",
+      "keyPoints": [
+       "Set the $1 budget alarm before touching anything.",
+       "Screenshot or note each step.",
+       "Delete resources and confirm in the console."
+      ],
+      "terms": [
+       "teardown",
+       "cost guardrail"
+      ],
+      "build": "Design lab (no AWS cost): run the Well-Architected questions on the study-quest backend (Cloudflare) as if it were AWS.",
+      "learn": [
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain lab: well-architected self-review as if answering a design-review question.",
+      "kind": "lab",
+      "domain": "Hands-on",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-236",
+      "title": "Practice set: week 23 topics",
+      "depth": "working",
+      "outcome": "Score 75%+ on 15-20 timed questions covering this week.",
+      "keyPoints": [
+       "1.5 minutes per question, no notes.",
+       "For each miss, write the rule in one line.",
+       "Add new terms to the glossary."
+      ],
+      "terms": [
+       "distractor",
+       "keyword in stem"
+      ],
+      "build": "Free: Skill Builder official practice questions + the app's generated quiz.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain practice set: week 23 topics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Practice",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "theme": "Weak areas + Exam prep",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-241",
+      "title": "Weak domain deep-dive 1",
+      "depth": "working",
+      "outcome": "Fix the weakest domain from practice data.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain weak domain deep-dive 1 as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Weak areas",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-242",
+      "title": "Weak domain deep-dive 2",
+      "depth": "working",
+      "outcome": "Fix the second weakest domain.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain weak domain deep-dive 2 as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Weak areas",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-244",
+      "title": "Full practice exam 1",
+      "depth": "working",
+      "outcome": "Score 75%+ on a timed 65-question exam.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain full practice exam 1 as if answering a design-review question.",
+      "kind": "exam",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-246",
+      "title": "Review practice exam 1",
+      "depth": "working",
+      "outcome": "Write the rule behind every miss.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain review practice exam 1 as if answering a design-review question.",
+      "kind": "exam",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "theme": "Exam prep",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-251",
+      "title": "Security + resilience rapid review",
+      "depth": "working",
+      "outcome": "Explain 10 security and 10 resilience rules from memory.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain security + resilience rapid review as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-252",
+      "title": "Performance + cost rapid review",
+      "depth": "working",
+      "outcome": "Explain 10 performance and 10 cost rules from memory.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain performance + cost rapid review as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-254",
+      "title": "Full practice exam 2",
+      "depth": "working",
+      "outcome": "Score 80%+.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain full practice exam 2 as if answering a design-review question.",
+      "kind": "exam",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-256",
+      "title": "Review practice exam 2 and book the exam",
+      "depth": "working",
+      "outcome": "Book the exam if both mocks are 75%+ and the last is 80%+.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain review practice exam 2 and book the exam as if answering a design-review question.",
+      "kind": "exam",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "theme": "Exam prep + Exam",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "aws-261",
+      "title": "Final light review",
+      "depth": "working",
+      "outcome": "Skim your glossary and miss-list only.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain final light review as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "aws-262",
+      "title": "Exam logistics",
+      "depth": "working",
+      "outcome": "Check ID, room, OnVUE system test, time zone.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain exam logistics as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "aws-264",
+      "title": "Rest day",
+      "depth": "working",
+      "outcome": "No new material. Sleep.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain rest day as if answering a design-review question.",
+      "kind": "review",
+      "domain": "Exam prep",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 6,
+     "topic": {
+      "id": "aws-266",
+      "title": "EXAM: SAA-C03",
+      "depth": "working",
+      "outcome": "Pass.",
+      "keyPoints": [
+       "Use your miss-list, not new material.",
+       "Timebox: 1 hour.",
+       "Log score in the app."
+      ],
+      "terms": [
+       "exam strategy"
+      ],
+      "build": "Free: Skill Builder practice set and your notes.",
+      "learn": [
+       {
+        "title": "AWS Skill Builder: free Official Practice Question Set",
+        "url": "https://skillbuilder.aws"
+       },
+       {
+        "title": "Official SAA-C03 exam guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain exam: saa-c03 as if answering a design-review question.",
+      "kind": "exam",
+      "domain": "Exam",
+      "minutes": 60
+     }
+    }
+   ]
+  }
+ ]
+}

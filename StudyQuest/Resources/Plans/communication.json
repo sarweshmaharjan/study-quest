@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "id": "communication",
+ "title": "Technical Communication",
+ "short": "COMMS",
+ "color": "neonGreen",
+ "icon": "waveform",
+ "deadline": {
+  "week": 26,
+  "label": "4-week avg explain score 8/10+"
+ },
+ "doneDefinition": [
+  "4-week average explain score 8/10+",
+  "Glossary terms used correctly in explanations"
+ ],
+ "notes": [
+  "Every topic in every goal adds terms to the glossary. Daily: one 60-second explanation drill."
+ ],
+ "sources": [],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-01",
+      "title": "Point first (BLUF)",
+      "depth": "working",
+      "outcome": "Open every update with the conclusion in one sentence.",
+      "keyPoints": [
+       "Bottom line up front: conclusion, then reason, then detail.",
+       "If they stop reading after one line, they still know the answer.",
+       "Cut warm-up phrases."
+      ],
+      "terms": [
+       "BLUF",
+       "executive summary"
+      ],
+      "build": "Free: rewrite your last 3 Slack/Chat updates point-first.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain point first (bluf) in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-02",
+      "title": "Reliability vocabulary",
+      "depth": "working",
+      "outcome": "Use availability, durability, resilience and fault tolerance correctly.",
+      "keyPoints": [
+       "Availability: % of time it serves requests. Durability: data is not lost.",
+       "Resilience: recovers from failure. Fault tolerance: keeps working during failure.",
+       "Never say 'it's reliable' without the metric."
+      ],
+      "terms": [
+       "availability",
+       "durability",
+       "resilience",
+       "fault tolerance"
+      ],
+      "build": "Free: explain your current service's availability in one sentence with a number.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain reliability vocabulary in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-03",
+      "title": "Distributed-systems vocabulary",
+      "depth": "working",
+      "outcome": "Use idempotent, eventual consistency, quorum, partition correctly.",
+      "keyPoints": [
+       "Idempotent: same result if repeated.",
+       "Eventual consistency: replicas converge over time.",
+       "Quorum: majority agreement for reads/writes."
+      ],
+      "terms": [
+       "idempotent",
+       "eventual consistency",
+       "quorum",
+       "partition"
+      ],
+      "build": "Free: 60s explanation drill using all four terms.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain distributed-systems vocabulary in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-04",
+      "title": "Explain a design in 90 seconds",
+      "depth": "working",
+      "outcome": "Present context -> problem -> options -> recommendation -> ask.",
+      "keyPoints": [
+       "One sentence each for context and problem.",
+       "Two options max, with trade-offs.",
+       "End with a clear ask."
+      ],
+      "terms": [
+       "trade-off",
+       "recommendation",
+       "ask"
+      ],
+      "build": "Free: record a 90s explanation of the Cash Pharmacy-style migration in generic terms.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain explain a design in 90 seconds in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-05",
+      "title": "Staying on topic",
+      "depth": "working",
+      "outcome": "Keep a discussion to one question and park the rest.",
+      "keyPoints": [
+       "State the question at the start.",
+       "Use a parking lot for side topics.",
+       "Summarize decisions at the end."
+      ],
+      "terms": [
+       "scope",
+       "parking lot",
+       "decision log"
+      ],
+      "build": "Free: in your next meeting, write the one question on top of your notes.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain staying on topic in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-06",
+      "title": "Asking good questions in design reviews",
+      "depth": "working",
+      "outcome": "Ask questions that expose risk without attacking.",
+      "keyPoints": [
+       "'What happens when X fails?' 'How do we know it worked?'",
+       "Ask about assumptions, limits and rollback.",
+       "One question at a time."
+      ],
+      "terms": [
+       "failure mode",
+       "assumption",
+       "rollback"
+      ],
+      "build": "Free: prepare 5 questions for the next design review.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain asking good questions in design reviews in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-07",
+      "title": "Status updates that work",
+      "depth": "working",
+      "outcome": "Write done / next / blocked updates.",
+      "keyPoints": [
+       "Done: outcomes, not activity.",
+       "Next: the one most important thing.",
+       "Blocked: what and who can unblock."
+      ],
+      "terms": [
+       "status update",
+       "blocker"
+      ],
+      "build": "Free: use the format for every update this week.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain status updates that work in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-08",
+      "title": "Incident communication",
+      "depth": "working",
+      "outcome": "Write an incident update: impact, mitigation, next update time.",
+      "keyPoints": [
+       "Impact first (who and how bad).",
+       "Current action and ETA if known.",
+       "Promise the next update time and keep it."
+      ],
+      "terms": [
+       "impact",
+       "mitigation",
+       "postmortem"
+      ],
+      "build": "Free: write a template you can reuse.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain incident communication in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-09",
+      "title": "Disagree and commit",
+      "depth": "working",
+      "outcome": "Push back with data, then commit to the decision.",
+      "keyPoints": [
+       "State the concern with evidence.",
+       "Offer an alternative.",
+       "Once decided, support it fully."
+      ],
+      "terms": [
+       "disagree and commit",
+       "evidence"
+      ],
+      "build": "Free: script one respectful pushback.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain disagree and commit in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-10",
+      "title": "Trade-off language",
+      "depth": "working",
+      "outcome": "Say 'we optimize X at the cost of Y' for every decision.",
+      "keyPoints": [
+       "Every design choice has a cost; name it.",
+       "Use comparative words: lower latency, higher cost.",
+       "Avoid 'best' without context."
+      ],
+      "terms": [
+       "trade-off",
+       "optimize for"
+      ],
+      "build": "Free: describe 3 past decisions with the X-at-the-cost-of-Y sentence.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain trade-off language in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-11",
+      "title": "Estimates and uncertainty",
+      "depth": "working",
+      "outcome": "Give estimates as ranges with confidence.",
+      "keyPoints": [
+       "Ranges beat single numbers.",
+       "Name the biggest unknown.",
+       "Update estimates as you learn."
+      ],
+      "terms": [
+       "estimate",
+       "confidence",
+       "unknown"
+      ],
+      "build": "Free: estimate your next task as a range and check later.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain estimates and uncertainty in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-12",
+      "title": "Performance vocabulary",
+      "depth": "working",
+      "outcome": "Use latency percentiles, throughput and saturation correctly.",
+      "keyPoints": [
+       "p50/p95/p99 latency; averages hide tails.",
+       "Throughput: work per second.",
+       "Saturation: how full a resource is."
+      ],
+      "terms": [
+       "p99",
+       "throughput",
+       "saturation",
+       "tail latency"
+      ],
+      "build": "Free: describe one endpoint's performance with p95 and throughput.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain performance vocabulary in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-13",
+      "title": "Security vocabulary",
+      "depth": "working",
+      "outcome": "Use authN, authZ, least privilege and blast radius correctly.",
+      "keyPoints": [
+       "Authentication: who you are. Authorization: what you can do.",
+       "Least privilege: only what is needed.",
+       "Blast radius: how much breaks if this fails."
+      ],
+      "terms": [
+       "authentication",
+       "authorization",
+       "least privilege",
+       "blast radius"
+      ],
+      "build": "Free: explain one IAM role using these terms.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain security vocabulary in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-14",
+      "title": "Data vocabulary",
+      "depth": "working",
+      "outcome": "Use OLTP/OLAP, schema evolution and backfill correctly.",
+      "keyPoints": [
+       "OLTP: transactions; OLAP: analytics.",
+       "Schema evolution: changing structure safely.",
+       "Backfill: reprocessing historical data."
+      ],
+      "terms": [
+       "OLTP",
+       "OLAP",
+       "schema evolution",
+       "backfill"
+      ],
+      "build": "Free: 60s explanation drill.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain data vocabulary in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-15",
+      "title": "Running a meeting",
+      "depth": "working",
+      "outcome": "Run a 30-minute meeting with agenda and outcomes.",
+      "keyPoints": [
+       "Agenda with the decision needed.",
+       "Timebox items.",
+       "End with owners and dates."
+      ],
+      "terms": [
+       "agenda",
+       "action item",
+       "owner"
+      ],
+      "build": "Free: run your next pod meeting this way.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain running a meeting in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-16",
+      "title": "Code-review feedback",
+      "depth": "working",
+      "outcome": "Write blocking, nit and question comments clearly.",
+      "keyPoints": [
+       "Label comments: blocking / nit / question.",
+       "Explain why, suggest how.",
+       "Praise specifically."
+      ],
+      "terms": [
+       "blocking",
+       "nit",
+       "suggestion"
+      ],
+      "build": "Free: label every review comment this week.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain code-review feedback in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-17",
+      "title": "Talking to non-engineers",
+      "depth": "working",
+      "outcome": "Explain a technical change to a business stakeholder.",
+      "keyPoints": [
+       "Start with impact on them.",
+       "No jargon, or define it once.",
+       "Use one analogy."
+      ],
+      "terms": [
+       "stakeholder",
+       "impact"
+      ],
+      "build": "Free: explain one feature to a non-engineer and ask them to repeat it back.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain talking to non-engineers in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-18",
+      "title": "Writing an ADR in plain words",
+      "depth": "working",
+      "outcome": "Write an ADR a new joiner understands.",
+      "keyPoints": [
+       "Short sentences, defined terms.",
+       "Options in a table.",
+       "Consequences honest, including negatives."
+      ],
+      "terms": [
+       "ADR",
+       "consequence"
+      ],
+      "build": "Free: write one ADR in under 300 words.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain writing an adr in plain words in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-19",
+      "title": "Blameless postmortem language",
+      "depth": "working",
+      "outcome": "Describe a failure without blame.",
+      "keyPoints": [
+       "Describe systems and decisions, not people.",
+       "'The alert did not fire' not 'X missed it'.",
+       "Actions fix the system."
+      ],
+      "terms": [
+       "blameless",
+       "contributing factor",
+       "action item"
+      ],
+      "build": "Free: rewrite a past incident note blamelessly.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain blameless postmortem language in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-20",
+      "title": "System design interview talk-track",
+      "depth": "working",
+      "outcome": "Narrate requirements -> entities -> API -> high-level -> deep dives.",
+      "keyPoints": [
+       "Clarify functional and non-functional requirements first.",
+       "State assumptions and numbers.",
+       "Drive the conversation; check in with the interviewer."
+      ],
+      "terms": [
+       "functional requirement",
+       "non-functional requirement",
+       "deep dive"
+      ],
+      "build": "Free: one Hello Interview problem, recorded out loud.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain system design interview talk-track in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-21",
+      "title": "Summarizing a long thread",
+      "depth": "working",
+      "outcome": "Summarize 50 messages in 5 lines.",
+      "keyPoints": [
+       "Decision, open questions, owners, dates.",
+       "Drop history unless it changes the decision.",
+       "Link to the source."
+      ],
+      "terms": [
+       "summary",
+       "open question"
+      ],
+      "build": "Free: summarize one long thread this week.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain summarizing a long thread in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-22",
+      "title": "Saying 'I don't know' well",
+      "depth": "working",
+      "outcome": "Answer unknowns honestly and with a next step.",
+      "keyPoints": [
+       "'I don't know yet; I'll check X and reply by Y.'",
+       "Separate facts from guesses.",
+       "Follow up on time."
+      ],
+      "terms": [
+       "follow-up",
+       "assumption"
+      ],
+      "build": "Free: practice the sentence in 3 situations.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain saying 'i don't know' well in 60 seconds: point first, then why, then an example.",
+      "kind": "learn",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-23",
+      "title": "Mock design review 1",
+      "depth": "working",
+      "outcome": "Score 7+/10 on a recorded design explanation.",
+      "keyPoints": [
+       "Record 3 minutes.",
+       "Score clarity, precision, focus.",
+       "Fix one thing."
+      ],
+      "terms": [
+       "self-review"
+      ],
+      "build": "Free: use the app's explain drill.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain mock design review 1 in 60 seconds: point first, then why, then an example.",
+      "kind": "review",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-24",
+      "title": "Mock design review 2",
+      "depth": "working",
+      "outcome": "Score 8+/10.",
+      "keyPoints": [
+       "Record again on a new topic.",
+       "Compare with last time.",
+       "Note the improvement."
+      ],
+      "terms": [
+       "self-review"
+      ],
+      "build": "Free: use the app's explain drill.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain mock design review 2 in 60 seconds: point first, then why, then an example.",
+      "kind": "review",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-25",
+      "title": "Mock system design interview",
+      "depth": "working",
+      "outcome": "Complete a 45-minute mock with the talk-track.",
+      "keyPoints": [
+       "Use a Hello Interview problem.",
+       "Record it.",
+       "Score yourself on the rubric."
+      ],
+      "terms": [
+       "mock interview"
+      ],
+      "build": "Free: Hello Interview (already paid).",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain mock system design interview in 60 seconds: point first, then why, then an example.",
+      "kind": "review",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "theme": "Communication",
+   "days": [
+    {
+     "weekday": 7,
+     "topic": {
+      "id": "com-26",
+      "title": "Final assessment",
+      "depth": "working",
+      "outcome": "4-week average explain score of 8/10 or more.",
+      "keyPoints": [
+       "Check the app's score trend.",
+       "Review glossary coverage.",
+       "Set the next 6-month goal."
+      ],
+      "terms": [
+       "assessment"
+      ],
+      "build": "Free: app stats screen.",
+      "learn": [],
+      "questions": [],
+      "explainPrompt": "Explain final assessment in 60 seconds: point first, then why, then an example.",
+      "kind": "exam",
+      "domain": "Communication",
+      "minutes": 60
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,793 @@
+{
+ "schemaVersion": 1,
+ "id": "claude-ccar-f",
+ "title": "Claude Certified Architect",
+ "short": "CLAUDE CERT",
+ "color": "neonPink",
+ "icon": "sparkles",
+ "deadline": {
+  "week": 8,
+  "label": "Exam end of week 8"
+ },
+ "doneDefinition": [
+  "Pass CCAR-F (720/1000)",
+  "Two mocks at 80%+ before booking"
+ ],
+ "notes": [
+  "Registration needs a Claude Partner Network company email: confirm your employer is a partner before booking.",
+  "Domain weights come from third-party summaries of the official guide; check the official PDF on Anthropic Academy."
+ ],
+ "sources": [
+  {
+   "title": "Anthropic Academy (official exam guide)",
+   "url": "https://anthropic.skilljar.com"
+  },
+  {
+   "title": "Claude docs",
+   "url": "https://docs.claude.com"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Agentic architecture + Tool design & MCP",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-01",
+      "title": "Messages API and the request loop",
+      "depth": "working",
+      "outcome": "Describe a Messages API call end to end and name every stop_reason you must handle.",
+      "keyPoints": [
+       "A request has model, max_tokens, system, messages (alternating user/assistant) and optional tools.",
+       "stop_reason tells you why generation stopped: end_turn, tool_use, max_tokens, stop_sequence, pause_turn, refusal.",
+       "Your code owns the loop: Claude never runs anything itself; you decide what to do with each stop_reason."
+      ],
+      "terms": [
+       "stop_reason",
+       "system prompt",
+       "content block",
+       "max_tokens"
+      ],
+      "build": "Free: write a 30-line script (any language) with a fake model response JSON and a switch on stop_reason. No API key needed.",
+      "learn": [
+       {
+        "title": "Claude API docs: Messages",
+        "url": "https://docs.claude.com/en/api/messages"
+       },
+       {
+        "title": "Anthropic Academy: Building with the Claude API",
+        "url": "https://anthropic.skilljar.com"
+       }
+      ],
+      "questions": [
+       {
+        "q": "A response ends with stop_reason 'max_tokens'. What is the safest default handling?",
+        "choices": [
+         "Treat it as a finished answer",
+         "Continue or retry with a larger max_tokens, and never parse it as complete JSON",
+         "Send a tool_result",
+         "Raise the temperature"
+        ],
+        "answer": 1,
+        "why": "The output was cut off. Anything structured in it may be incomplete."
+       },
+       {
+        "q": "Which component actually executes a tool call?",
+        "choices": [
+         "Claude",
+         "Your application code",
+         "The MCP spec",
+         "Anthropic's servers always"
+        ],
+        "answer": 1,
+        "why": "Claude only requests a tool; client tools run in your code and you return the result."
+       }
+      ],
+      "explainPrompt": "Explain messages api and the request loop to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Agentic architecture",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-02",
+      "title": "Tool use loop and tool_choice",
+      "depth": "working",
+      "outcome": "Draw the tool-use loop and pick the right tool_choice for a scenario.",
+      "keyPoints": [
+       "On stop_reason tool_use: run each tool_use block, reply with a user message of tool_result blocks matched by tool_use_id.",
+       "tool_choice: auto (model decides), any (must use some tool), tool (force one named tool), none (no tools).",
+       "Return errors as tool_result with is_error true so the model can recover instead of crashing the loop."
+      ],
+      "terms": [
+       "tool_use_id",
+       "tool_result",
+       "tool_choice",
+       "is_error"
+      ],
+      "build": "Free: extend Monday's script with two fake tools and a loop that stops on end_turn or after 5 iterations.",
+      "learn": [
+       {
+        "title": "Tool use overview",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "You need Claude to always return data through your 'extract_invoice' tool. Which tool_choice?",
+        "choices": [
+         "auto",
+         "any",
+         "{type: tool, name: extract_invoice}",
+         "none"
+        ],
+        "answer": 2,
+        "why": "Forcing a specific tool guarantees that schema is used."
+       },
+       {
+        "q": "A tool times out. Best response to the model?",
+        "choices": [
+         "Drop the turn",
+         "Return a tool_result with is_error true and a short reason",
+         "Restart the conversation",
+         "Return an empty string"
+        ],
+        "answer": 1,
+        "why": "An explicit error contract lets the model retry or choose another path."
+       }
+      ],
+      "explainPrompt": "Explain tool use loop and tool_choice to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Tool design & MCP",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Agentic architecture",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-03",
+      "title": "Agent SDK loop and session state",
+      "depth": "working",
+      "outcome": "Explain what the Agent SDK gives you over a hand-written loop, and where session state lives.",
+      "keyPoints": [
+       "The Agent SDK packages the agent loop Claude Code uses: tool execution, permissions, context handling, subagents.",
+       "Session state (conversation, tool results) must be persisted if you want to resume; design what is saved and why.",
+       "Bound every loop: max turns, budget, and a clear exit condition, or agents can spin."
+      ],
+      "terms": [
+       "agent loop",
+       "session",
+       "permission mode",
+       "max turns"
+      ],
+      "build": "Free: read the SDK overview and write a one-page design note: which tools, which permissions, what stops the loop.",
+      "learn": [
+       {
+        "title": "Agent SDK overview",
+        "url": "https://docs.claude.com/en/api/agent-sdk/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Your agent occasionally loops forever calling the same search tool. First fix?",
+        "choices": [
+         "Raise max_tokens",
+         "Add a max-turns limit plus a repeat-call check and escalation",
+         "Remove the system prompt",
+         "Use a bigger model"
+        ],
+        "answer": 1,
+        "why": "Hard bounds and loop detection are architectural guards; model size does not fix control flow."
+       }
+      ],
+      "explainPrompt": "Explain agent sdk loop and session state to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Agentic architecture",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-04",
+      "title": "Orchestration patterns and subagents",
+      "depth": "deep",
+      "outcome": "Choose between single agent, hub-and-spoke and multi-agent for a scenario and justify it.",
+      "keyPoints": [
+       "Start with a single agent; add more only when tasks are parallel or need isolated context.",
+       "Hub-and-spoke: an orchestrator delegates to subagents that each get a fresh context and return a short summary.",
+       "Subagent isolation keeps the main context clean but costs tokens and loses shared detail: pass exactly what they need."
+      ],
+      "terms": [
+       "orchestrator",
+       "subagent",
+       "context isolation",
+       "fan-out"
+      ],
+      "build": "Free: sketch (paper or Excalidraw) a multi-agent research system: orchestrator, 3 subagents, what each receives and returns.",
+      "learn": [
+       {
+        "title": "Anthropic engineering blog: building effective agents",
+        "url": "https://www.anthropic.com/engineering"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Why give a subagent its own context window?",
+        "choices": [
+         "It is cheaper in every case",
+         "It keeps exploratory noise out of the orchestrator's context",
+         "Subagents cannot use tools otherwise",
+         "It removes the need for prompts"
+        ],
+        "answer": 1,
+        "why": "Isolation is the main benefit; it usually costs more tokens, not fewer."
+       }
+      ],
+      "explainPrompt": "Explain orchestration patterns and subagents to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Agentic architecture",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Agentic architecture + Prompting & structured output",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-05",
+      "title": "Escalation and human-in-the-loop",
+      "depth": "working",
+      "outcome": "Define escalation rules and a structured handoff for a support agent.",
+      "keyPoints": [
+       "Escalate on explicit criteria: low confidence, policy boundary, repeated failure, user request, high-impact action.",
+       "A handoff carries a structured summary: goal, what was tried, current state, open question.",
+       "Irreversible or high-impact actions need approval gates, not just a prompt instruction."
+      ],
+      "terms": [
+       "escalation",
+       "handoff",
+       "approval gate",
+       "confidence threshold"
+      ],
+      "build": "Free: write the escalation policy (one page) for a pharmacy-support style agent using made-up, generic data only.",
+      "learn": [
+       {
+        "title": "Claude docs: guardrails and reducing hallucinations",
+        "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+       }
+      ],
+      "questions": [
+       {
+        "q": "An agent can issue refunds. Most reliable control for refunds above a limit?",
+        "choices": [
+         "Tell it in the system prompt to be careful",
+         "Enforce a code-level approval step before the refund tool executes",
+         "Lower temperature",
+         "Add few-shot examples"
+        ],
+        "answer": 1,
+        "why": "Deterministic enforcement beats instructions for high-impact actions."
+       }
+      ],
+      "explainPrompt": "Explain escalation and human-in-the-loop to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Agentic architecture",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-06",
+      "title": "System prompts and instruction hierarchy",
+      "depth": "working",
+      "outcome": "Write a production system prompt with role, rules, format and examples, and explain the priority order.",
+      "keyPoints": [
+       "Put stable role, rules and output format in the system prompt; put task data in user turns.",
+       "Use XML-style tags to separate instructions from data so the model does not confuse them.",
+       "Few-shot examples steer format strongly; make them varied so the model does not copy one example's content."
+      ],
+      "terms": [
+       "system prompt",
+       "few-shot",
+       "XML tags",
+       "instruction hierarchy"
+      ],
+      "build": "Free: rewrite one vague prompt you use at work (no client data) into a tagged prompt with 2 examples.",
+      "learn": [
+       {
+        "title": "Prompt engineering overview",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Where should untrusted user-supplied document text go?",
+        "choices": [
+         "Inside the system prompt as rules",
+         "In the user turn, wrapped in clear tags and treated as data",
+         "In tool descriptions",
+         "Nowhere"
+        ],
+        "answer": 1,
+        "why": "Separating data from instructions reduces prompt injection and confusion."
+       }
+      ],
+      "explainPrompt": "Explain system prompts and instruction hierarchy to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Prompting & structured output",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Prompting & structured output + Tool design & MCP",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-07",
+      "title": "Structured output with validation and retry",
+      "depth": "deep",
+      "outcome": "Build a JSON-extraction pipeline that validates against a schema and retries with the error.",
+      "keyPoints": [
+       "Define a JSON schema (or a forced tool's input_schema) for the output.",
+       "Validate in code; on failure send the validation error back and retry a bounded number of times.",
+       "Log failures and fall back (human review or a default) when retries run out."
+      ],
+      "terms": [
+       "JSON schema",
+       "validation",
+       "bounded retry",
+       "fallback"
+      ],
+      "build": "Free: write a validator for a 'medication order' JSON (fake data) and a retry function that feeds errors back.",
+      "learn": [
+       {
+        "title": "Structured outputs / tool use for JSON",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Extraction returns invalid JSON 3% of the time. Best design?",
+        "choices": [
+         "Ignore failures",
+         "Validate, retry with the validation error up to N times, then route to fallback",
+         "Ask the model to 'be careful'",
+         "Disable tools"
+        ],
+        "answer": 1,
+        "why": "Validation plus bounded retries plus fallback is the standard reliability pattern."
+       }
+      ],
+      "explainPrompt": "Explain structured output with validation and retry to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Prompting & structured output",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-08",
+      "title": "Designing tools: descriptions and error contracts",
+      "depth": "deep",
+      "outcome": "Write a tool definition a model will use correctly on the first try.",
+      "keyPoints": [
+       "The description is the model's only manual: say when to use it, when not to, and what each parameter means.",
+       "Keep tools small and deterministic; prefer several clear tools over one tool with a mode flag.",
+       "Return compact, structured results and explicit errors; huge outputs waste context."
+      ],
+      "terms": [
+       "input_schema",
+       "tool description",
+       "error contract",
+       "idempotent tool"
+      ],
+      "build": "Free: write 3 tool definitions (JSON) for a ticketing system and have a friend or Claude critique the descriptions.",
+      "learn": [
+       {
+        "title": "Tool use: define tools",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "The model keeps calling 'search_orders' when it should call 'get_order'. Best first fix?",
+        "choices": [
+         "Increase temperature",
+         "Clarify both descriptions with when-to-use and when-not-to-use",
+         "Remove get_order",
+         "Use tool_choice none"
+        ],
+        "answer": 1,
+        "why": "Tool selection quality comes mostly from descriptions."
+       }
+      ],
+      "explainPrompt": "Explain designing tools: descriptions and error contracts to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Tool design & MCP",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Tool design & MCP + Claude Code",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-09",
+      "title": "Model Context Protocol (MCP)",
+      "depth": "deep",
+      "outcome": "Explain MCP's client-server model and when to use an MCP server versus a direct tool or a skill.",
+      "keyPoints": [
+       "MCP standardizes how apps expose tools, resources and prompts to models through servers.",
+       "Transports: stdio for local servers, streamable HTTP for remote ones.",
+       "Use MCP when the capability should be reusable across clients; a plain tool for app-specific logic; a skill for packaged instructions."
+      ],
+      "terms": [
+       "MCP server",
+       "MCP client",
+       "resource",
+       "transport"
+      ],
+      "build": "Free: run an open-source MCP server locally (stdio) and connect it to Claude Code or Claude Desktop.",
+      "learn": [
+       {
+        "title": "modelcontextprotocol.io",
+        "url": "https://modelcontextprotocol.io"
+       },
+       {
+        "title": "Anthropic Academy: Introduction to MCP",
+        "url": "https://anthropic.skilljar.com"
+       }
+      ],
+      "questions": [
+       {
+        "q": "You want one integration usable by Claude Code, Claude Desktop and your own agent. Best choice?",
+        "choices": [
+         "Hard-code a tool in each app",
+         "Build an MCP server",
+         "Put the API docs in CLAUDE.md",
+         "Use a bigger context window"
+        ],
+        "answer": 1,
+        "why": "MCP is the reuse layer across clients."
+       }
+      ],
+      "explainPrompt": "Explain model context protocol (mcp) to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Tool design & MCP",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-10",
+      "title": "Claude Code: CLAUDE.md and Plan Mode",
+      "depth": "working",
+      "outcome": "Configure a repo so Claude Code follows team rules, and know when to use Plan Mode.",
+      "keyPoints": [
+       "Memory files stack: user-level (~/.claude/CLAUDE.md), project (CLAUDE.md, committed), and nested folder files loaded when relevant.",
+       "Keep CLAUDE.md short and specific: commands, conventions, gotchas. It is guidance, not enforcement.",
+       "Plan Mode explores read-only and proposes a plan before any edit: use it for risky or broad changes."
+      ],
+      "terms": [
+       "CLAUDE.md",
+       "memory hierarchy",
+       "Plan Mode",
+       "project settings"
+      ],
+      "build": "Free: write a CLAUDE.md for your study-quest repo (build commands, style rules) and test it with Plan Mode.",
+      "learn": [
+       {
+        "title": "Claude Code memory",
+        "url": "https://docs.claude.com/en/docs/claude-code/memory"
+       },
+       {
+        "title": "Anthropic Academy: Claude Code in Action",
+        "url": "https://anthropic.skilljar.com"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Team-wide coding conventions belong in:",
+        "choices": [
+         "~/.claude/CLAUDE.md",
+         "The project's committed CLAUDE.md",
+         "A prompt you paste each time",
+         "Environment variables"
+        ],
+        "answer": 1,
+        "why": "Project memory is shared through version control."
+       }
+      ],
+      "explainPrompt": "Explain claude code: claude.md and plan mode to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Claude Code",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Claude Code",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-11",
+      "title": "Claude Code: skills, hooks and subagents",
+      "depth": "deep",
+      "outcome": "Pick the right extension point: skill, hook, slash command or subagent.",
+      "keyPoints": [
+       "Skills: folders with SKILL.md; the frontmatter description decides when they load (progressive disclosure).",
+       "Hooks run your scripts on events like PreToolUse/PostToolUse and can block actions: deterministic enforcement.",
+       "Subagents run a task in a separate context with their own tools and prompt."
+      ],
+      "terms": [
+       "skill frontmatter",
+       "PreToolUse hook",
+       "subagent",
+       "progressive disclosure"
+      ],
+      "build": "Free: add a PreToolUse hook that blocks edits to a 'migrations/' folder in a toy repo.",
+      "learn": [
+       {
+        "title": "Claude Code hooks",
+        "url": "https://docs.claude.com/en/docs/claude-code/hooks"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Rule: never edit files in /migrations. Most reliable mechanism?",
+        "choices": [
+         "A line in CLAUDE.md",
+         "A PreToolUse hook that rejects matching edits",
+         "A skill",
+         "Plan Mode"
+        ],
+        "answer": 1,
+        "why": "Hooks enforce; CLAUDE.md only guides."
+       }
+      ],
+      "explainPrompt": "Explain claude code: skills, hooks and subagents to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Claude Code",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-12",
+      "title": "Claude Code headless mode in CI/CD",
+      "depth": "working",
+      "outcome": "Design a CI step that runs Claude Code non-interactively and safely.",
+      "keyPoints": [
+       "Headless runs use 'claude -p' with a prompt; structured output via --output-format json.",
+       "Restrict tools and permissions explicitly in CI; never give broad write or network access by default.",
+       "Treat output as a reviewable artifact (PR comment, patch), not something merged automatically."
+      ],
+      "terms": [
+       "headless mode",
+       "-p flag",
+       "allowed tools",
+       "CI gate"
+      ],
+      "build": "Free: write a GitHub Actions YAML (don't run it) that reviews a PR diff with claude -p and posts a comment.",
+      "learn": [
+       {
+        "title": "Claude Code overview",
+        "url": "https://docs.claude.com/en/docs/claude-code/overview"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Safest default for Claude Code in CI?",
+        "choices": [
+         "Full permissions to move fast",
+         "Minimal allowed tools, read-mostly, output reviewed by humans",
+         "Auto-merge its changes",
+         "Run it on production servers"
+        ],
+        "answer": 1,
+        "why": "Least privilege plus human review."
+       }
+      ],
+      "explainPrompt": "Explain claude code headless mode in ci/cd to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Claude Code",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Context & reliability",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-13",
+      "title": "Context windows, compaction and prompt caching",
+      "depth": "deep",
+      "outcome": "Reduce cost and latency of a long-running agent with caching and context management.",
+      "keyPoints": [
+       "Prompt caching reuses a stable prefix (tools, system, early messages) marked with cache_control; changes before the breakpoint invalidate it.",
+       "Order content stable-first: tools, system prompt, reference docs, then the changing conversation.",
+       "When context grows, summarize or compact old turns and keep only what future steps need."
+      ],
+      "terms": [
+       "prompt caching",
+       "cache_control",
+       "context window",
+       "compaction"
+      ],
+      "build": "Free: take a long prompt you use, mark which parts are stable vs per-request, and redesign its order for caching.",
+      "learn": [
+       {
+        "title": "Prompt caching",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+       }
+      ],
+      "questions": [
+       {
+        "q": "Cache hit rate dropped after a deploy. Likely cause?",
+        "choices": [
+         "A timestamp was added to the start of the system prompt",
+         "Fewer users",
+         "Lower max_tokens",
+         "A shorter final user message"
+        ],
+        "answer": 0,
+        "why": "Any change inside the cached prefix breaks the cache."
+       }
+      ],
+      "explainPrompt": "Explain context windows, compaction and prompt caching to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Context & reliability",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-14",
+      "title": "Long-horizon memory, evals and reliability",
+      "depth": "working",
+      "outcome": "Explain how an agent keeps state across sessions and how you prove it works.",
+      "keyPoints": [
+       "Long tasks need external memory: files, notes or a store the agent reads and updates, not just chat history.",
+       "Evals: a fixed set of realistic cases with graders (code checks, rubrics, model-graded) run on every change.",
+       "Track success rate, cost and latency per version; regressions block release."
+      ],
+      "terms": [
+       "eval set",
+       "grader",
+       "regression",
+       "external memory"
+      ],
+      "build": "Free: write 10 eval cases for your study app's explanation scorer (input, expected key points, pass rule).",
+      "learn": [
+       {
+        "title": "Define success criteria and build evaluations",
+        "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+       }
+      ],
+      "questions": [
+       {
+        "q": "What makes an eval set useful for release decisions?",
+        "choices": [
+         "It changes every run",
+         "It is fixed, realistic, graded automatically and run on every change",
+         "It only has happy paths",
+         "It is run once a year"
+        ],
+        "answer": 1,
+        "why": "Stable, representative and automated."
+       }
+      ],
+      "explainPrompt": "Explain long-horizon memory, evals and reliability to a teammate in 60 seconds.",
+      "kind": "learn",
+      "domain": "Context & reliability",
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "All domains",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "cc-15",
+      "title": "Scenario drill: the six exam scenarios",
+      "depth": "deep",
+      "outcome": "Walk through each scenario and name the key decision in each.",
+      "keyPoints": [
+       "Scenarios reported: customer support agent, code generation with Claude Code, multi-agent research, developer productivity tooling, Claude Code in CI/CD, structured data extraction.",
+       "For each: what is the loop, which tools, what is enforced in code, what escalates to a human.",
+       "Exam questions test trade-offs, not trivia: always ask 'what fails, and what catches it?'"
+      ],
+      "terms": [
+       "scenario",
+       "trade-off",
+       "failure mode",
+       "guardrail"
+      ],
+      "build": "Free: for each of the 6 scenarios, write 3 lines: architecture, main risk, guardrail.",
+      "learn": [
+       {
+        "title": "Official exam guide (Anthropic Academy)",
+        "url": "https://anthropic.skilljar.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain scenario drill: the six exam scenarios to a teammate in 60 seconds.",
+      "kind": "review",
+      "domain": "All domains",
+      "minutes": 60
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "cc-16",
+      "title": "Mock exam and weak-domain fix",
+      "depth": "deep",
+      "outcome": "Score at least 80% on a timed 60-question mock and fix the weakest domain.",
+      "keyPoints": [
+       "Do one timed mock (120 minutes) in exam conditions.",
+       "Tag every miss by domain; redo the weakest domain's sessions in the app.",
+       "Book the exam only after two mocks at 80% or more."
+      ],
+      "terms": [
+       "mock exam",
+       "weak domain",
+       "time management"
+      ],
+      "build": "Free: use the free questions from Anthropic Academy and community practice sets; log scores in the app.",
+      "learn": [
+       {
+        "title": "Anthropic Academy",
+        "url": "https://anthropic.skilljar.com"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain mock exam and weak-domain fix to a teammate in 60 seconds.",
+      "kind": "exam",
+      "domain": "All domains",
+      "minutes": 60
+     }
+    }
+   ]
+  }
+ ]
+}
