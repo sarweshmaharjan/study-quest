@@ -13,6 +13,7 @@ struct PlanIndex: Codable {
 
 struct GoalRef: Codable, Hashable, Identifiable {
     let id: String
+    let castle: String?
     let hero: String?
     let bonus: Bool?
     let title: String
@@ -26,7 +27,10 @@ struct GoalRef: Codable, Hashable, Identifiable {
 struct GoalPlan: Codable, Hashable, Identifiable {
     let schemaVersion: Int
     let id: String
-    /// Sprite class: knight, bishop, pawn, bard, king, queen, rook.
+    /// Castle style on the campaign map (CastleStyle): fortress, royal, crystal, palace, treasury,
+    /// observatory, harbor, citadel, nexus, mint. Unknown ids get a stable style.
+    let castle: String?
+    /// Legacy sprite class from v1 plans. No longer drawn: heroes now show their rank (Campaign).
     let hero: String?
     /// Bonus quest lines are not on the calendar; played in order on long days.
     let bonus: Bool?
@@ -52,6 +56,17 @@ struct Deadline: Codable, Hashable {
 struct LinkItem: Codable, Hashable {
     let title: String
     let url: String?
+    /// "doc", "blog" or "video" for hand-picked sources; nil for search links.
+    var kind: String? = nil
+
+    var icon: String {
+        switch kind {
+        case "video": return "play.rectangle.fill"
+        case "blog": return "newspaper.fill"
+        case "doc": return "book.closed.fill"
+        default: return "magnifyingglass"
+        }
+    }
 }
 
 struct PlanWeek: Codable, Hashable, Identifiable {
@@ -82,9 +97,22 @@ struct Topic: Codable, Hashable, Identifiable {
     let kind: String?
     let domain: String?
     let minutes: Int?
+    /// Lead Engineer level explanation (ASD-STE100 style) with one animated isometric scene per step.
+    /// Optional: when missing, each key point becomes a step (Explainer.fallback).
+    let explain: [ExplainStep]?
 
     var prompt: String { explainPrompt ?? "Explain \(title.lowercased()) in 60 seconds." }
     var kindLabel: String { (kind ?? "learn").uppercased() }
+}
+
+struct ExplainStep: Codable, Hashable {
+    /// One of ExplainScene's raw values (scene vocabulary v2): flow, sequence, branch, gate, versus, fanout,
+    /// surge, dedupe, loop, layers, cache, queue, split, growth, scale.
+    let scene: String
+    /// Labels drawn inside the scene (short, uppercase works best).
+    let labels: [String]?
+    /// 1-3 short sentences.
+    let text: [String]
 }
 
 struct QuizQuestion: Codable, Hashable {

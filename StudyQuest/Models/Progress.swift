@@ -13,6 +13,7 @@ final class TopicProgress {
     var precision: Int = 0
     var focus: Int = 0
     var explainScore: Int = 0
+    /// No longer written (privacy): kept only so old stores still load. RootView clears old values once.
     var transcript: String = ""
     var tip: String = ""
     var usedTermsJSON: String = "[]"
@@ -20,6 +21,8 @@ final class TopicProgress {
     var completedAt: Date? = nil
     var attempts: Int = 0
     var xp: Int = 0
+    /// 15-minute rounds finished in the current run (0...3). 3 = cleared.
+    var roundsDone: Int = 0
 
     init(topicID: String, goalID: String) {
         self.topicID = topicID

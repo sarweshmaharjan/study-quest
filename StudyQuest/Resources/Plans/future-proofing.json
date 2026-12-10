@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "future-proofing",
+ "castle": "observatory",
  "hero": "pawn",
  "bonus": false,
  "title": "Future-Proof Engineer",
@@ -43,11 +44,52 @@
        "inference"
       ],
       "build": "Free: count tokens of 3 of your prompts with any tokenizer tool and note the cost.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: How LLMs work explained",
+        "url": "https://www.youtube.com/results?search_query=How+LLMs+work+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain how llms work in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "TEXT",
+         "TOKENIZER",
+         "TOKENS"
+        ],
+        "text": [
+         "Models process tokens, not characters.",
+         "Cost, latency and limits are all measured in tokens."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CONTEXT",
+         "PREDICT",
+         "APPEND"
+        ],
+        "text": [
+         "The model predicts one token at a time from everything in the context window."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "LOW TEMPERATURE",
+         "HIGH TEMPERATURE"
+        ],
+        "text": [
+         "Temperature trades determinism for variety.",
+         "Use low values for extraction and code."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -75,11 +117,63 @@
        "review"
       ],
       "build": "Free: build one feature of study-quest with Claude Code; write what you reviewed and what you changed.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Harness design for long-running app development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: Tips for building AI agents",
+        "url": "https://www.youtube.com/watch?v=LP5OCa20Zpg",
+        "kind": "video"
+       },
+       {
+        "title": "Videos: Agentic coding workflow explained",
+        "url": "https://www.youtube.com/results?search_query=Agentic+coding+workflow+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain agentic coding workflow in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "PLAN",
+         "IMPLEMENT",
+         "VERIFY"
+        ],
+        "text": [
+         "Agentic coding works best as plan, small steps, then verification with tests."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "CONTEXT",
+         "CHECKS",
+         "REVIEW"
+        ],
+        "text": [
+         "Give the agent context and automated checks.",
+         "Your leverage moves to direction, review and verification."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "AGENT OUTPUT",
+         "REVIEW",
+         "MERGE"
+        ],
+        "text": [
+         "Review agent code like a junior engineer's PR.",
+         "Speed without verification only ships bugs faster."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -108,11 +202,57 @@
        "regression"
       ],
       "build": "Free: 20-case eval for the app's explanation scorer.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Evals for LLM features explained",
+        "url": "https://www.youtube.com/results?search_query=Evals+for+LLM+features+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain evals for llm features in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "CHANGE",
+         "EVAL SET",
+         "SCORE"
+        ],
+        "text": [
+         "An eval is a fixed set of real cases with pass criteria and automated graders."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "OUTPUT",
+         "GRADERS",
+         "GRADER"
+        ],
+        "text": [
+         "Mix code checks, rubric grading by a model and human spot checks.",
+         "Calibrate the model grader against humans."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "BASELINE",
+         "CANDIDATE"
+        ],
+        "text": [
+         "Run evals on every prompt or model change.",
+         "Block releases on regressions."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -141,11 +281,57 @@
        "recall"
       ],
       "build": "Free: build a tiny RAG over your notes repo with a local embedding model.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: RAG fundamentals explained",
+        "url": "https://www.youtube.com/results?search_query=RAG+fundamentals+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain rag fundamentals in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "QUERY",
+         "RETRIEVER",
+         "CHUNKS"
+        ],
+        "text": [
+         "RAG retrieves relevant chunks, then puts them in the prompt for the model to answer from."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "DOCUMENT",
+         "CHUNKER",
+         "CHUNK"
+        ],
+        "text": [
+         "Chunk size and boundaries decide what retrieval can find.",
+         "Bad chunking causes most bad answers."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RETRIEVAL RECALL",
+         "ANSWER QUALITY"
+        ],
+        "text": [
+         "Measure retrieval recall separately from answer quality.",
+         "You cannot fix generation if the right chunk never arrives."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -174,11 +360,51 @@
        "hybrid search"
       ],
       "build": "Free: compare keyword vs vector results on 10 queries over your notes.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Vector and hybrid search explained",
+        "url": "https://www.youtube.com/results?search_query=Vector+and+hybrid+search+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain vector and hybrid search in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "BM25",
+         "VECTORS"
+        ],
+        "text": [
+         "Keyword search matches exact terms.",
+         "Vector search matches meaning."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "QUERY",
+         "HYBRID",
+         "RE-RANKER"
+        ],
+        "text": [
+         "Hybrid search combines both and re-ranks the merged results."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "KEYWORD: EXACT",
+         "VECTOR: FUZZY"
+        ],
+        "text": [
+         "Exact identifiers, like drug codes, need keyword matching.",
+         "Embeddings blur them."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -207,11 +433,52 @@
        "redaction"
       ],
       "build": "Free: add structured logging around one LLM call in a script.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: LLM observability explained",
+        "url": "https://www.youtube.com/results?search_query=LLM+observability+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain llm observability in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "APP",
+         "MODEL",
+         "TRACE"
+        ],
+        "text": [
+         "Trace every model call: prompt version, inputs, outputs, tool calls, tokens, latency and cost."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "REQUEST",
+         "SPANS",
+         "DASHBOARD"
+        ],
+        "text": [
+         "OpenTelemetry GenAI conventions are emerging as the standard span format."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "LOG LINE",
+         "REDACTION",
+         "LOG STORE"
+        ],
+        "text": [
+         "Redact sensitive data before logging.",
+         "In regulated domains, logs are part of your compliance scope."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -242,14 +509,60 @@
       "build": "Free: try to inject your own toy agent and write the fix.",
       "learn": [
        {
+        "title": "How we contain Claude across products",
+        "url": "https://www.anthropic.com/research/how-we-contain-claude",
+        "kind": "blog"
+       },
+       {
         "title": "OWASP Top 10 for LLM Applications",
         "url": "https://genai.owasp.org"
+       },
+       {
+        "title": "Videos: Prompt injection and LLM security explained",
+        "url": "https://www.youtube.com/results?search_query=Prompt+injection+and+LLM+security+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain prompt injection and llm security in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "UNTRUSTED TEXT",
+         "DATA BOUNDARY",
+         "AGENT"
+        ],
+        "text": [
+         "Prompt injection hides instructions in content the model reads.",
+         "Treat all retrieved and user content as data."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "AGENT",
+         "APPROVAL",
+         "HIGH-IMPACT TOOL"
+        ],
+        "text": [
+         "Excessive agency is the real risk.",
+         "Limit tool permissions and gate high-impact actions behind approval."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "THREATS",
+         "OWASP LLM TOP 10",
+         "CONTROL"
+        ],
+        "text": [
+         "Use the OWASP Top 10 for LLM applications as the review checklist."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -278,11 +591,56 @@
        "token budget"
       ],
       "build": "Free: design a router: which requests go to a small vs large model.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Cost and latency engineering for LLM apps explained",
+        "url": "https://www.youtube.com/results?search_query=Cost+and+latency+engineering+for+LLM+apps+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain cost and latency engineering for llm apps in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "cache",
+        "labels": [
+         "REQUEST",
+         "PROMPT CACHE",
+         "MODEL"
+        ],
+        "text": [
+         "Prompt caching, batching and shorter outputs cut cost without changing models."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "REQUEST",
+         "ROUTER",
+         "MODEL"
+        ],
+        "text": [
+         "Route easy steps to small models and hard steps to large ones."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "COST",
+         "QUALITY"
+        ],
+        "text": [
+         "Prove each optimization with evals.",
+         "A cheaper pipeline that fails silently is more expensive."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -311,11 +669,52 @@
        "PACELC"
       ],
       "build": "Free: classify 6 features of a pharmacy-style app (generic) as strong or eventual.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Consistency models and CAP/PACELC explained",
+        "url": "https://www.youtube.com/results?search_query=Consistency+models+and+CAP%2FPACELC+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain consistency models and cap/pacelc in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "WRITE",
+         "PRIMARY",
+         "REPLICA"
+        ],
+        "text": [
+         "Replicas can disagree for a time.",
+         "Consistency models define what readers can see."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "CONSISTENCY",
+         "AVAILABILITY"
+        ],
+        "text": [
+         "CAP: during a partition you choose consistency or availability.",
+         "PACELC: otherwise you trade latency for consistency."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "STRONG",
+         "EVENTUAL"
+        ],
+        "text": [
+         "Choose per feature.",
+         "Payments and inventory need strong consistency; feeds and counters tolerate eventual consistency."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -344,11 +743,53 @@
        "deduplication"
       ],
       "build": "Free: implement an idempotency-key middleware in 50 lines.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Idempotency and retries explained",
+        "url": "https://www.youtube.com/results?search_query=Idempotency+and+retries+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain idempotency and retries in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "REQUEST",
+         "TIMEOUT",
+         "RETRY"
+        ],
+        "text": [
+         "Timeouts are ambiguous: the server may have done the work.",
+         "Clients retry, so servers receive duplicates."
+        ]
+       },
+       {
+        "scene": "dedupe",
+        "labels": [
+         "DUPLICATE",
+         "IDEMPOTENCY KEY"
+        ],
+        "text": [
+         "An idempotency key stores the first result and replays it for duplicates.",
+         "Exactly-once delivery is a myth; exactly-once effect is the goal."
+        ]
+       },
+       {
+        "scene": "growth",
+        "labels": [
+         "1S",
+         "2S",
+         "4S + JITTER"
+        ],
+        "text": [
+         "Use exponential backoff with jitter.",
+         "Synchronized retries create retry storms that extend outages."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -377,11 +818,52 @@
        "CDC"
       ],
       "build": "Free: draw the outbox flow for an 'order shipped' event.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Event-driven architecture and the outbox pattern explained",
+        "url": "https://www.youtube.com/results?search_query=Event-driven+architecture+and+the+outbox+pattern+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain event-driven architecture and the outbox pattern in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "DB WRITE",
+         "QUEUE PUBLISH"
+        ],
+        "text": [
+         "Dual writes to a database and a broker can diverge when one fails."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "TRANSACTION",
+         "OUTBOX TABLE",
+         "RELAY",
+         "BROKER"
+        ],
+        "text": [
+         "The outbox pattern writes the event in the same transaction.",
+         "A relay or CDC publishes it later."
+        ]
+       },
+       {
+        "scene": "dedupe",
+        "labels": [
+         "DUPLICATE EVENT",
+         "CONSUMER"
+        ],
+        "text": [
+         "The relay delivers at least once.",
+         "Consumers must be idempotent."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -410,11 +892,53 @@
        "choreography"
       ],
       "build": "Free: write the saga for order -> payment -> fulfillment with compensations.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Sagas and distributed transactions explained",
+        "url": "https://www.youtube.com/results?search_query=Sagas+and+distributed+transactions+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain sagas and distributed transactions in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "ORDER",
+         "PAYMENT",
+         "FULFILLMENT"
+        ],
+        "text": [
+         "A saga splits a business transaction into local transactions across services.",
+         "There is no global lock."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "STEP FAILS",
+         "COMPENSATE",
+         "CONSISTENT"
+        ],
+        "text": [
+         "Each step has a compensating action.",
+         "Compensation is semantic undo, not rollback."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ORCHESTRATION",
+         "CHOREOGRAPHY"
+        ],
+        "text": [
+         "Orchestration centralizes flow and visibility.",
+         "Choreography decouples services but hides the end-to-end flow."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -443,11 +967,55 @@
        "429"
       ],
       "build": "Free: implement a token bucket and test it with a loop.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Rate limiting and backpressure explained",
+        "url": "https://www.youtube.com/results?search_query=Rate+limiting+and+backpressure+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain rate limiting and backpressure in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "CLIENT",
+         "RATE LIMITER",
+         "API"
+        ],
+        "text": [
+         "Token bucket allows bursts up to a limit.",
+         "Sliding window gives smoother, fairer limits."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "PRODUCER",
+         "BOUNDED BUFFER",
+         "CONSUMER",
+         "SHED"
+        ],
+        "text": [
+         "Backpressure slows producers when consumers fall behind.",
+         "Bounded queues prevent memory blowups."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SERVICE",
+         "CLIENT",
+         "HTTP 429"
+        ],
+        "text": [
+         "Return 429 with Retry-After.",
+         "Shed low-priority load first to protect critical paths."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -476,11 +1044,52 @@
        "versioned key"
       ],
       "build": "Free: add caching to one slow function and measure.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Caching strategies and invalidation explained",
+        "url": "https://www.youtube.com/results?search_query=Caching+strategies+and+invalidation+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain caching strategies and invalidation in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "CACHE-ASIDE",
+         "WRITE-THROUGH"
+        ],
+        "text": [
+         "Cache-aside is simple and tolerant of cache failure.",
+         "Write-through keeps cache fresh at write cost."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "STALE CACHE",
+         "TTL",
+         "EVENT",
+         "VERSIONED KEY"
+        ],
+        "text": [
+         "Invalidate by TTL, by events or with versioned keys.",
+         "Each trades freshness for complexity."
+        ]
+       },
+       {
+        "scene": "surge",
+        "labels": [
+         "HOT KEY EXPIRY",
+         "DATABASE"
+        ],
+        "text": [
+         "Protect against stampedes with request coalescing and jittered TTLs."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -509,11 +1118,51 @@
        "phantom read"
       ],
       "build": "Free: run EXPLAIN on 3 queries in a local Postgres.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Database internals: indexes and isolation explained",
+        "url": "https://www.youtube.com/results?search_query=Database+internals%3A+indexes+and+isolation+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain database internals: indexes and isolation in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "B-TREE",
+         "LSM TREE"
+        ],
+        "text": [
+         "B-trees favour reads and in-place updates.",
+         "LSM trees favour write throughput with compaction cost."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ISOLATION",
+         "THROUGHPUT"
+        ],
+        "text": [
+         "Isolation levels trade anomalies for throughput: dirty reads, non-repeatable reads, phantoms and write skew."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "QUERY",
+         "PLANNER",
+         "EXPLAIN"
+        ],
+        "text": [
+         "EXPLAIN shows whether the planner uses your index.",
+         "Measure before you add indexes, because each one slows writes."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -542,11 +1191,54 @@
        "burn rate"
       ],
       "build": "Free: write SLOs for study-quest's plan endpoint.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: SLIs, SLOs and error budgets explained",
+        "url": "https://www.youtube.com/results?search_query=SLIs%2C+SLOs+and+error+budgets+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain slis, slos and error budgets in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "SLI",
+         "SLO",
+         "ERROR BUDGET"
+        ],
+        "text": [
+         "An SLI measures user experience.",
+         "An SLO sets the target.",
+         "The error budget is the allowed unreliability."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "BURN RATE",
+         "ALERT",
+         "ACTION"
+        ],
+        "text": [
+         "Alert on error-budget burn rate, not on every error.",
+         "This cuts alert fatigue."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "FEATURES",
+         "RELIABILITY"
+        ],
+        "text": [
+         "When the budget is spent, reliability work takes priority.",
+         "This turns a debate into a policy."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -575,11 +1267,53 @@
        "drift"
       ],
       "build": "Free: refactor one Terraform snippet into a reusable module (personal repo).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Platform engineering and IaC explained",
+        "url": "https://www.youtube.com/results?search_query=Platform+engineering+and+IaC+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain platform engineering and iac in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "GOLDEN PATH",
+         "TEMPLATES",
+         "PIPELINES"
+        ],
+        "text": [
+         "Platform engineering gives teams paved roads with sensible defaults.",
+         "Developer experience is the product."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "TERRAFORM PLAN",
+         "POLICY CHECK",
+         "APPLY"
+        ],
+        "text": [
+         "Reusable IaC modules encode standards.",
+         "Policy as code enforces them before apply."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "DECLARED",
+         "ACTUAL"
+        ],
+        "text": [
+         "Detect drift between code and the real environment.",
+         "Manual changes are the main cause."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -608,11 +1342,52 @@
        "SLSA"
       ],
       "build": "Free: enable Dependabot and secret scanning on your 3 repos.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Software supply chain security explained",
+        "url": "https://www.youtube.com/results?search_query=Software+supply+chain+security+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain software supply chain security in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "YOUR CODE",
+         "DEPENDENCIES",
+         "PACKAGE"
+        ],
+        "text": [
+         "Most of your attack surface is dependencies and the build pipeline."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "ARTIFACT",
+         "SIGNATURE CHECK",
+         "DEPLOY"
+        ],
+        "text": [
+         "Pin versions, generate SBOMs, sign artifacts and verify signatures at deploy time."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CI TOKEN",
+         "LEAST PRIVILEGE",
+         "REPOSITORY"
+        ],
+        "text": [
+         "Give CI tokens least privilege and short lifetimes.",
+         "SLSA levels give a maturity path."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -641,11 +1416,52 @@
        "scope"
       ],
       "build": "Free: draw the PKCE flow for a mobile app.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: OAuth 2.0 and OIDC explained",
+        "url": "https://www.youtube.com/results?search_query=OAuth+2.0+and+OIDC+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain oauth 2.0 and oidc in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "APP",
+         "AUTH SERVER",
+         "AUTH CODE"
+        ],
+        "text": [
+         "OAuth 2.0 delegates authorization.",
+         "The authorization code flow exchanges a code for tokens on the back channel."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "STOLEN CODE",
+         "PKCE CHECK",
+         "TOKEN"
+        ],
+        "text": [
+         "PKCE protects public clients like mobile apps from code interception."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ACCESS TOKEN",
+         "ID TOKEN"
+        ],
+        "text": [
+         "OIDC adds an ID token for identity.",
+         "Access tokens are for APIs; ID tokens are for the client."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -677,12 +1493,42 @@
        {
         "title": "c4model.com",
         "url": "https://c4model.com"
+       },
+       {
+        "title": "Videos: C4 model explained",
+        "url": "https://www.youtube.com/results?search_query=C4+model+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain c4 model in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CONTEXT",
+         "CONTAINER",
+         "COMPONENT"
+        ],
+        "text": [
+         "C4 gives four zoom levels: context, containers, components and code.",
+         "Most teams need only the first two."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "AUDIENCE",
+         "DIAGRAM",
+         "LEVEL"
+        ],
+        "text": [
+         "Each diagram targets one audience.",
+         "Use a legend and consistent notation."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -710,11 +1556,41 @@
        "superseded"
       ],
       "build": "Free: write ADR-001 for 'Cloudflare Workers over S3+CloudFront'.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Architecture Decision Records explained",
+        "url": "https://www.youtube.com/results?search_query=Architecture+Decision+Records+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain architecture decision records in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "CONTEXT",
+         "DECISION",
+         "CONSEQUENCES"
+        ],
+        "text": [
+         "An ADR records context, options, the decision and its consequences."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "ADR 1",
+         "SUPERSEDED",
+         "ADR 2"
+        ],
+        "text": [
+         "ADRs are immutable.",
+         "A new ADR supersedes an old one, so history stays readable."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -742,11 +1618,42 @@
        "reviewer"
       ],
       "build": "Free: design doc for the study-quest quiz bot (phase 2).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Design docs and RFCs explained",
+        "url": "https://www.youtube.com/results?search_query=Design+docs+and+RFCs+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design docs and rfcs in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "PROBLEM",
+         "GOALS",
+         "PROPOSAL",
+         "RISKS"
+        ],
+        "text": [
+         "A design doc states problem, goals, non-goals, proposal, alternatives and risks."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "NEW REQUEST",
+         "NON-GOALS",
+         "SCOPE"
+        ],
+        "text": [
+         "Non-goals prevent scope creep.",
+         "Ask reviewers for specific feedback, not general approval."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -775,11 +1682,51 @@
        "medallion"
       ],
       "build": "Free: sketch a pipeline from an OLTP DB to a dashboard.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Data engineering basics explained",
+        "url": "https://www.youtube.com/results?search_query=Data+engineering+basics+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain data engineering basics in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "BATCH",
+         "STREAMING"
+        ],
+        "text": [
+         "Batch is simpler and cheaper.",
+         "Streaming gives lower latency with more operational cost."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "OLTP DB",
+         "CDC",
+         "PIPELINE"
+        ],
+        "text": [
+         "Change data capture streams database changes without dual writes."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "GOLD",
+         "SILVER",
+         "BRONZE"
+        ],
+        "text": [
+         "Medallion layers separate raw, cleaned and business-ready data."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -807,11 +1754,51 @@
        "data minimization"
       ],
       "build": "Free: write a generic checklist (no client details) for a new service.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Compliance engineering basics explained",
+        "url": "https://www.youtube.com/results?search_query=Compliance+engineering+basics+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain compliance engineering basics in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "USER",
+         "ACCESS CONTROL",
+         "SENSITIVE DATA"
+        ],
+        "text": [
+         "Regulated systems need access control, encryption, integrity checks and audit logs."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "ACCESS",
+         "AUDIT LOG",
+         "REVIEW"
+        ],
+        "text": [
+         "Apply minimum necessary access and log who accessed what."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DESIGNED IN",
+         "BOLTED ON"
+        ],
+        "text": [
+         "Compliance designed in is cheap.",
+         "Compliance bolted on later is a rewrite."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -839,11 +1826,42 @@
        "delegation"
       ],
       "build": "Free: review one teammate PR using the blocking/nit/question labels.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Leading through code review and mentoring explained",
+        "url": "https://www.youtube.com/results?search_query=Leading+through+code+review+and+mentoring+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain leading through code review and mentoring in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "REVIEW",
+         "LABELS",
+         "COMMENT"
+        ],
+        "text": [
+         "Separate blocking issues from nits and questions.",
+         "Reviewers then know what must change."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ASK",
+         "EXPLAIN",
+         "DELEGATE"
+        ],
+        "text": [
+         "Ask questions and explain the why.",
+         "Reviews that teach scale your judgment across the team."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -869,11 +1887,30 @@
        "case study"
       ],
       "build": "Free: publish on your portfolio site.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Capstone: write the case study explained",
+        "url": "https://www.youtube.com/results?search_query=Capstone%3A+write+the+case+study+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain capstone: write the case study in 60 seconds: point first, then why, then an example.",
       "kind": "review",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "PROBLEM",
+         "ARCHITECTURE",
+         "RESULTS"
+        ],
+        "text": [
+         "A case study shows problem, constraints, architecture, decisions and measured results.",
+         "Link the ADRs and diagrams."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

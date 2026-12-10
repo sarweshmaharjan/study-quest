@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stops a commit that would publish a secret (API key, token, private key) or a name from your
+# private blocklist (tools/plangen/blocklist.local.txt). Both repos are public.
+# Turn it on once per clone:  git config core.hooksPath tools/hooks && chmod +x tools/hooks/pre-commit
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 tools/plangen/evals.py --repo-only || {
+  echo "Commit blocked: fix the lines above (or rotate the key if one was real)."
+  exit 1
+}

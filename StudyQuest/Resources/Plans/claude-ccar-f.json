@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "claude-ccar-f",
+ "castle": "crystal",
  "hero": "bishop",
  "bonus": false,
  "title": "Claude Certified Architect",
@@ -44,7 +45,8 @@
       "keyPoints": [
        "A request has model, max_tokens, system, messages (alternating user/assistant) and optional tools.",
        "stop_reason tells you why generation stopped: end_turn, tool_use, max_tokens, stop_sequence, pause_turn, refusal.",
-       "Your code owns the loop: Claude never runs anything itself; you decide what to do with each stop_reason."
+       "Your code owns the loop: Claude never runs anything itself; you decide what to do with each stop_reason.",
+       "Message Batches API: half the price, results within 24 hours, custom_id matches each result to its request, and no multi-turn tool loop inside a request."
       ],
       "terms": [
        "stop_reason",
@@ -55,41 +57,152 @@
       "build": "Free: write a 30-line script (any language) with a fake model response JSON and a switch on stop_reason. No API key needed.",
       "learn": [
        {
+        "title": "Stop reasons and fallback",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "kind": "doc"
+       },
+       {
+        "title": "API usage primer for Claude",
+        "url": "https://platform.claude.com/docs/en/claude_api_primer",
+        "kind": "doc"
+       },
+       {
+        "title": "Batch processing (Message Batches API)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "kind": "doc"
+       },
+       {
         "title": "Claude API docs: Messages",
         "url": "https://docs.claude.com/en/api/messages"
        },
        {
         "title": "Anthropic Academy: Building with the Claude API",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Messages API and the request loop",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Messages+API+and+the+request+loop"
+       },
+       {
+        "title": "Videos: Messages API and the request loop explained",
+        "url": "https://www.youtube.com/results?search_query=Messages+API+and+the+request+loop+explained"
        }
       ],
       "questions": [
        {
         "q": "A response ends with stop_reason 'max_tokens'. What is the safest default handling?",
         "choices": [
-         "Treat it as a finished answer",
-         "Continue or retry with a larger max_tokens, and never parse it as complete JSON",
          "Send a tool_result",
-         "Raise the temperature"
+         "Treat it as a finished answer",
+         "Raise the temperature",
+         "Continue or retry with a larger max_tokens, and never parse it as complete JSON"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "The output was cut off. Anything structured in it may be incomplete."
        },
        {
         "q": "Which component actually executes a tool call?",
         "choices": [
+         "Anthropic's servers always",
          "Claude",
-         "Your application code",
          "The MCP spec",
-         "Anthropic's servers always"
+         "Your application code"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "Claude only requests a tool; client tools run in your code and you return the result."
+       },
+       {
+        "q": "A nightly job extracts fields from 40,000 documents. Results are needed by 8 a.m. and cost matters. Best API choice?",
+        "choices": [
+         "Streaming responses",
+         "A bigger model",
+         "Synchronous Messages API calls in parallel",
+         "Message Batches API"
+        ],
+        "answer": 3,
+        "why": "Batches cost half and finish within 24 hours; nobody waits on each response."
+       },
+       {
+        "q": "A pre-merge check blocks developers until Claude responds. Should it move to the Batch API to save cost?",
+        "choices": [
+         "No: batches have no latency guarantee (up to 24 hours), so blocking flows stay synchronous",
+         "Only on weekends",
+         "Yes, always batch to save 50%",
+         "Yes, if you add retries"
+        ],
+        "answer": 0,
+        "why": "Batch fits latency-tolerant work; a blocking workflow needs synchronous calls."
+       },
+       {
+        "q": "How do you match each batch result to the document it came from?",
+        "choices": [
+         "By result order",
+         "By the stop_reason",
+         "By the custom_id you set on each request",
+         "By timestamp"
+        ],
+        "answer": 2,
+        "why": "Results can come back in any order; custom_id is the correlation key."
        }
       ],
       "explainPrompt": "Explain messages api and the request loop to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOUR APP",
+         "MESSAGES API",
+         "FULL HISTORY",
+         "RESPONSE"
+        ],
+        "text": [
+         "A request carries the model, max_tokens, a system prompt and alternating user and assistant turns.",
+         "The API is stateless, so you send the full history every call."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "RESPONSE",
+         "END_TURN",
+         "TOOL_USE",
+         "MAX_TOKENS"
+        ],
+        "text": [
+         "Each response carries one stop_reason, and your code branches on it.",
+         "The end_turn value means the answer is complete, and tool_use means run the requested tools.",
+         "The max_tokens value means the output hit your length limit."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CUT-OFF JSON",
+         "GUARD",
+         "PARSER"
+        ],
+        "text": [
+         "Never parse a max_tokens response as complete JSON.",
+         "Treat refusal and pause_turn as explicit branches, not as errors."
+        ]
+       },
+       {
+        "scene": "fanout",
+        "labels": [
+         "YOUR APP",
+         "BATCH API",
+         "CUSTOM_ID",
+         "RESULT"
+        ],
+        "text": [
+         "The Message Batches API processes requests asynchronously at half the price.",
+         "Results arrive within 24 hours, and custom_id links each result to its request.",
+         "Use it for overnight bulk work, never for a blocking user flow."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -114,37 +227,131 @@
       "build": "Free: extend Monday's script with two fake tools and a loop that stops on end_turn or after 5 iterations.",
       "learn": [
        {
+        "title": "How tool use works (the agentic loop)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "kind": "doc"
+       },
+       {
+        "title": "How to implement tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use",
+        "kind": "doc"
+       },
+       {
+        "title": "Parallel tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "kind": "doc"
+       },
+       {
         "title": "Tool use overview",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Tool use loop and tool_choice",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Tool+use+loop+and+tool_choice"
+       },
+       {
+        "title": "Videos: Tool use loop and tool_choice explained",
+        "url": "https://www.youtube.com/results?search_query=Tool+use+loop+and+tool_choice+explained"
        }
       ],
       "questions": [
        {
         "q": "You need Claude to always return data through your 'extract_invoice' tool. Which tool_choice?",
         "choices": [
-         "auto",
-         "any",
          "{type: tool, name: extract_invoice}",
-         "none"
+         "none",
+         "any",
+         "auto"
         ],
-        "answer": 2,
+        "answer": 0,
         "why": "Forcing a specific tool guarantees that schema is used."
        },
        {
         "q": "A tool times out. Best response to the model?",
         "choices": [
-         "Drop the turn",
-         "Return a tool_result with is_error true and a short reason",
          "Restart the conversation",
-         "Return an empty string"
+         "Drop the turn",
+         "Return an empty string",
+         "Return a tool_result with is_error true and a short reason"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "An explicit error contract lets the model retry or choose another path."
+       },
+       {
+        "q": "Claude returns two tool_use blocks in one response. How do you reply?",
+        "choices": [
+         "Two separate user messages",
+         "An assistant message with both results",
+         "One user message with two tool_result blocks, each with its tool_use_id",
+         "Only answer the first tool"
+        ],
+        "answer": 2,
+        "why": "All results for one turn go back together, matched by tool_use_id."
+       },
+       {
+        "q": "You must get structured output, but the document type decides which of three extraction tools fits. tool_choice?",
+        "choices": [
+         "auto",
+         "Force the first tool",
+         "any",
+         "none"
+        ],
+        "answer": 2,
+        "why": "'any' guarantees a tool call while letting the model pick the right schema."
+       },
+       {
+        "q": "When should your agent loop stop?",
+        "choices": [
+         "After exactly 3 iterations",
+         "When a tool returns empty",
+         "When stop_reason is end_turn (with a max-turns safety cap)",
+         "When the text says 'I am done'"
+        ],
+        "answer": 2,
+        "why": "Control flow follows stop_reason, not parsing natural language; caps are a safety net."
        }
       ],
       "explainPrompt": "Explain tool use loop and tool_choice to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "TOOL_USE",
+         "EXECUTE",
+         "TOOL_RESULT"
+        ],
+        "text": [
+         "On tool_use, your code runs each requested tool.",
+         "You return tool_result blocks that match each tool_use_id in the next user turn."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "AUTO",
+         "FORCED TOOL"
+        ],
+        "text": [
+         "tool_choice auto lets the model decide.",
+         "Forcing a named tool guarantees structured output through that tool's input schema."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "TOOL",
+         "MODEL",
+         "IS_ERROR",
+         "NEW PLAN"
+        ],
+        "text": [
+         "Return failures as tool_result with is_error true.",
+         "The model can then retry or change plan instead of breaking the loop."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -164,7 +371,8 @@
       "keyPoints": [
        "The Agent SDK packages the agent loop Claude Code uses: tool execution, permissions, context handling, subagents.",
        "Session state (conversation, tool results) must be persisted if you want to resume; design what is saved and why.",
-       "Bound every loop: max turns, budget, and a clear exit condition, or agents can spin."
+       "Bound every loop: max turns, budget, and a clear exit condition, or agents can spin.",
+       "resume continues a session by ID, fork_session branches a copy and leaves the original intact, and allowed_tools limits built-in tools such as Read, Edit, Bash, Grep and Glob."
       ],
       "terms": [
        "agent loop",
@@ -176,25 +384,142 @@
       "learn": [
        {
         "title": "Agent SDK overview",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+        "kind": "doc"
+       },
+       {
+        "title": "How the agent loop works",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "kind": "doc"
+       },
+       {
+        "title": "Work with sessions (resume, fork)",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "kind": "doc"
+       },
+       {
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: Tips for building AI agents",
+        "url": "https://www.youtube.com/watch?v=LP5OCa20Zpg",
+        "kind": "video"
+       },
+       {
+        "title": "Agent SDK overview",
         "url": "https://docs.claude.com/en/api/agent-sdk/overview"
+       },
+       {
+        "title": "Search Claude docs: Agent SDK loop and session state",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Agent+SDK+loop+and+session+state"
+       },
+       {
+        "title": "Videos: Agent SDK loop and session state explained",
+        "url": "https://www.youtube.com/results?search_query=Agent+SDK+loop+and+session+state+explained"
        }
       ],
       "questions": [
        {
         "q": "Your agent occasionally loops forever calling the same search tool. First fix?",
         "choices": [
+         "Use a bigger model",
          "Raise max_tokens",
-         "Add a max-turns limit plus a repeat-call check and escalation",
          "Remove the system prompt",
-         "Use a bigger model"
+         "Add a max-turns limit plus a repeat-call check and escalation"
+        ],
+        "answer": 3,
+        "why": "Hard bounds and loop detection are architectural guards; model size does not fix control flow."
+       },
+       {
+        "q": "You analyzed a codebase in one session and want to test two refactor approaches from that point without mixing them. What do you use?",
+        "choices": [
+         "Use /compact first",
+         "Resume the session with fork_session to branch a copy for each approach",
+         "Run both in the same session",
+         "Start two fresh sessions"
         ],
         "answer": 1,
-        "why": "Hard bounds and loop detection are architectural guards; model size does not fix control flow."
+        "why": "Forking copies the history into independent branches and leaves the original intact."
+       },
+       {
+        "q": "You resume a long investigation the next day, but files changed overnight. Best practice?",
+        "choices": [
+         "Raise max_tokens",
+         "Tell the resumed session which files changed, or start fresh with a structured summary",
+         "Delete the session",
+         "Resume and trust the old tool results"
+        ],
+        "answer": 1,
+        "why": "Old tool results in history can be stale; refresh them explicitly."
+       },
+       {
+        "q": "A code-analysis agent must never modify files. Configuration?",
+        "choices": [
+         "allowed_tools limited to Read, Grep and Glob",
+         "A sentence in the system prompt",
+         "Plan Mode in the prompt",
+         "Lower temperature"
+        ],
+        "answer": 0,
+        "why": "Tool allowlists enforce the boundary; instructions only ask."
        }
       ],
       "explainPrompt": "Explain agent sdk loop and session state to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "AGENT SDK",
+         "LOOP",
+         "TOOLS"
+        ],
+        "text": [
+         "The Agent SDK packages the same loop Claude Code uses.",
+         "It handles tool execution, permissions, context management and subagents."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "THINK",
+         "ACT",
+         "OBSERVE"
+        ],
+        "text": [
+         "An unbounded loop is the most common agent failure.",
+         "Cap turns and cost, and detect repeated identical tool calls."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "SESSION",
+         "PERSIST",
+         "RESUME"
+        ],
+        "text": [
+         "Decide which session state you persist for resume.",
+         "Without persistence, a crash loses all intermediate work."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "STORED SESSION",
+         "RESUME",
+         "FORK"
+        ],
+        "text": [
+         "The resume option continues a stored session by ID.",
+         "The fork_session option copies the history into a new branch and leaves the original unchanged.",
+         "The allowed_tools option limits the agent to tools such as Read, Grep and Glob."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -208,7 +533,9 @@
       "keyPoints": [
        "Start with a single agent; add more only when tasks are parallel or need isolated context.",
        "Hub-and-spoke: an orchestrator delegates to subagents that each get a fresh context and return a short summary.",
-       "Subagent isolation keeps the main context clean but costs tokens and loses shared detail: pass exactly what they need."
+       "Subagent isolation keeps the main context clean but costs tokens and loses shared detail: pass exactly what they need.",
+       "Spawn subagents with the Agent tool (the Task tool in the exam guide) listed in allowedTools; a subagent never inherits history, so its prompt carries every fact it needs.",
+       "Fixed prompt chaining suits predictable steps; dynamic decomposition suits open-ended research where findings decide the next step."
       ],
       "terms": [
        "orchestrator",
@@ -219,26 +546,148 @@
       "build": "Free: sketch (paper or Excalidraw) a multi-agent research system: orchestrator, 3 subagents, what each receives and returns.",
       "learn": [
        {
+        "title": "Subagents in the SDK",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "kind": "doc"
+       },
+       {
+        "title": "Create custom subagents (Claude Code)",
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "kind": "doc"
+       },
+       {
+        "title": "Run agents in parallel",
+        "url": "https://code.claude.com/docs/en/agents",
+        "kind": "doc"
+       },
+       {
+        "title": "Anthropic: Building more effective AI agents",
+        "url": "https://www.youtube.com/watch?v=uhJJgc-0iTQ",
+        "kind": "video"
+       },
+       {
         "title": "Anthropic engineering blog: building effective agents",
         "url": "https://www.anthropic.com/engineering"
+       },
+       {
+        "title": "Search Claude docs: Orchestration patterns and subagents",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Orchestration+patterns+and+subagents"
+       },
+       {
+        "title": "Videos: Orchestration patterns and subagents explained",
+        "url": "https://www.youtube.com/results?search_query=Orchestration+patterns+and+subagents+explained"
        }
       ],
       "questions": [
        {
         "q": "Why give a subagent its own context window?",
         "choices": [
-         "It is cheaper in every case",
          "It keeps exploratory noise out of the orchestrator's context",
+         "It removes the need for prompts",
          "Subagents cannot use tools otherwise",
-         "It removes the need for prompts"
+         "It is cheaper in every case"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "Isolation is the main benefit; it usually costs more tokens, not fewer."
+       },
+       {
+        "q": "Your coordinator agent describes subagent tasks but no subagent ever runs. Most likely cause?",
+        "choices": [
+         "The Agent (Task) tool is missing from the coordinator's allowedTools",
+         "The model is too small",
+         "Subagents need MCP",
+         "max_tokens is too low"
+        ],
+        "answer": 0,
+        "why": "Spawning subagents is a tool call; the tool must be allowed."
+       },
+       {
+        "q": "A synthesis subagent writes a report that ignores the search subagent's findings. Fix?",
+        "choices": [
+         "Merge all agents into one",
+         "Use tool_choice any",
+         "Give it a bigger context window",
+         "Pass the findings (with sources) explicitly in its prompt; subagents do not inherit history"
+        ],
+        "answer": 3,
+        "why": "Context passing between agents is explicit."
+       },
+       {
+        "q": "A 14-file pull request gets inconsistent, shallow review in one pass. Better design?",
+        "choices": [
+         "Per-file review passes, then one cross-file integration pass",
+         "Review only changed lines",
+         "Ask for 'more care'",
+         "A larger model in one pass"
+        ],
+        "answer": 0,
+        "why": "Prompt chaining splits attention; the integration pass catches cross-file issues."
+       },
+       {
+        "q": "Research on 'AI in creative industries' covers only visual arts. Logs show every subagent did its job. Root cause?",
+        "choices": [
+         "Search tool quality",
+         "Synthesis agent bug",
+         "Rate limits",
+         "The coordinator decomposed the topic too narrowly"
+        ],
+        "answer": 3,
+        "why": "Coverage gaps that every subagent faithfully followed point to the decomposition step."
        }
       ],
       "explainPrompt": "Explain orchestration patterns and subagents to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "TASK",
+         "ORCHESTRATOR",
+         "SUBAGENT",
+         "SUMMARY"
+        ],
+        "text": [
+         "An orchestrator decomposes work and delegates to subagents.",
+         "Each subagent runs in its own context window and returns a summary."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ISOLATION",
+         "TOKEN COST"
+        ],
+        "text": [
+         "Isolation keeps exploration noise out of the orchestrator's context.",
+         "It costs more tokens and loses detail that the summary drops."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ONE AGENT",
+         "MULTI-AGENT"
+        ],
+        "text": [
+         "Start with one agent.",
+         "Move to multi-agent only for parallelizable work or when context pollution measurably hurts quality."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "ORCHESTRATOR",
+         "SUBAGENT",
+         "FACTS IN PROMPT"
+        ],
+        "text": [
+         "The orchestrator spawns subagents with the Agent tool, which the exam guide calls the Task tool.",
+         "A subagent does not inherit history, so its prompt carries every fact it needs.",
+         "Use prompt chaining for predictable steps and dynamic decomposition for open-ended research."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -256,39 +705,151 @@
       "depth": "working",
       "outcome": "Define escalation rules and a structured handoff for a support agent.",
       "keyPoints": [
-       "Escalate on explicit criteria: low confidence, policy boundary, repeated failure, user request, high-impact action.",
+       "Escalate on explicit criteria: a policy gap, repeated failure, an explicit user request or a high-impact action. Self-reported confidence is poorly calibrated, so never use it alone.",
        "A handoff carries a structured summary: goal, what was tried, current state, open question.",
-       "Irreversible or high-impact actions need approval gates, not just a prompt instruction."
+       "Irreversible or high-impact actions need approval gates, not just a prompt instruction.",
+       "Subagent errors propagate with context (error type, partial results, what was tried); an empty 'success' hides a failure from the coordinator."
       ],
       "terms": [
        "escalation",
        "handoff",
        "approval gate",
-       "confidence threshold"
+       "calibration"
       ],
       "build": "Free: write the escalation policy (one page) for a pharmacy-support style agent using made-up, generic data only.",
       "learn": [
        {
+        "title": "Intercept and control agent behaviour with hooks",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "kind": "doc"
+       },
+       {
+        "title": "How we built Claude Code auto mode",
+        "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+        "kind": "blog"
+       },
+       {
         "title": "Claude docs: guardrails and reducing hallucinations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+       },
+       {
+        "title": "Search Claude docs: Escalation and human-in-the-loop",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Escalation+and+human-in-the-loop"
+       },
+       {
+        "title": "Videos: Escalation and human-in-the-loop explained",
+        "url": "https://www.youtube.com/results?search_query=Escalation+and+human-in-the-loop+explained"
        }
       ],
       "questions": [
        {
         "q": "An agent can issue refunds. Most reliable control for refunds above a limit?",
         "choices": [
-         "Tell it in the system prompt to be careful",
          "Enforce a code-level approval step before the refund tool executes",
-         "Lower temperature",
-         "Add few-shot examples"
+         "Tell it in the system prompt to be careful",
+         "Add few-shot examples",
+         "Lower temperature"
+        ],
+        "answer": 0,
+        "why": "Deterministic enforcement beats instructions for high-impact actions."
+       },
+       {
+        "q": "A customer says 'let me talk to a person' about a simple issue the agent can solve. Action?",
+        "choices": [
+         "Honor the request and escalate with a structured handoff",
+         "Ask them to rate the agent",
+         "Ignore and continue",
+         "Solve it first, then offer a human"
+        ],
+        "answer": 0,
+        "why": "An explicit request for a human is an escalation trigger."
+       },
+       {
+        "q": "Why is the model's self-reported confidence (1-10) a weak escalation trigger?",
+        "choices": [
+         "It costs tokens",
+         "It is poorly calibrated, so it misses hard cases and flags easy ones",
+         "Models refuse to give it",
+         "It is always 10"
         ],
         "answer": 1,
-        "why": "Deterministic enforcement beats instructions for high-impact actions."
+        "why": "Use explicit criteria (policy gaps, repeated failure, impact) instead."
+       },
+       {
+        "q": "A search subagent times out and returns an empty list marked success. Problem?",
+        "choices": [
+         "Retry forever",
+         "None, empty is fine",
+         "Increase timeout only",
+         "The coordinator reads it as 'no results exist'; return a structured error with what was tried and partial results"
+        ],
+        "answer": 3,
+        "why": "Suppressed errors silently corrupt the final answer."
+       },
+       {
+        "q": "A customer lookup returns three accounts with the same name. Next step?",
+        "choices": [
+         "Escalate immediately",
+         "Pick the one with the highest balance",
+         "Pick the most recent",
+         "Ask the customer for another identifier"
+        ],
+        "answer": 3,
+        "why": "Never guess identity; ask for disambiguating information."
        }
       ],
       "explainPrompt": "Explain escalation and human-in-the-loop to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "AGENT",
+         "ESCALATION RULE",
+         "HUMAN"
+        ],
+        "text": [
+         "Escalation triggers must be explicit: a policy gap, repeated failure, a user request or a high-impact action.",
+         "Self-reported confidence is poorly calibrated, so it never triggers alone."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "REFUND TOOL",
+         "APPROVAL GATE",
+         "PAYMENT"
+        ],
+        "text": [
+         "Enforce high-impact actions in code with an approval gate.",
+         "A system prompt instruction is guidance, not a control."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "AGENT",
+         "HUMAN",
+         "HANDOFF"
+        ],
+        "text": [
+         "A handoff carries goal, actions taken, current state and the open question.",
+         "A good handoff means the human never re-reads the transcript."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "EMPTY SUCCESS",
+         "ERROR + CONTEXT"
+        ],
+        "text": [
+         "A subagent that reports a timeout as an empty success corrupts the final answer.",
+         "Propagate the error type, partial results and attempted queries to the coordinator."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -302,7 +863,8 @@
       "keyPoints": [
        "Put stable role, rules and output format in the system prompt; put task data in user turns.",
        "Use XML-style tags to separate instructions from data so the model does not confuse them.",
-       "Few-shot examples steer format strongly; make them varied so the model does not copy one example's content."
+       "Few-shot examples steer format strongly; make them varied so the model does not copy one example's content.",
+       "Review with an independent instance: self-review in the same context keeps the writer's blind spots. Split large reviews into per-file passes plus one integration pass."
       ],
       "terms": [
        "system prompt",
@@ -313,26 +875,127 @@
       "build": "Free: rewrite one vague prompt you use at work (no client data) into a tagged prompt with 2 examples.",
       "learn": [
        {
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "API usage primer for Claude",
+        "url": "https://platform.claude.com/docs/en/claude_api_primer",
+        "kind": "doc"
+       },
+       {
         "title": "Prompt engineering overview",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+       },
+       {
+        "title": "Search Claude docs: System prompts and instruction hierarchy",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+System+prompts+and+instruction+hierarchy"
+       },
+       {
+        "title": "Videos: System prompts and instruction hierarchy explained",
+        "url": "https://www.youtube.com/results?search_query=System+prompts+and+instruction+hierarchy+explained"
        }
       ],
       "questions": [
        {
         "q": "Where should untrusted user-supplied document text go?",
         "choices": [
+         "Nowhere",
          "Inside the system prompt as rules",
-         "In the user turn, wrapped in clear tags and treated as data",
          "In tool descriptions",
-         "Nowhere"
+         "In the user turn, wrapped in clear tags and treated as data"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "Separating data from instructions reduces prompt injection and confusion."
+       },
+       {
+        "q": "A review prompt says 'be conservative, only report high-confidence issues', but false positives stay high. Best fix?",
+        "choices": [
+         "Lower temperature",
+         "Remove the system prompt",
+         "Repeat the instruction in capitals",
+         "State explicit criteria: which issue types to report and which to skip, with examples"
+        ],
+        "answer": 3,
+        "why": "Vague instructions do not change behavior; concrete criteria do."
+       },
+       {
+        "q": "The same session that generated code reviews it and keeps missing its own bugs. Fix?",
+        "choices": [
+         "Add extended output tokens",
+         "Ask it to 'review harder'",
+         "Use an independent instance without the generator's reasoning in context",
+         "Review twice in the same session"
+        ],
+        "answer": 2,
+        "why": "Independent review avoids inheriting the writer's assumptions."
+       },
+       {
+        "q": "Few-shot examples make the model copy one example's wording into every answer. Fix?",
+        "choices": [
+         "Use varied examples that show the reasoning for ambiguous cases",
+         "Put examples in tool descriptions",
+         "Use more identical examples",
+         "Remove all examples"
+        ],
+        "answer": 0,
+        "why": "Varied examples teach the pattern, not the content."
        }
       ],
       "explainPrompt": "Explain system prompts and instruction hierarchy to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Prompting & structured output",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "SYSTEM PROMPT",
+         "USER TURN",
+         "DATA"
+        ],
+        "text": [
+         "The system prompt holds role, rules and output format.",
+         "Task data goes in the user turn."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "UNTRUSTED TEXT",
+         "DATA TAGS",
+         "MODEL"
+        ],
+        "text": [
+         "Wrap untrusted content in tags and state that it is data.",
+         "This reduces prompt injection and instruction confusion."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "EXAMPLES",
+         "MODEL",
+         "FORMAT"
+        ],
+        "text": [
+         "Few-shot examples steer format strongly.",
+         "Vary them, or the model copies content instead of structure."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "WRITER",
+         "FRESH REVIEWER"
+        ],
+        "text": [
+         "A model that reviews its own work in the same context keeps its blind spots.",
+         "Use an independent instance with a fresh context.",
+         "Review large changes per file, then run one integration pass."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -352,7 +1015,8 @@
       "keyPoints": [
        "Define a JSON schema (or a forced tool's input_schema) for the output.",
        "Validate in code; on failure send the validation error back and retry a bounded number of times.",
-       "Log failures and fall back (human review or a default) when retries run out."
+       "Log failures and fall back (human review or a default) when retries run out.",
+       "Make fields nullable when the source may lack them, and add an 'other' enum value plus a detail field, so the model never invents values."
       ],
       "terms": [
        "JSON schema",
@@ -363,26 +1027,140 @@
       "build": "Free: write a validator for a 'medication order' JSON (fake data) and a retry function that feeds errors back.",
       "learn": [
        {
+        "title": "Define tools (strict schemas, tool_choice)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "kind": "doc"
+       },
+       {
+        "title": "How to implement tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use",
+        "kind": "doc"
+       },
+       {
         "title": "Structured outputs / tool use for JSON",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Structured output with validation and retry",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Structured+output+with+validation+and+retry"
+       },
+       {
+        "title": "Videos: Structured output with validation and retry explained",
+        "url": "https://www.youtube.com/results?search_query=Structured+output+with+validation+and+retry+explained"
        }
       ],
       "questions": [
        {
         "q": "Extraction returns invalid JSON 3% of the time. Best design?",
         "choices": [
-         "Ignore failures",
-         "Validate, retry with the validation error up to N times, then route to fallback",
+         "Disable tools",
          "Ask the model to 'be careful'",
-         "Disable tools"
+         "Validate, retry with the validation error up to N times, then route to fallback",
+         "Ignore failures"
+        ],
+        "answer": 2,
+        "why": "Validation plus bounded retries plus fallback is the standard reliability pattern."
+       },
+       {
+        "q": "Extraction fills 'due_date' with a plausible date even when the invoice has none. Fix the schema how?",
+        "choices": [
+         "Mark the field required",
+         "Make the field nullable/optional so 'absent' is a valid answer",
+         "Add 'be accurate' to the prompt",
+         "Use temperature 0"
         ],
         "answer": 1,
-        "why": "Validation plus bounded retries plus fallback is the standard reliability pattern."
+        "why": "Required fields push the model to invent values."
+       },
+       {
+        "q": "New document categories appear and the model forces them into wrong enum values. Fix?",
+        "choices": [
+         "Remove the enum",
+         "Retry until it matches",
+         "Ask users to fix it",
+         "Add an 'other' enum value plus a free-text detail field"
+        ],
+        "answer": 3,
+        "why": "An escape value keeps the schema honest and surfaces new categories."
+       },
+       {
+        "q": "When will a validation-retry loop NOT help?",
+        "choices": [
+         "A missing required key",
+         "The information does not exist in the source document",
+         "A wrong date format",
+         "Malformed JSON"
+        ],
+        "answer": 1,
+        "why": "Retries fix format and structure, not absent information."
+       },
+       {
+        "q": "Tool use with a JSON schema returns valid JSON whose line items do not add up to the total. Why?",
+        "choices": [
+         "Batch API was used",
+         "The schema failed",
+         "Schemas guarantee syntax, not semantic correctness: add a semantic check in code",
+         "The model ignored the tool"
+        ],
+        "answer": 2,
+        "why": "Validate business rules separately and feed errors back."
        }
       ],
       "explainPrompt": "Explain structured output with validation and retry to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Prompting & structured output",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "MODEL",
+         "VALIDATOR",
+         "JSON"
+        ],
+        "text": [
+         "Define the output contract as a JSON schema or a forced tool input schema.",
+         "Validate every response in code."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "GENERATE",
+         "VALIDATE",
+         "RETRY"
+        ],
+        "text": [
+         "On failure, send the validation error back and retry.",
+         "Bound retries, usually two or three."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "RETRIES OUT",
+         "FALLBACK",
+         "HUMAN REVIEW"
+        ],
+        "text": [
+         "When retries run out, route to a fallback or human review.",
+         "Log every failure, because the rate is a quality metric."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "SOURCE FIELD",
+         "VALUE",
+         "NULL",
+         "OTHER"
+        ],
+        "text": [
+         "Required fields push the model to invent missing values.",
+         "Make absent data nullable.",
+         "Add an other enum value with a free-text detail field."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -396,7 +1174,9 @@
       "keyPoints": [
        "The description is the model's only manual: say when to use it, when not to, and what each parameter means.",
        "Keep tools small and deterministic; prefer several clear tools over one tool with a mode flag.",
-       "Return compact, structured results and explicit errors; huge outputs waste context."
+       "Return compact, structured results and explicit errors; huge outputs waste context.",
+       "Give each agent only the 4-5 tools its role needs; too many tools degrade tool selection.",
+       "Errors return isError with a category (transient, validation, permission) and a retryable flag."
       ],
       "terms": [
        "input_schema",
@@ -407,26 +1187,131 @@
       "build": "Free: write 3 tool definitions (JSON) for a ticketing system and have a friend or Claude critique the descriptions.",
       "learn": [
        {
+        "title": "Writing effective tools for agents",
+        "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Introducing advanced tool use",
+        "url": "https://www.anthropic.com/research/advanced-tool-use",
+        "kind": "blog"
+       },
+       {
+        "title": "Define tools",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "kind": "doc"
+       },
+       {
         "title": "Tool use: define tools",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Designing tools: descriptions and error contracts",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Designing+tools%3A+descriptions+and+error+contracts"
+       },
+       {
+        "title": "Videos: Designing tools: descriptions and error contracts explained",
+        "url": "https://www.youtube.com/results?search_query=Designing+tools%3A+descriptions+and+error+contracts+explained"
        }
       ],
       "questions": [
        {
         "q": "The model keeps calling 'search_orders' when it should call 'get_order'. Best first fix?",
         "choices": [
-         "Increase temperature",
          "Clarify both descriptions with when-to-use and when-not-to-use",
          "Remove get_order",
+         "Increase temperature",
          "Use tool_choice none"
         ],
-        "answer": 1,
+        "answer": 0,
         "why": "Tool selection quality comes mostly from descriptions."
+       },
+       {
+        "q": "An agent with 18 tools often picks the wrong one. Best structural fix?",
+        "choices": [
+         "tool_choice any",
+         "Bigger model",
+         "Longer system prompt",
+         "Give each agent the 4-5 tools its role needs and route other work to specialized agents"
+        ],
+        "answer": 3,
+        "why": "Fewer, role-scoped tools improve selection."
+       },
+       {
+        "q": "A tool returns 'Operation failed' for timeouts and for invalid input alike. Improvement?",
+        "choices": [
+         "Retry silently 10 times",
+         "Return nothing",
+         "Return isError with a category (transient, validation, permission) and a retryable flag",
+         "Throw an exception that ends the loop"
+        ],
+        "answer": 2,
+        "why": "Structured errors let the agent choose retry, fix input or escalate."
+       },
+       {
+        "q": "Two tools, analyze_content and analyze_document, have near-identical descriptions. Effect and fix?",
+        "choices": [
+         "Misrouting; rename and rewrite descriptions to state input types and when to use each",
+         "Add few-shot examples only",
+         "Delete both",
+         "No effect"
+        ],
+        "answer": 0,
+        "why": "Descriptions are the main signal for tool selection."
        }
       ],
       "explainPrompt": "Explain designing tools: descriptions and error contracts to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "MODEL",
+         "TOOL",
+         "DESCRIPTION"
+        ],
+        "text": [
+         "The tool description is the model's only documentation.",
+         "State when to use the tool, when not to, and what each parameter means."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ONE TOOL + MODES",
+         "FOCUSED TOOLS"
+        ],
+        "text": [
+         "Mode flags cause selection errors.",
+         "Several small deterministic tools give more reliable routing."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "TOOL",
+         "MODEL",
+         "COMPACT RESULT"
+        ],
+        "text": [
+         "Large tool outputs consume context and money.",
+         "Return compact, structured results and explicit error contracts."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "4-5 TOOLS",
+         "18 TOOLS"
+        ],
+        "text": [
+         "Each agent gets only the tools its role needs.",
+         "A long tool list degrades tool selection.",
+         "Errors return isError with a category and a retryable flag."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -446,7 +1331,8 @@
       "keyPoints": [
        "MCP standardizes how apps expose tools, resources and prompts to models through servers.",
        "Transports: stdio for local servers, streamable HTTP for remote ones.",
-       "Use MCP when the capability should be reusable across clients; a plain tool for app-specific logic; a skill for packaged instructions."
+       "Use MCP when the capability should be reusable across clients; a plain tool for app-specific logic; a skill for packaged instructions.",
+       "Project servers go in .mcp.json (shared through git), user servers in ~/.claude.json; secrets stay in env vars through ${GITHUB_TOKEN} or ${VAR:-default} expansion."
       ],
       "terms": [
        "MCP server",
@@ -457,30 +1343,128 @@
       "build": "Free: run an open-source MCP server locally (stdio) and connect it to Claude Code or Claude Desktop.",
       "learn": [
        {
+        "title": "Connect Claude Code to tools via MCP",
+        "url": "https://code.claude.com/docs/en/mcp",
+        "kind": "doc"
+       },
+       {
+        "title": "Code execution with MCP",
+        "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+        "kind": "blog"
+       },
+       {
         "title": "modelcontextprotocol.io",
         "url": "https://modelcontextprotocol.io"
        },
        {
         "title": "Anthropic Academy: Introduction to MCP",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Model Context Protocol (MCP)",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Model+Context+Protocol+%28MCP%29"
+       },
+       {
+        "title": "Videos: Model Context Protocol (MCP) explained",
+        "url": "https://www.youtube.com/results?search_query=Model+Context+Protocol+%28MCP%29+explained"
        }
       ],
       "questions": [
        {
         "q": "You want one integration usable by Claude Code, Claude Desktop and your own agent. Best choice?",
         "choices": [
+         "Use a bigger context window",
          "Hard-code a tool in each app",
          "Build an MCP server",
-         "Put the API docs in CLAUDE.md",
-         "Use a bigger context window"
+         "Put the API docs in CLAUDE.md"
+        ],
+        "answer": 2,
+        "why": "MCP is the reuse layer across clients."
+       },
+       {
+        "q": "The team must share a GitHub MCP server config in the repo without committing the token. How?",
+        "choices": [
+         "Put it in CLAUDE.md",
+         "Commit the token in .mcp.json",
+         "Each developer edits the code",
+         "Project-scoped .mcp.json with ${GITHUB_TOKEN} expansion"
+        ],
+        "answer": 3,
+        "why": "Env var expansion keeps secrets out of version control."
+       },
+       {
+        "q": "You want a personal experimental MCP server in all your projects but not for teammates. Scope?",
+        "choices": [
+         "Managed policy",
+         "User scope (~/.claude.json)",
+         "Project (.mcp.json)",
+         "A skill"
         ],
         "answer": 1,
-        "why": "MCP is the reuse layer across clients."
+        "why": "User scope is personal and cross-project."
+       },
+       {
+        "q": "An agent wastes many tool calls discovering which database tables exist. MCP improvement?",
+        "choices": [
+         "More tools",
+         "Use a bigger model",
+         "Increase max turns",
+         "Expose a schema catalog as an MCP resource the agent can read"
+        ],
+        "answer": 3,
+        "why": "Resources give read-only context without exploratory calls."
        }
       ],
       "explainPrompt": "Explain model context protocol (mcp) to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MCP SERVER",
+         "PROTOCOL",
+         "CLIENT"
+        ],
+        "text": [
+         "MCP standardizes how servers expose tools, resources and prompts to any compliant client."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "STDIO",
+         "STREAMABLE HTTP"
+        ],
+        "text": [
+         "Use stdio for local servers.",
+         "Use streamable HTTP for remote, shared servers with authentication."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "MCP SERVER",
+         "DIRECT TOOL"
+        ],
+        "text": [
+         "Build an MCP server when many clients reuse the capability.",
+         "Keep app-specific logic as a direct tool."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         ".MCP.JSON",
+         "USER SCOPE"
+        ],
+        "text": [
+         "Project servers live in .mcp.json and reach the team through git.",
+         "User servers live in ~/.claude.json.",
+         "Secrets stay in environment variables through ${VAR} expansion."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -494,7 +1478,8 @@
       "keyPoints": [
        "Memory files stack: user-level (~/.claude/CLAUDE.md), project (CLAUDE.md, committed), and nested folder files loaded when relevant.",
        "Keep CLAUDE.md short and specific: commands, conventions, gotchas. It is guidance, not enforcement.",
-       "Plan Mode explores read-only and proposes a plan before any edit: use it for risky or broad changes."
+       "Plan Mode explores read-only and proposes a plan before any edit: use it for risky or broad changes.",
+       "@path imports pull shared files into CLAUDE.md; .claude/rules/*.md with a paths: glob loads only for matching files; /memory shows and edits the loaded memory files."
       ],
       "terms": [
        "CLAUDE.md",
@@ -505,12 +1490,25 @@
       "build": "Free: write a CLAUDE.md for your study-quest repo (build commands, style rules) and test it with Plan Mode.",
       "learn": [
        {
+        "title": "Manage Claude's memory (CLAUDE.md, rules)",
+        "url": "https://code.claude.com/docs/en/memory",
+        "kind": "doc"
+       },
+       {
         "title": "Claude Code memory",
         "url": "https://docs.claude.com/en/docs/claude-code/memory"
        },
        {
         "title": "Anthropic Academy: Claude Code in Action",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Claude Code: CLAUDE.md and Plan Mode",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code%3A+CLAUDE.md+and+Plan+Mode"
+       },
+       {
+        "title": "Videos: Claude Code: CLAUDE.md and Plan Mode explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code%3A+CLAUDE.md+and+Plan+Mode+explained"
        }
       ],
       "questions": [
@@ -518,17 +1516,100 @@
         "q": "Team-wide coding conventions belong in:",
         "choices": [
          "~/.claude/CLAUDE.md",
-         "The project's committed CLAUDE.md",
          "A prompt you paste each time",
-         "Environment variables"
+         "Environment variables",
+         "The project's committed CLAUDE.md"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "Project memory is shared through version control."
+       },
+       {
+        "q": "A new teammate's Claude Code ignores team conventions that work for the lead. Where were they probably written?",
+        "choices": [
+         ".mcp.json",
+         "A rules file",
+         "The lead's ~/.claude/CLAUDE.md, which is not shared",
+         "Project CLAUDE.md"
+        ],
+        "answer": 2,
+        "why": "User-level memory is personal; team rules go in the committed project file."
+       },
+       {
+        "q": "Test conventions apply to *.test.ts files spread across many folders. Best place?",
+        "choices": [
+         ".claude/rules/testing.md with paths: [\"**/*.test.ts\"]",
+         "A slash command",
+         "Root CLAUDE.md",
+         "A CLAUDE.md in every folder"
+        ],
+        "answer": 0,
+        "why": "Path-scoped rules load only when matching files are touched."
+       },
+       {
+        "q": "A change touches 40 files and needs an architectural choice between two approaches. Mode?",
+        "choices": [
+         "Direct execution",
+         "Headless -p",
+         "Plan Mode first, then execute",
+         "Batch API"
+        ],
+        "answer": 2,
+        "why": "Plan Mode explores safely before large, multi-file decisions; small clear fixes go direct."
        }
       ],
       "explainPrompt": "Explain claude code: claude.md and plan mode to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "USER",
+         "PROJECT",
+         "FOLDER"
+        ],
+        "text": [
+         "CLAUDE.md files load hierarchically: user, project and subdirectory.",
+         "The team commits project memory to the repository."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "CLAUDE.MD GUIDES",
+         "HOOK ENFORCES"
+        ],
+        "text": [
+         "CLAUDE.md guides behaviour but does not enforce it.",
+         "Keep it short: commands, conventions and known traps."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "EXPLORE",
+         "PLAN",
+         "EDIT"
+        ],
+        "text": [
+         "Plan Mode is read-only exploration followed by a proposed plan.",
+         "Use it for broad or risky changes before any edit."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "CLAUDE.MD",
+         "@IMPORT",
+         "RULES"
+        ],
+        "text": [
+         "An @path import pulls a shared file into CLAUDE.md.",
+         "Files in .claude/rules with a paths glob load only when Claude touches matching files.",
+         "The /memory command shows and edits the loaded files."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -548,7 +1629,8 @@
       "keyPoints": [
        "Skills: folders with SKILL.md; the frontmatter description decides when they load (progressive disclosure).",
        "Hooks run your scripts on events like PreToolUse/PostToolUse and can block actions: deterministic enforcement.",
-       "Subagents run a task in a separate context with their own tools and prompt."
+       "Subagents run a task in a separate context with their own tools and prompt.",
+       "Skill frontmatter: allowed-tools pre-approves tools, context: fork runs the skill in an isolated subagent; files in .claude/commands still work as slash commands."
       ],
       "terms": [
        "skill frontmatter",
@@ -559,26 +1641,136 @@
       "build": "Free: add a PreToolUse hook that blocks edits to a 'migrations/' folder in a toy repo.",
       "learn": [
        {
+        "title": "Agent Skills in Claude Code",
+        "url": "https://code.claude.com/docs/en/skills",
+        "kind": "doc"
+       },
+       {
+        "title": "Automate actions with hooks",
+        "url": "https://code.claude.com/docs/en/hooks-guide",
+        "kind": "doc"
+       },
+       {
+        "title": "Hooks reference",
+        "url": "https://code.claude.com/docs/en/hooks",
+        "kind": "doc"
+       },
+       {
+        "title": "Equipping agents with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "kind": "blog"
+       },
+       {
         "title": "Claude Code hooks",
         "url": "https://docs.claude.com/en/docs/claude-code/hooks"
+       },
+       {
+        "title": "Search Claude docs: Claude Code: skills, hooks and subagents",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code%3A+skills%2C+hooks+and+subagents"
+       },
+       {
+        "title": "Videos: Claude Code: skills, hooks and subagents explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code%3A+skills%2C+hooks+and+subagents+explained"
        }
       ],
       "questions": [
        {
         "q": "Rule: never edit files in /migrations. Most reliable mechanism?",
         "choices": [
-         "A line in CLAUDE.md",
          "A PreToolUse hook that rejects matching edits",
          "A skill",
-         "Plan Mode"
+         "Plan Mode",
+         "A line in CLAUDE.md"
+        ],
+        "answer": 0,
+        "why": "Hooks enforce; CLAUDE.md only guides."
+       },
+       {
+        "q": "A codebase-analysis skill floods the main conversation with verbose output. Frontmatter fix?",
+        "choices": [
+         "argument-hint",
+         "context: fork",
+         "disable-model-invocation",
+         "allowed-tools"
         ],
         "answer": 1,
-        "why": "Hooks enforce; CLAUDE.md only guides."
+        "why": "Forked context runs it in an isolated subagent that returns a summary."
+       },
+       {
+        "q": "You want a personal variant of the team's /review skill without changing it for teammates.",
+        "choices": [
+         "Create it in ~/.claude/skills under a different name",
+         "Add it to CLAUDE.md",
+         "Use a hook",
+         "Edit the project skill"
+        ],
+        "answer": 0,
+        "why": "Personal skills live in your home folder; a new name avoids overriding the team's."
+       },
+       {
+        "q": "Different MCP tools return timestamps in three formats. Where do you normalize them before the agent reasons over them?",
+        "choices": [
+         "Plan Mode",
+         "System prompt instruction",
+         "A skill",
+         "A PostToolUse hook"
+        ],
+        "answer": 3,
+        "why": "PostToolUse hooks transform tool results deterministically."
        }
       ],
       "explainPrompt": "Explain claude code: skills, hooks and subagents to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "SKILL",
+         "FRONTMATTER",
+         "BODY"
+        ],
+        "text": [
+         "A skill loads by its description first, then the full body on demand.",
+         "This progressive disclosure saves context."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "EDIT",
+         "PRETOOLUSE HOOK",
+         "FILE"
+        ],
+        "text": [
+         "Hooks run your scripts on lifecycle events and can block actions.",
+         "Use them for rules that must never break."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "NEED",
+         "CHOOSER",
+         "EXTENSION"
+        ],
+        "text": [
+         "Choose by intent: skill for packaged know-how, hook for enforcement, subagent for isolated work, slash command for repeated prompts."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "ALLOWED-TOOLS",
+         "CONTEXT: FORK"
+        ],
+        "text": [
+         "Skill frontmatter sets behavior.",
+         "The allowed-tools field pre-approves tools, and context: fork runs the skill in an isolated subagent.",
+         "Files in .claude/commands still work as slash commands."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -592,7 +1784,8 @@
       "keyPoints": [
        "Headless runs use 'claude -p' with a prompt; structured output via --output-format json.",
        "Restrict tools and permissions explicitly in CI; never give broad write or network access by default.",
-       "Treat output as a reviewable artifact (PR comment, patch), not something merged automatically."
+       "Treat output as a reviewable artifact (PR comment, patch), not something merged automatically.",
+       "Iterate with concrete feedback: input/output examples, test-driven iteration with shared failures, or let Claude interview you about unclear requirements."
       ],
       "terms": [
        "headless mode",
@@ -603,8 +1796,26 @@
       "build": "Free: write a GitHub Actions YAML (don't run it) that reviews a PR diff with claude -p and posts a comment.",
       "learn": [
        {
+        "title": "Beyond permission prompts: Claude Code sandboxing",
+        "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+        "kind": "blog"
+       },
+       {
+        "title": "Hooks reference",
+        "url": "https://code.claude.com/docs/en/hooks",
+        "kind": "doc"
+       },
+       {
         "title": "Claude Code overview",
         "url": "https://docs.claude.com/en/docs/claude-code/overview"
+       },
+       {
+        "title": "Search Claude docs: Claude Code headless mode in CI/CD",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code+headless+mode+in+CI%2FCD"
+       },
+       {
+        "title": "Videos: Claude Code headless mode in CI/CD explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code+headless+mode+in+CI%2FCD+explained"
        }
       ],
       "questions": [
@@ -612,17 +1823,110 @@
         "q": "Safest default for Claude Code in CI?",
         "choices": [
          "Full permissions to move fast",
+         "Run it on production servers",
          "Minimal allowed tools, read-mostly, output reviewed by humans",
-         "Auto-merge its changes",
-         "Run it on production servers"
+         "Auto-merge its changes"
         ],
-        "answer": 1,
+        "answer": 2,
         "why": "Least privilege plus human review."
+       },
+       {
+        "q": "A Claude Code CI job hangs waiting for input. Fix?",
+        "choices": [
+         "Run it non-interactively with -p (print mode)",
+         "Add --verbose",
+         "Use Plan Mode",
+         "Increase the timeout"
+        ],
+        "answer": 0,
+        "why": "-p runs a single non-interactive prompt and exits."
+       },
+       {
+        "q": "You need findings as machine-parseable data to post inline PR comments.",
+        "choices": [
+         "Ask for markdown tables",
+         "Parse the prose with regex",
+         "Screenshot the output",
+         "Use --output-format json (with a JSON schema)"
+        ],
+        "answer": 3,
+        "why": "Structured output makes automation reliable."
+       },
+       {
+        "q": "Re-running review after new commits produces duplicate comments. Fix?",
+        "choices": [
+         "Delete old comments",
+         "Run review once only",
+         "Include prior findings in context and report only new or unaddressed issues",
+         "Use a different model"
+        ],
+        "answer": 2,
+        "why": "Give the reviewer its previous results."
+       },
+       {
+        "q": "Claude's data transformation keeps missing edge cases you described in prose. Most effective next step?",
+        "choices": [
+         "Lower temperature",
+         "Describe them again more firmly",
+         "Switch to Plan Mode",
+         "Give concrete input/output examples or failing test cases"
+        ],
+        "answer": 3,
+        "why": "Concrete examples and tests beat prose."
        }
       ],
       "explainPrompt": "Explain claude code headless mode in ci/cd to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CI JOB",
+         "CLAUDE CODE",
+         "PROMPT"
+        ],
+        "text": [
+         "Headless mode runs claude -p with a prompt. --output-format json gives machine-readable results."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CI RUNNER",
+         "MINIMUM TOOLS",
+         "REPOSITORY"
+        ],
+        "text": [
+         "In CI, allow the minimum tools.",
+         "Never grant broad write, network or secret access by default."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "GENERATE",
+         "REVIEW",
+         "MERGE"
+        ],
+        "text": [
+         "Treat output as a reviewable artifact, like a PR comment or patch.",
+         "A human merges, not the pipeline."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "EXAMPLE",
+         "TEST",
+         "FIX"
+        ],
+        "text": [
+         "Concrete feedback beats prose descriptions.",
+         "Give input and output examples, share failing tests, or let Claude interview you about unclear requirements."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -642,7 +1946,9 @@
       "keyPoints": [
        "Prompt caching reuses a stable prefix (tools, system, early messages) marked with cache_control; changes before the breakpoint invalidate it.",
        "Order content stable-first: tools, system prompt, reference docs, then the changing conversation.",
-       "When context grows, summarize or compact old turns and keep only what future steps need."
+       "When context grows, summarize or compact old turns and keep only what future steps need.",
+       "/compact summarizes old turns; keep a case facts block (exact IDs, amounts, decisions) outside the summary.",
+       "Trim verbose tool output to the fields you need, and put key facts at the start or end to avoid lost in the middle."
       ],
       "terms": [
        "prompt caching",
@@ -654,7 +1960,30 @@
       "learn": [
        {
         "title": "Prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "kind": "doc"
+       },
+       {
+        "title": "Compaction at a token threshold",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+        "kind": "doc"
+       },
+       {
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Prompt caching",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+       },
+       {
+        "title": "Search Claude docs: Context windows, compaction and prompt caching",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Context+windows%2C+compaction+and+prompt+caching"
+       },
+       {
+        "title": "Videos: Context windows, compaction and prompt caching explained",
+        "url": "https://www.youtube.com/results?search_query=Context+windows%2C+compaction+and+prompt+caching+explained"
        }
       ],
       "questions": [
@@ -662,17 +1991,102 @@
         "q": "Cache hit rate dropped after a deploy. Likely cause?",
         "choices": [
          "A timestamp was added to the start of the system prompt",
-         "Fewer users",
+         "A shorter final user message",
          "Lower max_tokens",
-         "A shorter final user message"
+         "Fewer users"
         ],
         "answer": 0,
         "why": "Any change inside the cached prefix breaks the cache."
+       },
+       {
+        "q": "After summarization, a support agent gets the refund amount slightly wrong. Fix?",
+        "choices": [
+         "Keep a persistent case-facts block (IDs, amounts, dates) outside the summarized history",
+         "Disable summaries",
+         "Use a bigger model",
+         "Summarize more often"
+        ],
+        "answer": 0,
+        "why": "Summaries lose exact values; pin them separately."
+       },
+       {
+        "q": "An order tool returns 40 fields; the agent needs 5, and context fills fast. Fix?",
+        "choices": [
+         "Batch API",
+         "Fewer turns",
+         "Trim tool output to the needed fields before it enters context",
+         "Bigger context window"
+        ],
+        "answer": 2,
+        "why": "Verbose tool results are a main source of context bloat."
+       },
+       {
+        "q": "Key findings placed mid-way through a long aggregated input get missed. Fix?",
+        "choices": [
+         "Raise temperature",
+         "Shuffle the sections",
+         "Repeat the input twice",
+         "Put a key-findings summary at the start and use clear section headers"
+        ],
+        "answer": 3,
+        "why": "Models attend best to the start and end (lost in the middle)."
        }
       ],
       "explainPrompt": "Explain context windows, compaction and prompt caching to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Context & reliability",
+      "explain": [
+       {
+        "scene": "cache",
+        "labels": [
+         "REQUEST",
+         "PROMPT CACHE",
+         "MODEL"
+        ],
+        "text": [
+         "Prompt caching reuses a stable prefix marked with cache_control.",
+         "Cached reads are much cheaper and faster."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "PROMPT PREFIX",
+         "SAME: HIT",
+         "CHANGED: MISS"
+        ],
+        "text": [
+         "Any byte change before the breakpoint invalidates the cache.",
+         "A timestamp in the system prompt kills the hit rate."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "TOOLS",
+         "SYSTEM",
+         "DOCS",
+         "CHAT"
+        ],
+        "text": [
+         "Order content stable-first.",
+         "Compact or summarize old turns before the context window fills."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "CASE FACTS",
+         "SUMMARY",
+         "RECENT TURNS"
+        ],
+        "text": [
+         "The /compact command summarizes old turns, so keep exact facts in a separate case-facts block.",
+         "Trim tool output to the fields you need.",
+         "Put key facts at the start, because models miss facts in the middle."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -681,12 +2095,14 @@
      "topic": {
       "id": "cc-14",
       "title": "Long-horizon memory, evals and reliability",
-      "depth": "working",
+      "depth": "deep",
       "outcome": "Explain how an agent keeps state across sessions and how you prove it works.",
       "keyPoints": [
        "Long tasks need external memory: files, notes or a store the agent reads and updates, not just chat history.",
        "Evals: a fixed set of realistic cases with graders (code checks, rubrics, model-graded) run on every change.",
-       "Track success rate, cost and latency per version; regressions block release."
+       "Track success rate, cost and latency per version; regressions block release.",
+       "Long explorations write findings to a scratchpad file; synthesis keeps a claim-to-source mapping (provenance) and shows conflicts instead of averaging them.",
+       "Calibrate confidence on labeled data, and use stratified sampling of high-confidence outputs for human review."
       ],
       "terms": [
        "eval set",
@@ -697,26 +2113,127 @@
       "build": "Free: write 10 eval cases for your study app's explanation scorer (input, expected key points, pass rule).",
       "learn": [
        {
+        "title": "The components of agent memory",
+        "url": "https://www.anthropic.com/research/components-of-agent-memory",
+        "kind": "blog"
+       },
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
         "title": "Define success criteria and build evaluations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+       },
+       {
+        "title": "Search Claude docs: Long-horizon memory, evals and reliability",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Long-horizon+memory%2C+evals+and+reliability"
+       },
+       {
+        "title": "Videos: Long-horizon memory, evals and reliability explained",
+        "url": "https://www.youtube.com/results?search_query=Long-horizon+memory%2C+evals+and+reliability+explained"
        }
       ],
       "questions": [
        {
         "q": "What makes an eval set useful for release decisions?",
         "choices": [
-         "It changes every run",
-         "It is fixed, realistic, graded automatically and run on every change",
          "It only has happy paths",
-         "It is run once a year"
+         "It changes every run",
+         "It is run once a year",
+         "It is fixed, realistic, graded automatically and run on every change"
         ],
-        "answer": 1,
+        "answer": 3,
         "why": "Stable, representative and automated."
+       },
+       {
+        "q": "Two sources give different market figures. The synthesis reports their average. Better?",
+        "choices": [
+         "Drop both",
+         "Pick the larger",
+         "Keep the average",
+         "Report both values with their sources and dates, and note the conflict"
+        ],
+        "answer": 3,
+        "why": "Preserve provenance; never blend conflicting evidence silently."
+       },
+       {
+        "q": "Extraction is 97% accurate overall, so the team wants to stop human review. Risk and fix?",
+        "choices": [
+         "No risk",
+         "Retrain the model",
+         "Review only low-confidence items",
+         "One document type may be far worse: measure by segment and keep stratified sampling"
+        ],
+        "answer": 3,
+        "why": "Aggregates hide weak segments."
+       },
+       {
+        "q": "A long exploration session starts giving vague answers about 'typical patterns'. Fix?",
+        "choices": [
+         "Keep going",
+         "Ask it to concentrate",
+         "Raise max_tokens",
+         "Write findings to a scratchpad file and continue in a fresh context or subagents"
+        ],
+        "answer": 3,
+        "why": "Context degradation needs persisted notes and fresh context."
        }
       ],
       "explainPrompt": "Explain long-horizon memory, evals and reliability to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Context & reliability",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CONTEXT",
+         "NOTES FILE",
+         "STORE"
+        ],
+        "text": [
+         "Agents keep long-horizon state in external memory, like files or a database.",
+         "Chat history alone does not survive sessions."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CHANGE",
+         "EVAL SUITE",
+         "SCORE"
+        ],
+        "text": [
+         "An eval suite is a fixed, realistic case set with automated graders.",
+         "Run it on every prompt, model or tool change."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "BASELINE",
+         "CANDIDATE"
+        ],
+        "text": [
+         "Gate releases on eval regressions.",
+         "Track quality, cost and latency together, because a fix in one often hurts another."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "CLAIM",
+         "SOURCE",
+         "CITATION"
+        ],
+        "text": [
+         "Synthesis keeps a claim-to-source mapping and shows conflicting sources side by side.",
+         "Long explorations write findings to a scratchpad file.",
+         "Human review samples high-confidence outputs in each segment too."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -749,12 +2266,90 @@
        {
         "title": "Official exam guide (Anthropic Academy)",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Scenario drill: the six exam scenarios",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Scenario+drill%3A+the+six+exam+scenarios"
+       },
+       {
+        "title": "Videos: Scenario drill: the six exam scenarios explained",
+        "url": "https://www.youtube.com/results?search_query=Scenario+drill%3A+the+six+exam+scenarios+explained"
        }
       ],
-      "questions": [],
+      "questions": [
+       {
+        "q": "Support agent: in 12% of cases it calls process_refund before verifying the customer. Most reliable fix?",
+        "choices": [
+         "Few-shot examples",
+         "A bigger model",
+         "A programmatic prerequisite that blocks process_refund until verification succeeds",
+         "Stronger wording in the prompt"
+        ],
+        "answer": 2,
+        "why": "When a sequence must hold every time, enforce it in code."
+       },
+       {
+        "q": "CI scenario: a nightly audit of all repositories is too expensive. Cheapest fit?",
+        "choices": [
+         "Run it hourly",
+         "Plan Mode",
+         "Message Batches API",
+         "Streaming"
+        ],
+        "answer": 2,
+        "why": "Overnight, latency-tolerant bulk work suits batches."
+       },
+       {
+        "q": "Extraction scenario: errors cluster on one form layout. What reveals it?",
+        "choices": [
+         "Token counts",
+         "Overall accuracy",
+         "Accuracy per document type and field",
+         "Latency"
+        ],
+        "answer": 2,
+        "why": "Segmented metrics expose weak spots."
+       },
+       {
+        "q": "Developer productivity scenario: Claude explores an unfamiliar monorepo. Best first move?",
+        "choices": [
+         "Edit as it goes",
+         "Ask for a full summary",
+         "Read every file",
+         "Use Grep/Glob to find entry points, then read only what matters"
+        ],
+        "answer": 3,
+        "why": "Targeted search keeps context small."
+       }
+      ],
       "explainPrompt": "Explain scenario drill: the six exam scenarios to a teammate in 60 seconds.",
       "kind": "review",
       "domain": "All domains",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "EXAM",
+         "SCENARIOS",
+         "QUESTION"
+        ],
+        "text": [
+         "The exam reportedly uses six production scenarios.",
+         "Questions test architectural judgment, not API trivia."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "FAILURE MODE",
+         "CONTROL"
+        ],
+        "text": [
+         "For every option, ask what fails and what catches the failure.",
+         "The best answer usually puts the control in code."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -780,12 +2375,707 @@
        {
         "title": "Anthropic Academy",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Mock exam and weak-domain fix",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Mock+exam+and+weak-domain+fix"
+       },
+       {
+        "title": "Videos: Mock exam and weak-domain fix explained",
+        "url": "https://www.youtube.com/results?search_query=Mock+exam+and+weak-domain+fix+explained"
        }
       ],
-      "questions": [],
+      "questions": [
+       {
+        "q": "A long exploration session starts giving vague answers about 'typical patterns'. Fix?",
+        "choices": [
+         "Keep going",
+         "Ask it to concentrate",
+         "Raise max_tokens",
+         "Write findings to a scratchpad file and continue in a fresh context or subagents"
+        ],
+        "answer": 3,
+        "why": "Context degradation needs persisted notes and fresh context."
+       },
+       {
+        "q": "Team-wide coding conventions belong in:",
+        "choices": [
+         "~/.claude/CLAUDE.md",
+         "A prompt you paste each time",
+         "Environment variables",
+         "The project's committed CLAUDE.md"
+        ],
+        "answer": 3,
+        "why": "Project memory is shared through version control."
+       },
+       {
+        "q": "You resume a long investigation the next day, but files changed overnight. Best practice?",
+        "choices": [
+         "Raise max_tokens",
+         "Tell the resumed session which files changed, or start fresh with a structured summary",
+         "Delete the session",
+         "Resume and trust the old tool results"
+        ],
+        "answer": 1,
+        "why": "Old tool results in history can be stale; refresh them explicitly."
+       },
+       {
+        "q": "You need findings as machine-parseable data to post inline PR comments.",
+        "choices": [
+         "Ask for markdown tables",
+         "Parse the prose with regex",
+         "Screenshot the output",
+         "Use --output-format json (with a JSON schema)"
+        ],
+        "answer": 3,
+        "why": "Structured output makes automation reliable."
+       },
+       {
+        "q": "Safest default for Claude Code in CI?",
+        "choices": [
+         "Full permissions to move fast",
+         "Run it on production servers",
+         "Minimal allowed tools, read-mostly, output reviewed by humans",
+         "Auto-merge its changes"
+        ],
+        "answer": 2,
+        "why": "Least privilege plus human review."
+       },
+       {
+        "q": "A 14-file pull request gets inconsistent, shallow review in one pass. Better design?",
+        "choices": [
+         "Per-file review passes, then one cross-file integration pass",
+         "Review only changed lines",
+         "Ask for 'more care'",
+         "A larger model in one pass"
+        ],
+        "answer": 0,
+        "why": "Prompt chaining splits attention; the integration pass catches cross-file issues."
+       },
+       {
+        "q": "A response ends with stop_reason 'max_tokens'. What is the safest default handling?",
+        "choices": [
+         "Send a tool_result",
+         "Treat it as a finished answer",
+         "Raise the temperature",
+         "Continue or retry with a larger max_tokens, and never parse it as complete JSON"
+        ],
+        "answer": 3,
+        "why": "The output was cut off. Anything structured in it may be incomplete."
+       },
+       {
+        "q": "A codebase-analysis skill floods the main conversation with verbose output. Frontmatter fix?",
+        "choices": [
+         "argument-hint",
+         "context: fork",
+         "disable-model-invocation",
+         "allowed-tools"
+        ],
+        "answer": 1,
+        "why": "Forked context runs it in an isolated subagent that returns a summary."
+       },
+       {
+        "q": "The model keeps calling 'search_orders' when it should call 'get_order'. Best first fix?",
+        "choices": [
+         "Clarify both descriptions with when-to-use and when-not-to-use",
+         "Remove get_order",
+         "Increase temperature",
+         "Use tool_choice none"
+        ],
+        "answer": 0,
+        "why": "Tool selection quality comes mostly from descriptions."
+       },
+       {
+        "q": "Cache hit rate dropped after a deploy. Likely cause?",
+        "choices": [
+         "A timestamp was added to the start of the system prompt",
+         "A shorter final user message",
+         "Lower max_tokens",
+         "Fewer users"
+        ],
+        "answer": 0,
+        "why": "Any change inside the cached prefix breaks the cache."
+       },
+       {
+        "q": "The team must share a GitHub MCP server config in the repo without committing the token. How?",
+        "choices": [
+         "Put it in CLAUDE.md",
+         "Commit the token in .mcp.json",
+         "Each developer edits the code",
+         "Project-scoped .mcp.json with ${GITHUB_TOKEN} expansion"
+        ],
+        "answer": 3,
+        "why": "Env var expansion keeps secrets out of version control."
+       },
+       {
+        "q": "Different MCP tools return timestamps in three formats. Where do you normalize them before the agent reasons over them?",
+        "choices": [
+         "Plan Mode",
+         "System prompt instruction",
+         "A skill",
+         "A PostToolUse hook"
+        ],
+        "answer": 3,
+        "why": "PostToolUse hooks transform tool results deterministically."
+       },
+       {
+        "q": "New document categories appear and the model forces them into wrong enum values. Fix?",
+        "choices": [
+         "Remove the enum",
+         "Retry until it matches",
+         "Ask users to fix it",
+         "Add an 'other' enum value plus a free-text detail field"
+        ],
+        "answer": 3,
+        "why": "An escape value keeps the schema honest and surfaces new categories."
+       },
+       {
+        "q": "The same session that generated code reviews it and keeps missing its own bugs. Fix?",
+        "choices": [
+         "Add extended output tokens",
+         "Ask it to 'review harder'",
+         "Use an independent instance without the generator's reasoning in context",
+         "Review twice in the same session"
+        ],
+        "answer": 2,
+        "why": "Independent review avoids inheriting the writer's assumptions."
+       },
+       {
+        "q": "Why is the model's self-reported confidence (1-10) a weak escalation trigger?",
+        "choices": [
+         "It costs tokens",
+         "It is poorly calibrated, so it misses hard cases and flags easy ones",
+         "Models refuse to give it",
+         "It is always 10"
+        ],
+        "answer": 1,
+        "why": "Use explicit criteria (policy gaps, repeated failure, impact) instead."
+       },
+       {
+        "q": "When will a validation-retry loop NOT help?",
+        "choices": [
+         "A missing required key",
+         "The information does not exist in the source document",
+         "A wrong date format",
+         "Malformed JSON"
+        ],
+        "answer": 1,
+        "why": "Retries fix format and structure, not absent information."
+       },
+       {
+        "q": "Key findings placed mid-way through a long aggregated input get missed. Fix?",
+        "choices": [
+         "Raise temperature",
+         "Shuffle the sections",
+         "Repeat the input twice",
+         "Put a key-findings summary at the start and use clear section headers"
+        ],
+        "answer": 3,
+        "why": "Models attend best to the start and end (lost in the middle)."
+       },
+       {
+        "q": "A customer lookup returns three accounts with the same name. Next step?",
+        "choices": [
+         "Escalate immediately",
+         "Pick the one with the highest balance",
+         "Pick the most recent",
+         "Ask the customer for another identifier"
+        ],
+        "answer": 3,
+        "why": "Never guess identity; ask for disambiguating information."
+       },
+       {
+        "q": "A new teammate's Claude Code ignores team conventions that work for the lead. Where were they probably written?",
+        "choices": [
+         ".mcp.json",
+         "A rules file",
+         "The lead's ~/.claude/CLAUDE.md, which is not shared",
+         "Project CLAUDE.md"
+        ],
+        "answer": 2,
+        "why": "User-level memory is personal; team rules go in the committed project file."
+       },
+       {
+        "q": "A customer says 'let me talk to a person' about a simple issue the agent can solve. Action?",
+        "choices": [
+         "Honor the request and escalate with a structured handoff",
+         "Ask them to rate the agent",
+         "Ignore and continue",
+         "Solve it first, then offer a human"
+        ],
+        "answer": 0,
+        "why": "An explicit request for a human is an escalation trigger."
+       },
+       {
+        "q": "A change touches 40 files and needs an architectural choice between two approaches. Mode?",
+        "choices": [
+         "Direct execution",
+         "Headless -p",
+         "Plan Mode first, then execute",
+         "Batch API"
+        ],
+        "answer": 2,
+        "why": "Plan Mode explores safely before large, multi-file decisions; small clear fixes go direct."
+       },
+       {
+        "q": "Claude returns two tool_use blocks in one response. How do you reply?",
+        "choices": [
+         "Two separate user messages",
+         "An assistant message with both results",
+         "One user message with two tool_result blocks, each with its tool_use_id",
+         "Only answer the first tool"
+        ],
+        "answer": 2,
+        "why": "All results for one turn go back together, matched by tool_use_id."
+       },
+       {
+        "q": "An order tool returns 40 fields; the agent needs 5, and context fills fast. Fix?",
+        "choices": [
+         "Batch API",
+         "Fewer turns",
+         "Trim tool output to the needed fields before it enters context",
+         "Bigger context window"
+        ],
+        "answer": 2,
+        "why": "Verbose tool results are a main source of context bloat."
+       },
+       {
+        "q": "You analyzed a codebase in one session and want to test two refactor approaches from that point without mixing them. What do you use?",
+        "choices": [
+         "Use /compact first",
+         "Resume the session with fork_session to branch a copy for each approach",
+         "Run both in the same session",
+         "Start two fresh sessions"
+        ],
+        "answer": 1,
+        "why": "Forking copies the history into independent branches and leaves the original intact."
+       },
+       {
+        "q": "Re-running review after new commits produces duplicate comments. Fix?",
+        "choices": [
+         "Delete old comments",
+         "Run review once only",
+         "Include prior findings in context and report only new or unaddressed issues",
+         "Use a different model"
+        ],
+        "answer": 2,
+        "why": "Give the reviewer its previous results."
+       },
+       {
+        "q": "Claude's data transformation keeps missing edge cases you described in prose. Most effective next step?",
+        "choices": [
+         "Lower temperature",
+         "Describe them again more firmly",
+         "Switch to Plan Mode",
+         "Give concrete input/output examples or failing test cases"
+        ],
+        "answer": 3,
+        "why": "Concrete examples and tests beat prose."
+       },
+       {
+        "q": "You want a personal variant of the team's /review skill without changing it for teammates.",
+        "choices": [
+         "Create it in ~/.claude/skills under a different name",
+         "Add it to CLAUDE.md",
+         "Use a hook",
+         "Edit the project skill"
+        ],
+        "answer": 0,
+        "why": "Personal skills live in your home folder; a new name avoids overriding the team's."
+       },
+       {
+        "q": "A tool returns 'Operation failed' for timeouts and for invalid input alike. Improvement?",
+        "choices": [
+         "Retry silently 10 times",
+         "Return nothing",
+         "Return isError with a category (transient, validation, permission) and a retryable flag",
+         "Throw an exception that ends the loop"
+        ],
+        "answer": 2,
+        "why": "Structured errors let the agent choose retry, fix input or escalate."
+       },
+       {
+        "q": "A tool times out. Best response to the model?",
+        "choices": [
+         "Restart the conversation",
+         "Drop the turn",
+         "Return an empty string",
+         "Return a tool_result with is_error true and a short reason"
+        ],
+        "answer": 3,
+        "why": "An explicit error contract lets the model retry or choose another path."
+       },
+       {
+        "q": "Two tools, analyze_content and analyze_document, have near-identical descriptions. Effect and fix?",
+        "choices": [
+         "Misrouting; rename and rewrite descriptions to state input types and when to use each",
+         "Add few-shot examples only",
+         "Delete both",
+         "No effect"
+        ],
+        "answer": 0,
+        "why": "Descriptions are the main signal for tool selection."
+       },
+       {
+        "q": "When should your agent loop stop?",
+        "choices": [
+         "After exactly 3 iterations",
+         "When a tool returns empty",
+         "When stop_reason is end_turn (with a max-turns safety cap)",
+         "When the text says 'I am done'"
+        ],
+        "answer": 2,
+        "why": "Control flow follows stop_reason, not parsing natural language; caps are a safety net."
+       },
+       {
+        "q": "An agent with 18 tools often picks the wrong one. Best structural fix?",
+        "choices": [
+         "tool_choice any",
+         "Bigger model",
+         "Longer system prompt",
+         "Give each agent the 4-5 tools its role needs and route other work to specialized agents"
+        ],
+        "answer": 3,
+        "why": "Fewer, role-scoped tools improve selection."
+       },
+       {
+        "q": "Why give a subagent its own context window?",
+        "choices": [
+         "It keeps exploratory noise out of the orchestrator's context",
+         "It removes the need for prompts",
+         "Subagents cannot use tools otherwise",
+         "It is cheaper in every case"
+        ],
+        "answer": 0,
+        "why": "Isolation is the main benefit; it usually costs more tokens, not fewer."
+       },
+       {
+        "q": "Your coordinator agent describes subagent tasks but no subagent ever runs. Most likely cause?",
+        "choices": [
+         "The Agent (Task) tool is missing from the coordinator's allowedTools",
+         "The model is too small",
+         "Subagents need MCP",
+         "max_tokens is too low"
+        ],
+        "answer": 0,
+        "why": "Spawning subagents is a tool call; the tool must be allowed."
+       },
+       {
+        "q": "Where should untrusted user-supplied document text go?",
+        "choices": [
+         "Nowhere",
+         "Inside the system prompt as rules",
+         "In tool descriptions",
+         "In the user turn, wrapped in clear tags and treated as data"
+        ],
+        "answer": 3,
+        "why": "Separating data from instructions reduces prompt injection and confusion."
+       },
+       {
+        "q": "A review prompt says 'be conservative, only report high-confidence issues', but false positives stay high. Best fix?",
+        "choices": [
+         "Lower temperature",
+         "Remove the system prompt",
+         "Repeat the instruction in capitals",
+         "State explicit criteria: which issue types to report and which to skip, with examples"
+        ],
+        "answer": 3,
+        "why": "Vague instructions do not change behavior; concrete criteria do."
+       },
+       {
+        "q": "Which component actually executes a tool call?",
+        "choices": [
+         "Anthropic's servers always",
+         "Claude",
+         "The MCP spec",
+         "Your application code"
+        ],
+        "answer": 3,
+        "why": "Claude only requests a tool; client tools run in your code and you return the result."
+       },
+       {
+        "q": "What makes an eval set useful for release decisions?",
+        "choices": [
+         "It only has happy paths",
+         "It changes every run",
+         "It is run once a year",
+         "It is fixed, realistic, graded automatically and run on every change"
+        ],
+        "answer": 3,
+        "why": "Stable, representative and automated."
+       },
+       {
+        "q": "You want one integration usable by Claude Code, Claude Desktop and your own agent. Best choice?",
+        "choices": [
+         "Use a bigger context window",
+         "Hard-code a tool in each app",
+         "Build an MCP server",
+         "Put the API docs in CLAUDE.md"
+        ],
+        "answer": 2,
+        "why": "MCP is the reuse layer across clients."
+       },
+       {
+        "q": "Rule: never edit files in /migrations. Most reliable mechanism?",
+        "choices": [
+         "A PreToolUse hook that rejects matching edits",
+         "A skill",
+         "Plan Mode",
+         "A line in CLAUDE.md"
+        ],
+        "answer": 0,
+        "why": "Hooks enforce; CLAUDE.md only guides."
+       },
+       {
+        "q": "An agent wastes many tool calls discovering which database tables exist. MCP improvement?",
+        "choices": [
+         "More tools",
+         "Use a bigger model",
+         "Increase max turns",
+         "Expose a schema catalog as an MCP resource the agent can read"
+        ],
+        "answer": 3,
+        "why": "Resources give read-only context without exploratory calls."
+       },
+       {
+        "q": "How do you match each batch result to the document it came from?",
+        "choices": [
+         "By result order",
+         "By the stop_reason",
+         "By the custom_id you set on each request",
+         "By timestamp"
+        ],
+        "answer": 2,
+        "why": "Results can come back in any order; custom_id is the correlation key."
+       },
+       {
+        "q": "An agent can issue refunds. Most reliable control for refunds above a limit?",
+        "choices": [
+         "Enforce a code-level approval step before the refund tool executes",
+         "Tell it in the system prompt to be careful",
+         "Add few-shot examples",
+         "Lower temperature"
+        ],
+        "answer": 0,
+        "why": "Deterministic enforcement beats instructions for high-impact actions."
+       },
+       {
+        "q": "Extraction fills 'due_date' with a plausible date even when the invoice has none. Fix the schema how?",
+        "choices": [
+         "Mark the field required",
+         "Make the field nullable/optional so 'absent' is a valid answer",
+         "Add 'be accurate' to the prompt",
+         "Use temperature 0"
+        ],
+        "answer": 1,
+        "why": "Required fields push the model to invent values."
+       },
+       {
+        "q": "Your agent occasionally loops forever calling the same search tool. First fix?",
+        "choices": [
+         "Use a bigger model",
+         "Raise max_tokens",
+         "Remove the system prompt",
+         "Add a max-turns limit plus a repeat-call check and escalation"
+        ],
+        "answer": 3,
+        "why": "Hard bounds and loop detection are architectural guards; model size does not fix control flow."
+       },
+       {
+        "q": "A pre-merge check blocks developers until Claude responds. Should it move to the Batch API to save cost?",
+        "choices": [
+         "No: batches have no latency guarantee (up to 24 hours), so blocking flows stay synchronous",
+         "Only on weekends",
+         "Yes, always batch to save 50%",
+         "Yes, if you add retries"
+        ],
+        "answer": 0,
+        "why": "Batch fits latency-tolerant work; a blocking workflow needs synchronous calls."
+       },
+       {
+        "q": "You must get structured output, but the document type decides which of three extraction tools fits. tool_choice?",
+        "choices": [
+         "auto",
+         "Force the first tool",
+         "any",
+         "none"
+        ],
+        "answer": 2,
+        "why": "'any' guarantees a tool call while letting the model pick the right schema."
+       },
+       {
+        "q": "A synthesis subagent writes a report that ignores the search subagent's findings. Fix?",
+        "choices": [
+         "Merge all agents into one",
+         "Use tool_choice any",
+         "Give it a bigger context window",
+         "Pass the findings (with sources) explicitly in its prompt; subagents do not inherit history"
+        ],
+        "answer": 3,
+        "why": "Context passing between agents is explicit."
+       },
+       {
+        "q": "Research on 'AI in creative industries' covers only visual arts. Logs show every subagent did its job. Root cause?",
+        "choices": [
+         "Search tool quality",
+         "Synthesis agent bug",
+         "Rate limits",
+         "The coordinator decomposed the topic too narrowly"
+        ],
+        "answer": 3,
+        "why": "Coverage gaps that every subagent faithfully followed point to the decomposition step."
+       },
+       {
+        "q": "You need Claude to always return data through your 'extract_invoice' tool. Which tool_choice?",
+        "choices": [
+         "{type: tool, name: extract_invoice}",
+         "none",
+         "any",
+         "auto"
+        ],
+        "answer": 0,
+        "why": "Forcing a specific tool guarantees that schema is used."
+       },
+       {
+        "q": "A nightly job extracts fields from 40,000 documents. Results are needed by 8 a.m. and cost matters. Best API choice?",
+        "choices": [
+         "Streaming responses",
+         "A bigger model",
+         "Synchronous Messages API calls in parallel",
+         "Message Batches API"
+        ],
+        "answer": 3,
+        "why": "Batches cost half and finish within 24 hours; nobody waits on each response."
+       },
+       {
+        "q": "After summarization, a support agent gets the refund amount slightly wrong. Fix?",
+        "choices": [
+         "Keep a persistent case-facts block (IDs, amounts, dates) outside the summarized history",
+         "Disable summaries",
+         "Use a bigger model",
+         "Summarize more often"
+        ],
+        "answer": 0,
+        "why": "Summaries lose exact values; pin them separately."
+       },
+       {
+        "q": "Few-shot examples make the model copy one example's wording into every answer. Fix?",
+        "choices": [
+         "Use varied examples that show the reasoning for ambiguous cases",
+         "Put examples in tool descriptions",
+         "Use more identical examples",
+         "Remove all examples"
+        ],
+        "answer": 0,
+        "why": "Varied examples teach the pattern, not the content."
+       },
+       {
+        "q": "Test conventions apply to *.test.ts files spread across many folders. Best place?",
+        "choices": [
+         ".claude/rules/testing.md with paths: [\"**/*.test.ts\"]",
+         "A slash command",
+         "Root CLAUDE.md",
+         "A CLAUDE.md in every folder"
+        ],
+        "answer": 0,
+        "why": "Path-scoped rules load only when matching files are touched."
+       },
+       {
+        "q": "Tool use with a JSON schema returns valid JSON whose line items do not add up to the total. Why?",
+        "choices": [
+         "Batch API was used",
+         "The schema failed",
+         "Schemas guarantee syntax, not semantic correctness: add a semantic check in code",
+         "The model ignored the tool"
+        ],
+        "answer": 2,
+        "why": "Validate business rules separately and feed errors back."
+       },
+       {
+        "q": "Two sources give different market figures. The synthesis reports their average. Better?",
+        "choices": [
+         "Drop both",
+         "Pick the larger",
+         "Keep the average",
+         "Report both values with their sources and dates, and note the conflict"
+        ],
+        "answer": 3,
+        "why": "Preserve provenance; never blend conflicting evidence silently."
+       },
+       {
+        "q": "You want a personal experimental MCP server in all your projects but not for teammates. Scope?",
+        "choices": [
+         "Managed policy",
+         "User scope (~/.claude.json)",
+         "Project (.mcp.json)",
+         "A skill"
+        ],
+        "answer": 1,
+        "why": "User scope is personal and cross-project."
+       },
+       {
+        "q": "A search subagent times out and returns an empty list marked success. Problem?",
+        "choices": [
+         "Retry forever",
+         "None, empty is fine",
+         "Increase timeout only",
+         "The coordinator reads it as 'no results exist'; return a structured error with what was tried and partial results"
+        ],
+        "answer": 3,
+        "why": "Suppressed errors silently corrupt the final answer."
+       },
+       {
+        "q": "Extraction is 97% accurate overall, so the team wants to stop human review. Risk and fix?",
+        "choices": [
+         "No risk",
+         "Retrain the model",
+         "Review only low-confidence items",
+         "One document type may be far worse: measure by segment and keep stratified sampling"
+        ],
+        "answer": 3,
+        "why": "Aggregates hide weak segments."
+       },
+       {
+        "q": "A Claude Code CI job hangs waiting for input. Fix?",
+        "choices": [
+         "Run it non-interactively with -p (print mode)",
+         "Add --verbose",
+         "Use Plan Mode",
+         "Increase the timeout"
+        ],
+        "answer": 0,
+        "why": "-p runs a single non-interactive prompt and exits."
+       }
+      ],
       "explainPrompt": "Explain mock exam and weak-domain fix to a teammate in 60 seconds.",
       "kind": "exam",
       "domain": "All domains",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "MOCK",
+         "TAG MISSES",
+         "FIX"
+        ],
+        "text": [
+         "Take a timed mock under exam conditions.",
+         "Tag each miss by domain to find the weakest area."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "PRACTICE",
+         "REMEDIATE",
+         "RETEST"
+        ],
+        "text": [
+         "Book the exam after two mocks at 80% or more.",
+         "One good score can be luck."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

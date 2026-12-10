@@ -1,16 +1,20 @@
 import SwiftUI
 import SwiftData
 
-/// One play-through of a topic: LEARN → TEST → EXPLAIN → BUILD → RESULT.
+/// One play-through of a topic in three 15-minute rounds with a short break between them:
+/// ROUND 1 = EXPLANATION + LEARN, ROUND 2 = TEST + EXPLAIN, ROUND 3 = BUILD. Stopping after any round saves
+/// the place and the XP earned so far; the next START resumes at the next round.
 struct SessionView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @EnvironmentObject private var store: PlanStore
     @StateObject private var recorder = SpeechRecorder()
 
     private let goal: GoalPlan
     private let topic: Topic
+    private let startAt: Stage?
 
-    @State private var stage: Stage = .learn
+    @State private var stage: Stage = .explanation
     @State private var questions: [QuizQuestion] = []
     @State private var loadingQuiz = false
     @State private var qIndex = 0
@@ -26,35 +30,116 @@ struct SessionView: View {
     @State private var reaction: HeroReaction = .none
     @State private var reactionStart: Date = .distantPast
     @State private var heroLine = "LET'S GO!"
+    @State private var roundStart: Date = .now
+    @State private var restStart: Date = .now
+    @State private var restAfter = 0
+    @State private var runStartXP = 0
+    @State private var wasDoneAtStart = false
+    @State private var loadedProgress = false
+
+    static let roundMinutes = 15
+    static let breakMinutes = 3
 
     enum Stage: Int, CaseIterable {
-        case learn, test, explain, build, result
-        var label: String { ["LEARN", "TEST", "EXPLAIN", "BUILD", "RESULT"][rawValue] }
+        case explanation, learn, test, explain, build, rest, result
+
+        /// Which 15-minute round this stage belongs to.
+        var round: Int {
+            switch self {
+            case .explanation, .learn: return 1
+            case .test, .explain: return 2
+            case .build, .rest, .result: return 3
+            }
+        }
+
+        /// Quest words: plan the attack, research, drill the plan, brief the troops, attack and capture.
+        var name: String {
+            switch self {
+            case .explanation: return "PLAN"
+            case .learn: return "RESEARCH"
+            case .test: return "DRILL"
+            case .explain: return "BRIEF"
+            case .build: return "ATTACK"
+            case .rest: return "REST"
+            case .result: return "CAPTURED"
+            }
+        }
+
+        var hint: String {
+            switch self {
+            case .explanation: return "Plan the attack: how it works and where it breaks."
+            case .learn: return "Research the target: key points, terms and sources."
+            case .test: return "Drill the plan before the battle."
+            case .explain: return "Brief your troops: explain it out loud."
+            case .build: return "Attack: build it for real and capture the quest."
+            case .rest, .result: return ""
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .explanation: return "map.fill"
+            case .learn: return "binoculars.fill"
+            case .test: return "target"
+            case .explain: return "megaphone.fill"
+            case .build: return "flag.fill"
+            case .rest: return "cup.and.saucer.fill"
+            case .result: return "crown.fill"
+            }
+        }
+
+        /// Stages you can restart from.
+        static let playable: [Stage] = [.explanation, .learn, .test, .explain, .build]
     }
 
-    init(goal: GoalPlan, topic: Topic) {
+    /// `startAt` restarts the quest at a chosen stage (testing, or redoing a part). XP and best scores are kept.
+    init(goal: GoalPlan, topic: Topic, startAt: Stage? = nil) {
         self.goal = goal
         self.topic = topic
+        self.startAt = startAt
     }
 
     private var color: Color { Theme.color(goal.color) }
 
     var body: some View {
         NavigationStack {
-            RetroScreen {
-                stageBar
+            RetroScreen(lazy: false) {
+                if stage != .result && stage != .rest { roundBar }
                 heroBar
+                if !stage.hint.isEmpty { stageBanner }
                 switch stage {
+                case .explanation:
+                    ExplainView(topic: topic, color: color) {
+                        go(.learn)
+                        react(.cheer, "NOW THE DETAILS.")
+                    }
                 case .learn: learnStage
                 case .test: testStage
                 case .explain: explainStage
                 case .build: buildStage
+                case .rest: restStage
                 case .result: resultStage
                 }
             }
+            .onAppear(perform: loadProgress)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Quit") { recorder.stop(); dismiss() }
+                    Button("Quit") { recorder.stop(); savePartial(); dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    // Jump to any stage from inside the session (same choice as on the quest page and Today).
+                    Menu {
+                        ForEach(Stage.playable, id: \.self) { st in
+                            Button { jump(to: st) } label: {
+                                Label(st.name, systemImage: st == stage ? "checkmark" : st.icon)
+                            }
+                        }
+                    } label: {
+                        Label("STAGE", systemImage: "arrow.counterclockwise")
+                            .font(.subheadline.weight(.black))
+                    }
+                    .accessibilityLabel("Jump to stage")
+                    .accessibilityHint("Restart this quest at any stage. XP is kept.")
                 }
             }
             .animation(.snappy, value: stage)
@@ -63,24 +148,44 @@ struct SessionView: View {
 
     // MARK: - Stage bar
 
-    private var stageBar: some View {
-        HStack(spacing: 4) {
-            ForEach(Stage.allCases, id: \.self) { s in
-                Text(s.label)
-                    .font(.system(size: 9, weight: .black, design: .monospaced))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
-                    .foregroundStyle(s == stage ? Theme.bgBottom : (s.rawValue < stage.rawValue ? color : .white.opacity(0.4)))
-                    .background(s == stage ? color : Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+    private var roundBar: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 4) {
+                ForEach(1...3, id: \.self) { r in
+                    let label = ["PLAN + RESEARCH", "DRILL + BRIEF", "ATTACK"][r - 1]
+                    Text("R\(r) \(label)")
+                        .font(.system(size: 9, weight: .black, design: .monospaced))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                        .foregroundStyle(r == stage.round ? Theme.bgBottom : (r < stage.round ? color : .white.opacity(0.4)))
+                        .background(r == stage.round ? color : Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+                }
+            }
+            TimelineView(.periodic(from: .now, by: 1)) { tl in
+                let left = Self.roundMinutes * 60 - Int(tl.date.timeIntervalSince(roundStart))
+                HStack {
+                    Image(systemName: "timer")
+                    if left > 0 {
+                        Text(String(format: "ROUND %d OF 3 · %02d:%02d LEFT", stage.round, left / 60, left % 60))
+                    } else {
+                        Text("TIME! WRAP UP THIS ROUND")
+                            .opacity(Int(tl.date.timeIntervalSinceReferenceDate) % 2 == 0 ? 1 : 0.4)
+                    }
+                    Spacer()
+                }
+                .font(.caption2.weight(.black))
+                .foregroundStyle(left > 0 ? .white.opacity(0.7) : Theme.neonYellow)
             }
         }
     }
 
     private var heroBar: some View {
         HStack(spacing: 12) {
-            HeroSprite(rows: PixelArt.hero(goal.hero), pixel: 4, reaction: reaction, reactionStart: reactionStart)
+            HeroSprite(rows: PixelArt.hero(Campaign.sprite(goal)), pixel: 4, reaction: reaction, reactionStart: reactionStart)
             VStack(alignment: .leading, spacing: 4) {
-                Text(PixelArt.heroTitle(goal.hero))
+                Text(Campaign.rankName(goal))
                     .font(.caption2.weight(.black))
                     .foregroundStyle(color)
                 Text(heroLine)
@@ -93,10 +198,46 @@ struct SessionView: View {
         .padding(.horizontal, 4)
     }
 
+    private var stageBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: stage.icon)
+                .font(.headline.weight(.black))
+                .foregroundStyle(color)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(stage.name)
+                    .font(.subheadline.weight(.black))
+                    .foregroundStyle(color)
+                Text(stage.hint)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.75))
+            }
+            Spacer()
+        }
+        .padding(10)
+        .background(color.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
     private func react(_ r: HeroReaction, _ line: String) {
         reaction = r
         reactionStart = .now
         heroLine = line
+    }
+
+    /// Jump to a stage mid-session. Only the place changes; XP and best scores stay.
+    private func jump(to s: Stage) {
+        Haptics.tap()
+        let id = topic.id
+        if let p = try? context.fetch(FetchDescriptor<TopicProgress>(predicate: #Predicate { $0.topicID == id })).first, !p.isDone {
+            p.roundsDone = s.round - 1
+            try? context.save()
+        }
+        picked = nil
+        qIndex = 0
+        roundStart = .now
+        stage = s
+        heroLine = "JUMPED TO \(s.name)."
+        if (s == .test || s == .explain) && questions.isEmpty { Task { await loadQuiz() } }
     }
 
     private func go(_ next: Stage) {
@@ -123,9 +264,8 @@ struct SessionView: View {
                     LinkList(items: learn)
                 }
             }
-            RetroPrimaryButton(title: "I'm ready, test me", color: color) {
-                go(.test)
-                Task { await loadQuiz() }
+            RetroPrimaryButton(title: "Round 1 done", color: color) {
+                completeRound(1)
             }
         }
     }
@@ -250,7 +390,7 @@ struct SessionView: View {
 
             if let r = result {
                 scorePanel(r)
-                RetroPrimaryButton(title: "Next: build", color: color) { go(.build) }
+                RetroPrimaryButton(title: "Round 2 done", color: color) { completeRound(2) }
                 Button {
                     result = nil
                     recorder.transcript = ""
@@ -317,7 +457,7 @@ struct SessionView: View {
                 Text("Cloud labs: set a $1 budget alarm first and delete everything after.")
                     .font(.caption).foregroundStyle(.white.opacity(0.6))
             }
-            RetroPrimaryButton(title: "Built it", color: Theme.neonOrange) {
+            RetroPrimaryButton(title: "Attack done: built it", color: Theme.neonOrange) {
                 buildDone = true
                 finish()
             }
@@ -334,20 +474,141 @@ struct SessionView: View {
     // MARK: - Result
 
     private func finish() {
-        let score = result?.total ?? 0
-        earnedXP = XP.award(quizCorrect: correct, explainScore: score, buildDone: buildDone)
+        Activity.record()
         let id = topic.id
-        let before = (try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []
-        let xpBefore = before.reduce(0) { $0 + $1.xp }
-        let existing = before.first { $0.topicID == id }
-        let p = existing ?? TopicProgress(topicID: topic.id, goalID: goal.id)
-        if existing == nil { context.insert(p) }
-        let wasDone = p.isDone
-        let oldBest = p.xp
+        let p = progressRecord(id)
+        // A resumed run keeps the quiz and explain scores saved by earlier rounds.
+        let score = max(result?.total ?? 0, wasDoneAtStart ? 0 : p.explainScore)
+        let quizBest = max(correct, wasDoneAtStart ? 0 : p.quizCorrect)
+        earnedXP = XP.award(quizCorrect: quizBest, explainScore: score, buildDone: buildDone)
+        let wasDone = wasDoneAtStart
         p.attempts += 1
+        p.roundsDone = 3
         // Keep the best run; never lower XP.
         if earnedXP >= p.xp {
             p.xp = earnedXP
+            if answered > 0 {
+                p.quizCorrect = correct
+                p.quizTotal = answered
+            }
+            if let r = result {
+                p.clarity = r.clarity
+                p.precision = r.precision
+                p.focus = r.focus
+                p.explainScore = r.total
+                p.tip = r.tip
+                p.usedTerms = r.usedTerms
+            }
+        }
+        p.buildDone = p.buildDone || buildDone
+        if p.completedAt == nil { p.completedAt = .now }
+        try? context.save()
+        gainedXP = max(0, p.xp - runStartXP)
+
+        // Queue the celebration for when the session closes.
+        let all = (try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []
+        let xpAfter = Stats.totalXP(progress: all, reviewXP: UserDefaults.standard.integer(forKey: "reviewXP"),
+                                    mixXP: UserDefaults.standard.integer(forKey: "mixXP"), goals: store.goals)
+        let xpBefore = xpAfter - gainedXP
+        let perfect = (p.quizTotal > 0 && p.quizCorrect == p.quizTotal) && score >= 9
+        var events: [GameFX.Event] = [.cleared(hero: Campaign.sprite(goal), title: topic.title, xp: gainedXP, perfect: perfect)]
+        let rankBefore = XP.rank(for: xpBefore).name
+        let rankAfter = XP.rank(for: xpAfter).name
+        if rankAfter != rankBefore { events.append(.rankUp(name: rankAfter)) }
+        if !wasDone {
+            // Campaign: promotion and castle capture from this clear.
+            let doneNow = Set(all.filter(\.isDone).map(\.topicID))
+            let topics = goal.allTopics
+            let after = topics.filter { doneNow.contains($0.id) }.count
+            let (rb, _, _) = Campaign.rank(cleared: max(after - 1, 0), total: topics.count)
+            let (ra, _, _) = Campaign.rank(cleared: after, total: topics.count)
+            if ra != rb { events.append(.promoted(from: rb.sprite, to: ra.sprite, rank: ra.name, line: goal.title)) }
+            if let week = goal.weeks.first(where: { $0.days.contains { $0.topic.id == topic.id } }),
+               let castle = Campaign.castles(for: goal, progress: all).first(where: { $0.week == week.week }), castle.captured {
+                events.append(.castleCaptured(name: castle.name, bonus: castle.bonusXP, color: goal.color, style: CastleStyle.of(goal).rawValue))
+            }
+            Campaign.refresh(goals: store.goals, progress: all)
+        }
+        if !wasDone {
+            let doneIDs = Set(((try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []).filter(\.isDone).map(\.topicID))
+            if goal.allTopics.allSatisfy({ doneIDs.contains($0.id) }) {
+                events.append(.goalComplete(hero: Campaign.sprite(goal), title: goal.title))
+            }
+        }
+        pendingEvents = events
+        Haptics.success()
+        react(.cheer, "QUEST CAPTURED!")
+        go(.result)
+    }
+
+    // MARK: - Rounds and breaks
+
+    private func progressRecord(_ id: String) -> TopicProgress {
+        let existing = try? context.fetch(FetchDescriptor<TopicProgress>(predicate: #Predicate { $0.topicID == id })).first
+        if let existing { return existing }
+        let p = TopicProgress(topicID: id, goalID: goal.id)
+        context.insert(p)
+        return p
+    }
+
+    /// Resume where the last run stopped.
+    private func loadProgress() {
+        guard !loadedProgress else { return }
+        loadedProgress = true
+        let id = topic.id
+        let p = try? context.fetch(FetchDescriptor<TopicProgress>(predicate: #Predicate { $0.topicID == id })).first
+        runStartXP = p?.xp ?? 0
+        wasDoneAtStart = p?.isDone ?? false
+        roundStart = .now
+        if let s = startAt {
+            // Restart at a chosen stage. Only the place changes; XP and best scores stay.
+            if let p, !p.isDone { p.roundsDone = s.round - 1; try? context.save() }
+            stage = s
+            heroLine = "RESTART AT \(s.name)."
+            if s == .test || s == .explain { Task { await loadQuiz() } }
+            return
+        }
+        guard let p, !p.isDone else { return }
+        if p.roundsDone >= 2 {
+            stage = .build
+            heroLine = "WELCOME BACK! ROUND 3."
+        } else if p.roundsDone == 1 {
+            stage = .test
+            heroLine = "WELCOME BACK! ROUND 2."
+            Task { await loadQuiz() }
+        }
+    }
+
+    /// Quit in the middle of a round: keep any quiz answers and explain score as a best run
+    /// (XP only goes up). The place does not move, so START resumes the same round.
+    private func savePartial() {
+        guard stage != .result, answered > 0 || result != nil else { return }
+        Activity.record()
+        bankScores(progressRecord(topic.id))
+        try? context.save()
+    }
+
+    /// Save the place and the XP so far, then take a short break.
+    private func completeRound(_ round: Int) {
+        recorder.stop()
+        Activity.record()
+        let p = progressRecord(topic.id)
+        if !p.isDone { p.roundsDone = max(p.roundsDone, round) }
+        bankScores(p)
+        try? context.save()
+        gainedXP = max(0, p.xp - runStartXP)
+        restAfter = round
+        restStart = .now
+        Haptics.success()
+        react(.cheer, "ROUND \(round) CLEARED!")
+        go(.rest)
+    }
+
+    /// This run's quiz and explain scores become the best run when they are worth more XP.
+    private func bankScores(_ p: TopicProgress) {
+        let xpNow = XP.award(quizCorrect: correct, explainScore: result?.total ?? 0, buildDone: false)
+        if xpNow > p.xp {
+            p.xp = xpNow
             p.quizCorrect = correct
             p.quizTotal = answered
             if let r = result {
@@ -357,36 +618,51 @@ struct SessionView: View {
                 p.explainScore = r.total
                 p.tip = r.tip
                 p.usedTerms = r.usedTerms
-                p.transcript = recorder.transcript
             }
         }
-        p.buildDone = p.buildDone || buildDone
-        if p.completedAt == nil { p.completedAt = .now }
-        try? context.save()
-        gainedXP = max(0, p.xp - oldBest)
+    }
 
-        // Queue the celebration for when the session closes.
-        let xpAfter = xpBefore + gainedXP
-        let perfect = (answered > 0 && correct == answered) && score >= 9
-        var events: [GameFX.Event] = [.cleared(hero: goal.hero, title: topic.title, xp: gainedXP, perfect: perfect)]
-        let rankBefore = XP.rank(for: xpBefore).name
-        let rankAfter = XP.rank(for: xpAfter).name
-        if rankAfter != rankBefore { events.append(.rankUp(name: rankAfter)) }
-        if !wasDone {
-            let doneIDs = Set(((try? context.fetch(FetchDescriptor<TopicProgress>())) ?? []).filter(\.isDone).map(\.topicID))
-            if goal.allTopics.allSatisfy({ doneIDs.contains($0.id) }) {
-                events.append(.goalComplete(hero: goal.hero, title: goal.title))
-            }
+    private func nextRound() {
+        roundStart = .now
+        if restAfter == 1 {
+            go(.test)
+            Task { await loadQuiz() }
+        } else {
+            go(.build)
         }
-        pendingEvents = events
-        Haptics.success()
-        react(.cheer, "QUEST CLEARED!")
-        go(.result)
+        react(.none, "ROUND \(restAfter + 1). FOCUS!")
+    }
+
+    private var restStage: some View {
+        Group {
+            RetroHeader(title: "ROUND \(restAfter) CLEARED", subtitle: "+\(gainedXP) XP SO FAR · PROGRESS SAVED", color: Theme.neonGreen)
+            RetroSection("Break", icon: "cup.and.saucer.fill", color: Theme.neonCyan) {
+                TimelineView(.periodic(from: .now, by: 1)) { tl in
+                    let left = max(0, Self.breakMinutes * 60 - Int(tl.date.timeIntervalSince(restStart)))
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(left > 0 ? String(format: "%d:%02d", left / 60, left % 60) : "READY")
+                            .font(.system(size: 40, weight: .black, design: .monospaced))
+                            .foregroundStyle(left > 0 ? Theme.neonCyan : Theme.neonGreen)
+                        Text("Stand up, drink water, look away from the screen.")
+                            .font(.subheadline).foregroundStyle(.white.opacity(0.8))
+                    }
+                }
+            }
+            RetroPrimaryButton(title: "Next round (\(restAfter + 1) of 3)", color: color) { nextRound() }
+            Button {
+                dismiss()
+            } label: {
+                Text("SAVE & STOP · RESUME LATER").font(.caption.weight(.black)).foregroundStyle(.white.opacity(0.7))
+            }
+            .buttonStyle(.plain)
+            Text("Stopping is fine. START picks up at round \(restAfter + 1).")
+                .font(.caption2).foregroundStyle(.white.opacity(0.5))
+        }
     }
 
     private var resultStage: some View {
         Group {
-            RetroHeader(title: "QUEST CLEARED", subtitle: topic.title.uppercased(), color: Theme.neonGreen)
+            RetroHeader(title: "QUEST CAPTURED", subtitle: topic.title.uppercased(), color: Theme.neonGreen)
             RetroSection("Loot", icon: "star.fill", color: Theme.neonYellow) {
                 Text("+\(gainedXP) XP").font(.largeTitle.weight(.black)).foregroundStyle(Theme.neonYellow)
                 if gainedXP < earnedXP {

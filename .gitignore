@@ -1,5 +1,22 @@
-xcuserdata/
 *.xcuserstate
 .DS_Store
-build/
 DerivedData/
+__pycache__/
+build/
+tools/plangen/blocklist.local.txt
+xcuserdata/
+
+# Preview sheets from tools/
+*_sheet.png
+tools/explain_preview/all_steps_*.png
+
+# Secrets and signing material: never commit (both repos are public)
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.cer
+secrets*.json

@@ -16,6 +16,8 @@ enum Theme {
     static let neonPurple = Color(red: 0.63, green: 0.42, blue: 1.0)
     static let neonOrange = Color(red: 1.0, green: 0.58, blue: 0.18)
     static let neonRed = Color(red: 1.0, green: 0.30, blue: 0.33)
+    static let neonBlue = Color(red: 0.35, green: 0.55, blue: 1.0)
+    static let neonLime = Color(red: 0.75, green: 1.0, blue: 0.25)
 
     static let background = LinearGradient(colors: [bgTop, bgBottom], startPoint: .top, endPoint: .bottom)
 
@@ -28,6 +30,8 @@ enum Theme {
         case "neonPurple": return neonPurple
         case "neonOrange": return neonOrange
         case "neonRed": return neonRed
+        case "neonBlue": return neonBlue
+        case "neonLime": return neonLime
         default: return neonCyan
         }
     }
@@ -54,15 +58,25 @@ enum Haptics {
 }
 
 struct RetroScreen<Content: View>: View {
+    private let lazy: Bool
     private let content: Content
 
-    init(@ViewBuilder content: () -> Content) {
+    /// lazy (default): panels below the fold are not built or animated until they scroll into view.
+    /// Use lazy: false on screens with text input, so a focused field is never torn down.
+    init(lazy: Bool = true, @ViewBuilder content: () -> Content) {
+        self.lazy = lazy
         self.content = content()
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) { content }
+            Group {
+                if lazy {
+                    LazyVStack(spacing: 16) { content }
+                } else {
+                    VStack(spacing: 16) { content }
+                }
+            }
                 .padding()
                 .padding(.bottom, 24)
         }
@@ -170,7 +184,8 @@ struct RetroPrimaryButton: View {
                 .padding(.vertical, 14)
                 .foregroundStyle(Theme.bgBottom)
                 .background(enabled ? color : color.opacity(0.4), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .shadow(color: color.opacity(enabled ? 0.45 : 0), radius: 12)
+                // Hard arcade-button base instead of a blurred shadow (blur re-renders while scrolling).
+                .background(color.opacity(enabled ? 0.35 : 0.15), in: RoundedRectangle(cornerRadius: 12, style: .continuous).offset(y: 4))
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
@@ -206,14 +221,64 @@ struct PixelBar: View {
 
     var body: some View {
         let filled = Int((min(max(progress, 0), 1) * Double(segments)).rounded(.up))
-        HStack(spacing: 2) {
-            ForEach(0..<segments, id: \.self) { i in
-                Rectangle().fill(i < filled ? color : Color.white.opacity(0.08))
+        // One Canvas instead of a view per segment.
+        Canvas { ctx, size in
+            let gap: CGFloat = 2
+            let w = (size.width - gap * CGFloat(segments - 1)) / CGFloat(max(segments, 1))
+            for i in 0..<segments {
+                let r = CGRect(x: CGFloat(i) * (w + gap), y: 0, width: w, height: size.height)
+                ctx.fill(Path(r), with: .color(i < filled ? color : Color.white.opacity(0.08)))
             }
         }
         .frame(height: height)
         .padding(3)
         .overlay(Rectangle().strokeBorder(Color.white.opacity(0.25), lineWidth: 1))
+        .accessibilityElement()
+        .accessibilityLabel("Progress")
+        .accessibilityValue("\(Int((min(max(progress, 0), 1) * 100).rounded())) percent")
+    }
+}
+
+/// Collapsible panel: tap the header to open or close. Used for long reference sections
+/// so the screen opens on what you act on.
+struct RetroDisclosure<Content: View>: View {
+    private let title: String
+    private let icon: String
+    private let color: Color
+    private let content: Content
+    @State private var open: Bool
+
+    init(_ title: String, icon: String, color: Color = Theme.neonCyan, open: Bool = false, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.icon = icon
+        self.color = color
+        self._open = State(initialValue: open)
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                Haptics.tap()
+                withAnimation(.snappy) { open.toggle() }
+            } label: {
+                HStack {
+                    SectionHeader(title: title, icon: icon, color: color)
+                    Spacer()
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.black))
+                        .foregroundStyle(color)
+                        .rotationEffect(.degrees(open ? 0 : -90))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
+            .accessibilityValue(open ? "expanded" : "collapsed")
+            .accessibilityHint("Double tap to \(open ? "collapse" : "expand")")
+            if open { content }
+        }
+        .panel(color)
     }
 }
 

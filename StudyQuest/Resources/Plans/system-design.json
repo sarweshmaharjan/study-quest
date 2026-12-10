@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "system-design",
+ "castle": "harbor",
  "hero": "queen",
  "bonus": true,
  "title": "System Design",
@@ -52,13 +53,47 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: The interview framework",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+The+interview+framework"
+       },
+       {
+        "title": "Videos: The interview framework explained",
+        "url": "https://www.youtube.com/results?search_query=The+interview+framework+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain the interview framework as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "REQUIREMENTS",
+         "ENTITIES",
+         "API",
+         "DESIGN"
+        ],
+        "text": [
+         "Use a fixed order: requirements, core entities, API, high-level design, deep dives."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "NUMBERS",
+         "DESIGN",
+         "CHECK IN"
+        ],
+        "text": [
+         "Write the numbers down and check in at each step.",
+         "You drive the session."
+        ]
+       }
+      ]
      }
     },
     {
@@ -80,12 +115,44 @@
        "retention"
       ],
       "build": "Free: estimate for 3 apps you use daily.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Back-of-envelope estimation",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Back-of-envelope+estimation"
+       },
+       {
+        "title": "Videos: Back-of-envelope estimation explained",
+        "url": "https://www.youtube.com/results?search_query=Back-of-envelope+estimation+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain back-of-envelope estimation as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "DAY"
+        ],
+        "text": [
+         "QPS is daily actions divided by 86,400.",
+         "Peak is two to ten times the average."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "PRECISION",
+         "MAGNITUDE"
+        ],
+        "text": [
+         "Storage is items times size times retention.",
+         "The order of magnitude decides the design."
+        ]
+       }
+      ]
      }
     },
     {
@@ -107,12 +174,45 @@
        "search index"
       ],
       "build": "Free: one-page cheat sheet: block -> problem it solves -> cost.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Building blocks map",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Building+blocks+map"
+       },
+       {
+        "title": "Videos: Building blocks map explained",
+        "url": "https://www.youtube.com/results?search_query=Building+blocks+map+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain building blocks map as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CDN",
+         "LOAD BALANCER",
+         "SERVICES",
+         "DATA"
+        ],
+        "text": [
+         "The core blocks are load balancer, cache, CDN, queue, databases, blob storage and search."
+        ]
+       },
+       {
+        "scene": "surge",
+        "labels": [
+         "LOAD",
+         "BOTTLENECK"
+        ],
+        "text": [
+         "Add a block only to fix a named bottleneck: latency, throughput, durability or coupling."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -139,12 +239,46 @@
        "secondary index"
       ],
       "build": "Free: model a booking system twice (SQL and DynamoDB-style) and compare.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Choosing a database and modeling data",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Choosing+a+database+and+modeling+data"
+       },
+       {
+        "title": "Videos: Choosing a database and modeling data explained",
+        "url": "https://www.youtube.com/results?search_query=Choosing+a+database+and+modeling+data+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain choosing a database and modeling data as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "ACCESS PATTERNS",
+         "CHOOSER",
+         "DATABASE"
+        ],
+        "text": [
+         "Start from queries, not entities."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RELATIONAL",
+         "NOSQL"
+        ],
+        "text": [
+         "Relational fits joins and transactions.",
+         "Key-value and wide-column fit simple access at scale.",
+         "Denormalize deliberately."
+        ]
+       }
+      ]
      }
     },
     {
@@ -166,12 +300,47 @@
        "rebalancing"
       ],
       "build": "Free: simulate consistent hashing with 3 to 4 nodes in a 40-line script.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Sharding and consistent hashing",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Sharding+and+consistent+hashing"
+       },
+       {
+        "title": "Videos: Sharding and consistent hashing explained",
+        "url": "https://www.youtube.com/results?search_query=Sharding+and+consistent+hashing+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain sharding and consistent hashing as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "DATA",
+         "SHARD KEY",
+         "SHARD"
+        ],
+        "text": [
+         "The shard key decides balance and query cost.",
+         "Cross-shard queries are expensive."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "NODE",
+         "HASH RING",
+         "NODE"
+        ],
+        "text": [
+         "Consistent hashing moves few keys when nodes change.",
+         "Hot keys need splitting or caching."
+        ]
+       }
+      ]
      }
     },
     {
@@ -193,12 +362,47 @@
        "Raft"
       ],
       "build": "Free: draw what happens to writes during a leader failover.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Replication and leader election",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Replication+and+leader+election"
+       },
+       {
+        "title": "Videos: Replication and leader election explained",
+        "url": "https://www.youtube.com/results?search_query=Replication+and+leader+election+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain replication and leader election as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "LEADER",
+         "FOLLOWERS",
+         "REPLICATION"
+        ],
+        "text": [
+         "Leader-follower is simple and scales reads but needs failover.",
+         "Replication lag causes stale reads."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "WRITE",
+         "QUORUM",
+         "REPLICA"
+        ],
+        "text": [
+         "With R plus W greater than N, reads see the latest write.",
+         "Leader election uses Raft or a coordination service."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -225,12 +429,47 @@
        "eviction policy"
       ],
       "build": "Free: add caching to your URL shortener design and estimate hit ratio.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Caching at scale",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Caching+at+scale"
+       },
+       {
+        "title": "Videos: Caching at scale explained",
+        "url": "https://www.youtube.com/results?search_query=Caching+at+scale+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain caching at scale as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CLIENT",
+         "CDN",
+         "APP CACHE",
+         "DB CACHE"
+        ],
+        "text": [
+         "Caches exist at every layer.",
+         "Track the cache hit ratio and the eviction policy at each one."
+        ]
+       },
+       {
+        "scene": "surge",
+        "labels": [
+         "STAMPEDE",
+         "DATABASE"
+        ],
+        "text": [
+         "Choose cache-aside or write-through by read/write ratio.",
+         "Request coalescing and jittered TTLs prevent stampedes."
+        ]
+       }
+      ]
      }
     },
     {
@@ -252,12 +491,46 @@
        "at-least-once"
       ],
       "build": "Free: design an image-processing pipeline with a queue.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Async processing with queues",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Async+processing+with+queues"
+       },
+       {
+        "title": "Videos: Async processing with queues explained",
+        "url": "https://www.youtube.com/results?search_query=Async+processing+with+queues+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain async processing with queues as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "queue",
+        "labels": [
+         "API",
+         "QUEUE",
+         "WORKERS",
+         "DLQ"
+        ],
+        "text": [
+         "Accept fast, process asynchronously, notify on completion.",
+         "Queues absorb spikes and workers scale independently."
+        ]
+       },
+       {
+        "scene": "dedupe",
+        "labels": [
+         "DUPLICATE MSG",
+         "CONSUMER"
+        ],
+        "text": [
+         "Design for at-least-once delivery: retries, DLQs and idempotent consumers."
+        ]
+       }
+      ]
      }
     },
     {
@@ -279,12 +552,46 @@
        "pub/sub"
       ],
       "build": "Free: compare the 4 options in a table for a live order-status page.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Real-time updates",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Real-time+updates"
+       },
+       {
+        "title": "Videos: Real-time updates explained",
+        "url": "https://www.youtube.com/results?search_query=Real-time+updates+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain real-time updates as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "POLLING",
+         "WEBSOCKETS"
+        ],
+        "text": [
+         "Polling is simple but wasteful.",
+         "WebSockets are bidirectional but stateful."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "CONNECTIONS",
+         "PUB/SUB",
+         "GATEWAYS"
+        ],
+        "text": [
+         "Server-Sent Events fit one-way streams.",
+         "Stateful connections need sticky routing or a pub/sub layer."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -316,13 +623,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a URL shortener",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+URL+shortener"
+       },
+       {
+        "title": "Videos: Design a URL shortener explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+URL+shortener+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a url shortener as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "LONG URL",
+         "ID GENERATOR",
+         "SHORT CODE"
+        ],
+        "text": [
+         "Generate codes with a counter and base62, or a hash with collision checks."
+        ]
+       },
+       {
+        "scene": "cache",
+        "labels": [
+         "CLIENT",
+         "CACHE/CDN",
+         "DATABASE"
+        ],
+        "text": [
+         "Reads dominate, so cache redirects.",
+         "Choose 301 for cacheability or 302 for analytics, and process analytics asynchronously."
+        ]
+       }
+      ]
      }
     },
     {
@@ -343,12 +683,46 @@
        "fail open"
       ],
       "build": "Free: draw it and write the Redis operations.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a distributed rate limiter",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+distributed+rate+limiter"
+       },
+       {
+        "title": "Videos: Design a distributed rate limiter explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+distributed+rate+limiter+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a distributed rate limiter as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "CLIENT",
+         "LIMITER",
+         "API"
+        ],
+        "text": [
+         "Use a token bucket or sliding window in a shared fast store."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "API NODES",
+         "REDIS",
+         "COUNTER"
+        ],
+        "text": [
+         "Use atomic operations to avoid races.",
+         "Decide fail-open or fail-closed and justify it."
+        ]
+       }
+      ]
      }
     },
     {
@@ -370,12 +744,47 @@
        "deduplication"
       ],
       "build": "Free: full design doc, one page.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a notification system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+notification+system"
+       },
+       {
+        "title": "Videos: Design a notification system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+notification+system+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a notification system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "EVENT",
+         "PREFERENCES",
+         "CHANNEL QUEUE"
+        ],
+        "text": [
+         "Pipeline: ingest, check preferences, then per-channel queues to providers."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "EVENT",
+         "CHANNEL QUEUE",
+         "PROVIDER",
+         "DLQ"
+        ],
+        "text": [
+         "Deduplicate and rate-limit per user.",
+         "Track delivery status and retry with backoff."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -407,13 +816,45 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a news feed",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+news+feed"
+       },
+       {
+        "title": "Videos: Design a news feed explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+news+feed+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a news feed as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "FAN-OUT ON WRITE",
+         "FAN-OUT ON READ"
+        ],
+        "text": [
+         "Fan-out on write gives fast reads but is expensive for celebrity accounts."
+        ]
+       },
+       {
+        "scene": "fanout",
+        "labels": [
+         "POST",
+         "FAN-OUT",
+         "TIMELINE"
+        ],
+        "text": [
+         "Use a hybrid: push for most accounts, pull for high-follower accounts.",
+         "Ranking can be a separate service."
+        ]
+       }
+      ]
      }
     },
     {
@@ -438,13 +879,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a chat app",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+chat+app"
+       },
+       {
+        "title": "Videos: Design a chat app explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+chat+app+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a chat app as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "SENDER",
+         "GATEWAY",
+         "RECIPIENT"
+        ],
+        "text": [
+         "Persistent connections terminate at gateways that route by user."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "SENT",
+         "DELIVERED",
+         "READ"
+        ],
+        "text": [
+         "Per-conversation sequence numbers keep order.",
+         "Store messages for offline delivery and emit receipts as events."
+        ]
+       }
+      ]
      }
     },
     {
@@ -470,13 +944,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a ticket booking system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+ticket+booking+system"
+       },
+       {
+        "title": "Videos: Design a ticket booking system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+ticket+booking+system+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a ticket booking system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "BUYERS",
+         "SEAT LOCK",
+         "SEAT"
+        ],
+        "text": [
+         "Prevent double booking with locks or conditional writes."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "HOLD",
+         "PAY",
+         "CONFIRM"
+        ],
+        "text": [
+         "Use a time-limited hold, then confirm on payment.",
+         "A virtual waiting room absorbs on-sale spikes."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -507,13 +1014,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design ride matching",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+ride+matching"
+       },
+       {
+        "title": "Videos: Design ride matching explained",
+        "url": "https://www.youtube.com/results?search_query=Design+ride+matching+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design ride matching as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MAP",
+         "GEOHASH CELLS",
+         "CELL"
+        ],
+        "text": [
+         "Index driver locations with geohash, quadtrees or S2 cells.",
+         "Location data is high-write and short-lived."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "RIDERS",
+         "DRIVER LOCK",
+         "DRIVER"
+        ],
+        "text": [
+         "Lock the driver during matching to prevent double assignment."
+        ]
+       }
+      ]
      }
     },
     {
@@ -534,12 +1074,45 @@
        "reconciliation"
       ],
       "build": "Free: draw the payment state machine with failure states.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a payment system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+payment+system"
+       },
+       {
+        "title": "Videos: Design a payment system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+payment+system+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a payment system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "dedupe",
+        "labels": [
+         "RETRY",
+         "IDEMPOTENCY KEY"
+        ],
+        "text": [
+         "Put an idempotency key on every external payment call.",
+         "Retries must never double-charge."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DEBITS",
+         "CREDITS"
+        ],
+        "text": [
+         "A double-entry ledger is the source of truth.",
+         "Reconcile with provider reports to catch drift."
+        ]
+       }
+      ]
      }
     },
     {
@@ -561,12 +1134,47 @@
        "stuck order"
       ],
       "build": "Free: generic e-commerce version only, no employer or client details.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design an order fulfillment pipeline (generic)",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+an+order+fulfillment+pipeline+%28generic%29"
+       },
+       {
+        "title": "Videos: Design an order fulfillment pipeline (generic) explained",
+        "url": "https://www.youtube.com/results?search_query=Design+an+order+fulfillment+pipeline+%28generic%29+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design an order fulfillment pipeline (generic) as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "PLACED",
+         "VERIFIED",
+         "PACKED",
+         "SHIPPED"
+        ],
+        "text": [
+         "Model the order as an explicit state machine with allowed transitions."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "STEP",
+         "FAIL",
+         "COMPENSATE"
+        ],
+        "text": [
+         "Each step is asynchronous with retries and compensation.",
+         "Per-order observability shows where each order is stuck."
+        ]
+       }
+      ]
      }
     }
    ]

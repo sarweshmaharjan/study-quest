@@ -107,7 +107,7 @@ COMMS = mk("com", 7, [
   ["idempotent", "eventual consistency", "quorum", "partition"], "Free: 60s explanation drill using all four terms."),
  ("Explain a design in 90 seconds", "Present context -> problem -> options -> recommendation -> ask.",
   ["One sentence each for context and problem.", "Two options max, with trade-offs.", "End with a clear ask."],
-  ["trade-off", "recommendation", "ask"], "Free: record a 90s explanation of the Cash Pharmacy-style migration in generic terms."),
+  ["trade-off", "recommendation", "ask"], "Free: record a 90s explanation of a system migration you know, in generic terms. Name no client, system or data."),
  ("Staying on topic", "Keep a discussion to one question and park the rest.",
   ["State the question at the start.", "Use a parking lot for side topics.", "Summarize decisions at the end."],
   ["scope", "parking lot", "decision log"], "Free: in your next meeting, write the one question on top of your notes."),

@@ -17,6 +17,14 @@ final class GameFX {
         case missed(heroes: [String], count: Int)
         /// A whole goal (or bonus line) finished.
         case goalComplete(hero: String?, title: String)
+        /// Campaign: a hero is promoted (SOLDIER → CAPTAIN → COMMANDER → KNIGHT → KING).
+        case promoted(from: String, to: String, rank: String, line: String)
+        /// Campaign: every quest in a castle cleared. Pays the ×5 bonus.
+        case castleCaptured(name: String, bonus: Int, color: String, style: String)
+        /// Campaign: a hero's HP hit 0.
+        case fallen(sprite: String, line: String)
+        /// Campaign: three quests cleared after falling.
+        case revived(sprite: String, line: String)
 
         var duration: Double {
             switch self {
@@ -24,6 +32,10 @@ final class GameFX {
             case .rankUp: return 2.4
             case .missed: return 2.2
             case .goalComplete: return 2.8
+            case .promoted: return 2.8
+            case .castleCaptured: return 2.8
+            case .fallen: return 2.4
+            case .revived: return 2.4
             }
         }
     }
@@ -65,8 +77,8 @@ final class GameFX {
 
     private func haptic(for event: Event) {
         switch event {
-        case .missed: UINotificationFeedbackGenerator().notificationOccurred(.error)
-        case .rankUp, .goalComplete: UINotificationFeedbackGenerator().notificationOccurred(.success)
+        case .missed, .fallen: UINotificationFeedbackGenerator().notificationOccurred(.error)
+        case .rankUp, .goalComplete, .promoted, .castleCaptured, .revived: UINotificationFeedbackGenerator().notificationOccurred(.success)
         case .cleared: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         }
     }
@@ -123,6 +135,106 @@ private struct GameFXOverlay: View {
             MissedScene(t: t, size: size, heroes: heroes, count: count)
         case .goalComplete(let hero, let title):
             GoalCompleteScene(t: t, size: size, hero: hero, title: title)
+        case .promoted(let from, let to, let rank, let line):
+            PromotedScene(t: t, size: size, from: from, to: to, rank: rank, line: line)
+        case .castleCaptured(let name, let bonus, let color, let style):
+            CastleScene(t: t, size: size, name: name, bonus: bonus, color: Theme.color(color),
+                        style: CastleStyle(rawValue: style) ?? .fortress)
+        case .fallen(let sprite, let line):
+            FallenScene(t: t, size: size, sprite: sprite, line: line, revived: false)
+        case .revived(let sprite, let line):
+            FallenScene(t: t, size: size, sprite: sprite, line: line, revived: true)
+        }
+    }
+}
+
+// MARK: Campaign scenes
+
+/// The old rank sprite flashes, then the new one drops in with a crown of light.
+private struct PromotedScene: View {
+    let t: Double
+    let size: CGSize
+    let from: String
+    let to: String
+    let rank: String
+    let line: String
+
+    var body: some View {
+        let swap = t > 0.38
+        ZStack {
+            RadialGradient(colors: [Theme.neonYellow.opacity(0.45), .clear], center: .center, startRadius: 10,
+                           endRadius: 280 * CGFloat(min(t * 2.5, 1)))
+                .opacity(envelope(t))
+            if swap { Confetti(t: t, size: size, colors: [Theme.neonYellow, Theme.neonPurple, Theme.neonCyan]) }
+            VStack(spacing: 12) {
+                PopText(text: "PROMOTED!", color: Theme.neonYellow, size: 34)
+                PixelSprite(rows: PixelArt.hero(swap ? to : from), pixel: 8)
+                    .scaleEffect(swap ? CGFloat(1 + 0.25 * max(0, 1 - (t - 0.38) / 0.15)) : 1)
+                    .opacity(swap ? 1 : (Int(t * 30) % 2 == 0 ? 1 : 0.3))
+                    .shadow(color: Theme.neonYellow.opacity(swap ? 0.9 : 0), radius: 16)
+                PopText(text: rank, color: Theme.neonPurple, size: 26)
+                PopText(text: line.uppercased(), color: .white, size: 13)
+            }
+            .opacity(envelope(t, fadeIn: 0.05, fadeOut: 0.88))
+            .position(x: size.width / 2, y: size.height * 0.45)
+        }
+    }
+}
+
+/// The castle's walls fill with your colour, the banner rises, ×5 bonus pops.
+private struct CastleScene: View {
+    let t: Double
+    let size: CGSize
+    let name: String
+    let bonus: Int
+    let color: Color
+    let style: CastleStyle
+
+    var body: some View {
+        let fill = min(t / 0.45, 1)
+        ZStack {
+            Color.black.opacity(0.4 * envelope(t))
+            if t > 0.45 { Confetti(t: t, size: size, colors: [color, Theme.neonYellow, Theme.neonGreen]) }
+            VStack(spacing: 10) {
+                PopText(text: t > 0.45 ? "CASTLE CAPTURED!" : "ATTACKING…", color: t > 0.45 ? Theme.neonGreen : Theme.neonYellow, size: 28)
+                CastleIsland(style: style, progress: fill, captured: t > 0.45, attacking: t <= 0.45, color: color, size: 170)
+                if t > 0.5 {
+                    PopText(text: "×\(Campaign.castleMultiplier) BONUS +\(bonus) XP", color: Theme.neonYellow, size: 26)
+                        .scaleEffect(CGFloat(0.6 + 0.4 * min((t - 0.5) * 6, 1)))
+                }
+                PopText(text: name.uppercased(), color: .white, size: 13)
+                    .padding(.horizontal, 24)
+            }
+            .opacity(envelope(t, fadeIn: 0.05, fadeOut: 0.88))
+            .position(x: size.width / 2, y: size.height * 0.45)
+        }
+    }
+}
+
+/// Fallen: the hero is struck and falls grey. Revived: rises from grey to full colour.
+private struct FallenScene: View {
+    let t: Double
+    let size: CGSize
+    let sprite: String
+    let line: String
+    let revived: Bool
+
+    var body: some View {
+        let k = min(t / 0.4, 1)
+        let lying = revived ? 1 - k : k
+        ZStack {
+            (revived ? Theme.neonGreen : Theme.neonRed).opacity(0.3 * envelope(t))
+            VStack(spacing: 14) {
+                PopText(text: revived ? "HERO REVIVED!" : "HERO FALLEN", color: revived ? Theme.neonGreen : Theme.neonRed, size: 30)
+                PixelSprite(rows: PixelArt.hero(sprite), pixel: 7, palette: lying > 0.5 ? PixelArt.greyPalette : PixelArt.palette)
+                    .rotationEffect(.degrees(90 * lying))
+                    .offset(x: !revived && t < 0.2 ? CGFloat(sin(t * 80)) * 8 : 0)
+                    .shadow(color: revived ? Theme.neonGreen : .clear, radius: 14)
+                PopText(text: revived ? "BACK AT \(Campaign.reviveHP) HP" : "CLEAR \(Campaign.reviveClears) QUESTS TO REVIVE", color: .white, size: 15)
+                PopText(text: line.uppercased(), color: .white.opacity(0.8), size: 12)
+            }
+            .opacity(envelope(t, fadeIn: 0.06, fadeOut: 0.88))
+            .position(x: size.width / 2, y: size.height * 0.42)
         }
     }
 }
@@ -205,7 +317,7 @@ private struct MissedScene: View {
         ZStack {
             Theme.neonRed.opacity(0.35 * (t < 0.35 ? abs(sin(t * 40)) : envelope(t)))
             VStack(spacing: 14) {
-                PopText(text: count == 1 ? "QUEST MISSED" : "\(count) QUESTS MISSED", color: Theme.neonRed, size: 30)
+                PopText(text: "UNDER ATTACK!", color: Theme.neonRed, size: 32)
                     .scaleEffect(CGFloat(t < 0.3 ? 1.8 - t / 0.3 * 0.8 : 1))
                 HStack(spacing: 10) {
                     ForEach(Array(heroes.prefix(5).enumerated()), id: \.offset) { i, h in
@@ -215,7 +327,7 @@ private struct MissedScene: View {
                             .rotationEffect(.degrees(-10 * hitT))
                     }
                 }
-                PopText(text: "-HP · PLAY TODAY TO HEAL", color: .white, size: 15)
+                PopText(text: "-\(Campaign.hitDamage) HP EACH · CLEAR QUESTS TO HEAL", color: .white, size: 15)
             }
             .opacity(envelope(t, fadeIn: 0.08, fadeOut: 0.88))
             .position(x: size.width / 2, y: size.height * 0.42)

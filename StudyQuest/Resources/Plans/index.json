@@ -1,11 +1,12 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "startDate": "2026-12-14",
  "hoursPerWeek": 7,
  "goals": [
   {
    "id": "claude-ccar-f",
+   "castle": "crystal",
    "hero": "bishop",
    "bonus": false,
    "title": "Claude Certified Architect",
@@ -17,6 +18,7 @@
   },
   {
    "id": "aws-saa-c03",
+   "castle": "fortress",
    "hero": "knight",
    "bonus": false,
    "title": "AWS Solutions Architect Associate",
@@ -28,6 +30,7 @@
   },
   {
    "id": "future-proofing",
+   "castle": "observatory",
    "hero": "pawn",
    "bonus": false,
    "title": "Future-Proof Engineer",
@@ -39,6 +42,7 @@
   },
   {
    "id": "communication",
+   "castle": "palace",
    "hero": "bard",
    "bonus": false,
    "title": "Technical Communication",
@@ -50,6 +54,7 @@
   },
   {
    "id": "financial-literacy",
+   "castle": "treasury",
    "hero": "king",
    "bonus": false,
    "title": "Financial Literacy",
@@ -61,6 +66,7 @@
   },
   {
    "id": "system-design",
+   "castle": "harbor",
    "hero": "queen",
    "bonus": true,
    "title": "System Design",
@@ -72,6 +78,7 @@
   },
   {
    "id": "system-architecture",
+   "castle": "citadel",
    "hero": "rook",
    "bonus": true,
    "title": "System Architecture",
@@ -79,6 +86,42 @@
    "color": "neonRed",
    "icon": "building.columns.fill",
    "file": "system-architecture.json",
+   "topics": 16
+  },
+  {
+   "id": "lead-engineer",
+   "castle": "royal",
+   "hero": "captain",
+   "bonus": true,
+   "title": "Lead Engineer Path",
+   "short": "LEAD",
+   "color": "neonYellow",
+   "icon": "person.3.sequence.fill",
+   "file": "lead-engineer.json",
+   "topics": 16
+  },
+  {
+   "id": "ai-native",
+   "castle": "nexus",
+   "hero": "captain",
+   "bonus": true,
+   "title": "AI-Native Engineer",
+   "short": "AI-NATIVE",
+   "color": "neonBlue",
+   "icon": "cpu.fill",
+   "file": "ai-native.json",
+   "topics": 16
+  },
+  {
+   "id": "wealth-builder",
+   "castle": "mint",
+   "hero": "captain",
+   "bonus": true,
+   "title": "Wealth Builder",
+   "short": "WEALTH",
+   "color": "neonLime",
+   "icon": "chart.line.uptrend.xyaxis",
+   "file": "wealth-builder.json",
    "topics": 16
   }
  ]

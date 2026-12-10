@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "system-architecture",
+ "castle": "citadel",
  "hero": "rook",
  "bonus": true,
  "title": "System Architecture",
@@ -42,12 +43,43 @@
        "business driver"
       ],
       "build": "Free: list the 5 most expensive-to-change decisions in a system you know (generic).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: What an architect actually does",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+What+an+architect+actually+does"
+       },
+       {
+        "title": "Videos: What an architect actually does explained",
+        "url": "https://www.youtube.com/results?search_query=What+an+architect+actually+does+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain what an architect actually does as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "COST OF CHANGE"
+        ],
+        "text": [
+         "Architecture is the set of decisions that are expensive to change."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "OPTION A",
+         "OPTION B"
+        ],
+        "text": [
+         "Every decision is a trade-off.",
+         "Document the reasoning, not only the result."
+        ]
+       }
+      ]
      }
     },
     {
@@ -68,12 +100,46 @@
        "utility tree"
       ],
       "build": "Free: write 5 quality attribute scenarios for study-quest.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Quality attributes",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Quality+attributes"
+       },
+       {
+        "title": "Videos: Quality attributes explained",
+        "url": "https://www.youtube.com/results?search_query=Quality+attributes+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain quality attributes as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "SYSTEM",
+         "QUALITIES",
+         "ATTRIBUTE"
+        ],
+        "text": [
+         "Quality attributes define how well a system works: availability, performance, security, modifiability and cost."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "STIMULUS",
+         "RESPONSE",
+         "MEASURE"
+        ],
+        "text": [
+         "Write each as a scenario with a measurable response.",
+         "Prioritize, because you cannot maximize all."
+        ]
+       }
+      ]
      }
     },
     {
@@ -94,12 +160,46 @@
        "dependency rule"
       ],
       "build": "Free: write one dependency-rule test for a project of yours.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Fitness functions",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Fitness+functions"
+       },
+       {
+        "title": "Videos: Fitness functions explained",
+        "url": "https://www.youtube.com/results?search_query=Fitness+functions+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain fitness functions as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "COMMIT",
+         "FITNESS FUNCTION",
+         "PASS"
+        ],
+        "text": [
+         "A fitness function is an automated check of an architectural characteristic."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "COMMIT",
+         "FITNESS CHECK",
+         "MAIN"
+        ],
+        "text": [
+         "Examples are dependency rules, latency budgets and bundle-size limits.",
+         "They run in CI like tests."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -126,12 +226,45 @@
        "deployable"
       ],
       "build": "Free: draw module boundaries for a monolith you know (generic).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Layered and modular monoliths",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Layered+and+modular+monoliths"
+       },
+       {
+        "title": "Videos: Layered and modular monoliths explained",
+        "url": "https://www.youtube.com/results?search_query=Layered+and+modular+monoliths+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain layered and modular monoliths as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "MODULE A",
+         "MODULE B",
+         "ONE DEPLOYABLE"
+        ],
+        "text": [
+         "A modular monolith is one deployable with enforced module boundaries."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "MODULAR MONOLITH",
+         "MICROSERVICES"
+        ],
+        "text": [
+         "Most systems should start here.",
+         "Clean boundaries make later extraction cheap."
+        ]
+       }
+      ]
      }
     },
     {
@@ -152,12 +285,45 @@
        "distributed monolith"
       ],
       "build": "Free: write a one-page for/against for splitting a service.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Microservices: when and when not",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Microservices%3A+when+and+when+not"
+       },
+       {
+        "title": "Videos: Microservices: when and when not explained",
+        "url": "https://www.youtube.com/results?search_query=Microservices%3A+when+and+when+not+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain microservices: when and when not as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "SYSTEM",
+         "SERVICES",
+         "SERVICE"
+        ],
+        "text": [
+         "Microservices give independent deployment and scaling, and team autonomy."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "AUTONOMY",
+         "OPS COST"
+        ],
+        "text": [
+         "The cost is network failure, distributed data and operational overhead.",
+         "Conway's law ties boundaries to team structure."
+        ]
+       }
+      ]
      }
     },
     {
@@ -179,12 +345,45 @@
        "orchestration"
       ],
       "build": "Free: redraw a request/response flow as events and list what you lose.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Event-driven and serverless styles",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Event-driven+and+serverless+styles"
+       },
+       {
+        "title": "Videos: Event-driven and serverless styles explained",
+        "url": "https://www.youtube.com/results?search_query=Event-driven+and+serverless+styles+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain event-driven and serverless styles as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "PRODUCER",
+         "BROKER",
+         "CONSUMER"
+        ],
+        "text": [
+         "Event-driven systems decouple producers from consumers in time and knowledge."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DECOUPLING",
+         "VISIBILITY"
+        ],
+        "text": [
+         "Events hide the end-to-end flow.",
+         "Serverless removes servers but adds limits and cold starts."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -212,12 +411,46 @@
        "ubiquitous language"
       ],
       "build": "Free: context map for a generic online pharmacy or shop.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Domain-Driven Design: strategic",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Domain-Driven+Design%3A+strategic"
+       },
+       {
+        "title": "Videos: Domain-Driven Design: strategic explained",
+        "url": "https://www.youtube.com/results?search_query=Domain-Driven+Design%3A+strategic+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain domain-driven design: strategic as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "DOMAIN",
+         "BOUNDED CONTEXTS",
+         "CONTEXT"
+        ],
+        "text": [
+         "A bounded context is a model with one consistent language."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "UPSTREAM",
+         "ACL",
+         "DOWNSTREAM"
+        ],
+        "text": [
+         "A context map shows relationships.",
+         "An anti-corruption layer protects your model from another context's model."
+        ]
+       }
+      ]
      }
     },
     {
@@ -238,12 +471,46 @@
        "read model"
       ],
       "build": "Free: find one shared-table dependency in a generic design and remove it.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Service boundaries and data ownership",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Service+boundaries+and+data+ownership"
+       },
+       {
+        "title": "Videos: Service boundaries and data ownership explained",
+        "url": "https://www.youtube.com/results?search_query=Service+boundaries+and+data+ownership+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain service boundaries and data ownership as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "gate",
+        "labels": [
+         "OTHER SERVICE",
+         "API",
+         "OWNED DATA"
+        ],
+        "text": [
+         "Each service owns its data.",
+         "Others access it only through its API or events."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SHARED DATABASE",
+         "DATA OWNERSHIP"
+        ],
+        "text": [
+         "A shared database couples services at the schema level.",
+         "Replicate read-only reference data instead."
+        ]
+       }
+      ]
      }
     },
     {
@@ -265,12 +532,46 @@
        "cutover"
       ],
       "build": "Free: migration plan (generic) with phases, rollback and success metric.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Strangler fig migration",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Strangler+fig+migration"
+       },
+       {
+        "title": "Videos: Strangler fig migration explained",
+        "url": "https://www.youtube.com/results?search_query=Strangler+fig+migration+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain strangler fig migration as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "TRAFFIC",
+         "FACADE",
+         "NEW SERVICE"
+        ],
+        "text": [
+         "The strangler fig routes traffic through a facade and moves one capability at a time."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "OLD",
+         "PARALLEL RUN",
+         "CUTOVER"
+        ],
+        "text": [
+         "Keep both paths until the new one proves itself.",
+         "Data synchronization is the hardest part."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -298,12 +599,46 @@
        "backward compatibility"
       ],
       "build": "Free: write an API changelog policy.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: API design and versioning",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+API+design+and+versioning"
+       },
+       {
+        "title": "Videos: API design and versioning explained",
+        "url": "https://www.youtube.com/results?search_query=API+design+and+versioning+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain api design and versioning as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "REST",
+         "GRPC"
+        ],
+        "text": [
+         "REST gives broad compatibility. gRPC gives typed, fast internal calls.",
+         "GraphQL gives client-shaped reads."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "BREAKING CHANGE",
+         "CONTRACT TEST",
+         "CONSUMER"
+        ],
+        "text": [
+         "Prefer backward-compatible changes and version only on breaking changes.",
+         "Consumer-driven contract tests catch breaks."
+        ]
+       }
+      ]
      }
     },
     {
@@ -324,12 +659,46 @@
        "temporal coupling"
       ],
       "build": "Free: integration diagram for a mobile + web app.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Integration patterns",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Integration+patterns"
+       },
+       {
+        "title": "Videos: Integration patterns explained",
+        "url": "https://www.youtube.com/results?search_query=Integration+patterns+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain integration patterns as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "SYNC CALL",
+         "ASYNC EVENT"
+        ],
+        "text": [
+         "Synchronous calls couple availability.",
+         "Asynchronous events couple schemas."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "CLIENTS",
+         "GATEWAY/BFF",
+         "SERVICES"
+        ],
+        "text": [
+         "An API gateway handles cross-cutting concerns.",
+         "A BFF tailors APIs to each client type."
+        ]
+       }
+      ]
      }
     },
     {
@@ -351,12 +720,47 @@
        "graceful degradation"
       ],
       "build": "Free: add the 4 patterns to a diagram of 3 services.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Resilience patterns",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Resilience+patterns"
+       },
+       {
+        "title": "Videos: Resilience patterns explained",
+        "url": "https://www.youtube.com/results?search_query=Resilience+patterns+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain resilience patterns as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "branch",
+        "labels": [
+         "REMOTE CALL",
+         "RESPONSE",
+         "TIMEOUT"
+        ],
+        "text": [
+         "Every remote call needs a timeout.",
+         "Retries need backoff and a budget."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CLOSED",
+         "OPEN",
+         "HALF-OPEN"
+        ],
+        "text": [
+         "A circuit breaker stops calls to a failing dependency.",
+         "Bulkheads isolate failures to one resource pool."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -387,13 +791,45 @@
        {
         "title": "arc42",
         "url": "https://arc42.org"
+       },
+       {
+        "title": "Search Martin Fowler: Documenting architecture: C4 + arc42",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Documenting+architecture%3A+C4+%2B+arc42"
+       },
+       {
+        "title": "Videos: Documenting architecture: C4 + arc42 explained",
+        "url": "https://www.youtube.com/results?search_query=Documenting+architecture%3A+C4+%2B+arc42+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain documenting architecture: c4 + arc42 as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "C4 DIAGRAMS",
+         "ARC42 SECTIONS",
+         "ADRS"
+        ],
+        "text": [
+         "C4 provides diagrams and arc42 provides a section template."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CODE",
+         "DOCS",
+         "REVIEW"
+        ],
+        "text": [
+         "Keep docs next to code and review them in pull requests."
+        ]
+       }
+      ]
      }
     },
     {
@@ -414,12 +850,45 @@
        "ATAM"
       ],
       "build": "Free: review your own study-quest design and list 3 risks.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Architecture reviews and trade-off analysis",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Architecture+reviews+and+trade-off+analysis"
+       },
+       {
+        "title": "Videos: Architecture reviews and trade-off analysis explained",
+        "url": "https://www.youtube.com/results?search_query=Architecture+reviews+and+trade-off+analysis+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain architecture reviews and trade-off analysis as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "SCENARIOS",
+         "TRADE-OFFS",
+         "RISKS"
+        ],
+        "text": [
+         "A lightweight ATAM review starts from quality attribute scenarios."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "ANALYSIS",
+         "RISKS",
+         "OWNER"
+        ],
+        "text": [
+         "The output is sensitivity points, trade-offs and risks with owners."
+        ]
+       }
+      ]
      }
     },
     {
@@ -440,12 +909,45 @@
        "cost of delay"
       ],
       "build": "Free: tech-debt register for a project you own (personal).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Evolutionary architecture and tech debt",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Evolutionary+architecture+and+tech+debt"
+       },
+       {
+        "title": "Videos: Evolutionary architecture and tech debt explained",
+        "url": "https://www.youtube.com/results?search_query=Evolutionary+architecture+and+tech+debt+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain evolutionary architecture and tech debt as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "REVERSIBLE",
+         "IRREVERSIBLE"
+        ],
+        "text": [
+         "Make reversible decisions fast and irreversible ones carefully."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "INCREMENT",
+         "INCREMENT",
+         "TARGET"
+        ],
+        "text": [
+         "Track debt by cost of delay.",
+         "Incremental change beats big rewrites."
+        ]
+       }
+      ]
      }
     },
     {
@@ -466,12 +968,45 @@
        "gap analysis"
       ],
       "build": "Free: generic monolith -> modular services target, publish on your portfolio.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Martin Fowler: Capstone: target architecture",
+        "url": "https://www.google.com/search?q=site%3Amartinfowler.com+Capstone%3A+target+architecture"
+       },
+       {
+        "title": "Videos: Capstone: target architecture explained",
+        "url": "https://www.youtube.com/results?search_query=Capstone%3A+target+architecture+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain capstone: target architecture as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Architecture",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "CURRENT",
+         "GAPS",
+         "TARGET"
+        ],
+        "text": [
+         "A target architecture shows current state, target state and the gaps."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "PHASE 1",
+         "PHASE 2",
+         "PHASE 3"
+        ],
+        "text": [
+         "Deliver it as a phased roadmap with ADRs, success metrics and risks."
+        ]
+       }
+      ]
      }
     }
    ]

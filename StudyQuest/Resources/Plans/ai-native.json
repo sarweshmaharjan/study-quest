@@ -1,0 +1,1495 @@
+{
+ "schemaVersion": 1,
+ "id": "ai-native",
+ "castle": "nexus",
+ "hero": "captain",
+ "bonus": true,
+ "title": "AI-Native Engineer",
+ "short": "AI-NATIVE",
+ "color": "neonBlue",
+ "icon": "cpu.fill",
+ "deadline": {
+  "week": 4,
+  "label": "Bonus line: 16 quests on where software engineering is going"
+ },
+ "doneDefinition": [
+  "16 quests cleared",
+  "AI-native operating model published"
+ ],
+ "notes": [
+  "Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party.",
+  "Researched December 2026. Numbers come from named studies; check each source for updates.",
+  "Keep names and client details out of every exercise."
+ ],
+ "sources": [],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "AI-Native Engineering",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "ai-01",
+      "title": "The evidence on AI and productivity",
+      "depth": "deep",
+      "outcome": "Quote what the research shows about AI and speed, not the hype.",
+      "keyPoints": [
+       "METR 2025 trial: experienced developers were 19% slower with AI tools, but believed they were about 20% faster.",
+       "METR early-2026 update: developers are likely faster now, but selection effects hide the true size.",
+       "DORA 2025: about 90% use AI; AI amplifies a team's strengths and weaknesses and raises throughput with more instability.",
+       "Stack Overflow 2025: 84% use or plan to use AI, 46% distrust its accuracy; 'almost right' code is the top frustration."
+      ],
+      "terms": [
+       "perception gap",
+       "amplifier",
+       "throughput",
+       "instability"
+      ],
+      "build": "Free: time 5 of your own tasks with and without an agent; compare your estimate with the clock.",
+      "learn": [
+       {
+        "title": "METR: early-2025 AI and experienced open-source developers",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "kind": "blog"
+       },
+       {
+        "title": "METR: 2026 uplift update",
+        "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+        "kind": "blog"
+       },
+       {
+        "title": "DORA 2025: State of AI-assisted Software Development",
+        "url": "https://dora.dev/dora-report-2025/",
+        "kind": "doc"
+       },
+       {
+        "title": "Stack Overflow Developer Survey 2025: AI results",
+        "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: The evidence on AI and productivity explained",
+        "url": "https://www.youtube.com/results?search_query=The+evidence+on+AI+and+productivity+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain the evidence on ai and productivity as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "FELT SPEED",
+         "MEASURED"
+        ],
+        "text": [
+         "In METR's 2025 trial, experienced developers expected a 24% speedup.",
+         "The clock showed them 19% slower with AI tools."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "TEAM",
+         "AI",
+         "DELIVERY"
+        ],
+        "text": [
+         "DORA calls AI an amplifier.",
+         "It magnifies what a team already does well and what it already does badly."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "THROUGHPUT",
+         "STABILITY"
+        ],
+        "text": [
+         "AI adoption raises delivery throughput.",
+         "DORA also links it to more instability when tests and small batches are weak."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "SPEED CLAIM",
+         "MEASUREMENT",
+         "DECISION"
+        ],
+        "text": [
+         "A lead lets a speed claim into a decision only with a measurement behind it.",
+         "A self-reported gain does not pass."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "ai-02",
+      "title": "The bottleneck moved to verification",
+      "depth": "deep",
+      "outcome": "Explain why review, not typing, now limits delivery.",
+      "keyPoints": [
+       "Agents raise the volume and size of code; human reading speed stays the same.",
+       "LeadDev 2026: 45% name review capacity as the biggest bottleneck; 67% see larger pull requests.",
+       "Only 14% have clear, consistently applied standards for reviewing AI-generated code.",
+       "Fix the system: smaller changes, risk-tiered review, automated checks before a human looks."
+      ],
+      "terms": [
+       "review capacity",
+       "risk tier",
+       "verification",
+       "time to first review"
+      ],
+      "build": "Free: measure median PR size and time to first review on a repo you know for one month.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Agents writing and reviewing their own code (LeadDev report)",
+        "url": "https://venturebeat.com/technology/nearly-half-of-surveyed-engineers-and-leaders-say-the-ai-agents-that-write-their-code-also-review-it",
+        "kind": "blog"
+       },
+       {
+        "title": "The review bottleneck: more PRs, slower shipping",
+        "url": "https://dzone.com/articles/ai-code-review-bottlenecks",
+        "kind": "blog"
+       },
+       {
+        "title": "GitHub: agent pull requests are everywhere, how to review them",
+        "url": "https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: The bottleneck moved to verification explained",
+        "url": "https://www.youtube.com/results?search_query=The+bottleneck+moved+to+verification+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain the bottleneck moved to verification as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "surge",
+        "labels": [
+         "AGENT PRS",
+         "REVIEWERS"
+        ],
+        "text": [
+         "Agents open more and larger pull requests.",
+         "Reviewer capacity stays flat, so review becomes the new queue."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "AGENTS",
+         "REVIEW QUEUE",
+         "REVIEWER"
+        ],
+        "text": [
+         "Work now waits in review, not in coding.",
+         "A lead tracks time to first review, not the commit count."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CHANGE",
+         "RISK TIER",
+         "MERGE"
+        ],
+        "text": [
+         "Route each change by its risk tier.",
+         "Automated checks clear low-risk changes; high-risk changes get a deep human review."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "ai-03",
+      "title": "Comprehension debt",
+      "depth": "deep",
+      "outcome": "Spot and pay down the gap between code and understanding.",
+      "keyPoints": [
+       "Comprehension debt is the gap between how much code exists and how much any human understands.",
+       "Unlike technical debt it hides: the code looks clean, so it breeds false confidence.",
+       "Storey's triple debt model: technical debt in code, cognitive debt in people, intent debt in missing rationale.",
+       "Pay it down: written intent (specs, ADRs), an explanation gate before merge, rotating ownership."
+      ],
+      "terms": [
+       "comprehension debt",
+       "cognitive debt",
+       "intent debt",
+       "explanation gate"
+      ],
+      "build": "Free: pick one module an agent wrote; explain it from memory, then list what you missed.",
+      "learn": [
+       {
+        "title": "Addy Osmani: comprehension debt",
+        "url": "https://addyosmani.com/blog/comprehension-debt/",
+        "kind": "blog"
+       },
+       {
+        "title": "O'Reilly: comprehension debt, the hidden cost of AI code",
+        "url": "https://www.oreilly.com/radar/comprehension-debt-the-hidden-cost-of-ai-generated-code/",
+        "kind": "blog"
+       },
+       {
+        "title": "Comprehension debt in GenAI-assisted projects (paper)",
+        "url": "https://arxiv.org/html/2604.13277",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Comprehension debt explained",
+        "url": "https://www.youtube.com/results?search_query=Comprehension+debt+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain comprehension debt as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "TECH DEBT",
+         "COMPREHENSION"
+        ],
+        "text": [
+         "Technical debt slows you with friction.",
+         "Comprehension debt hides, because the code looks clean but nobody can explain it."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "CODE",
+         "PEOPLE",
+         "INTENT"
+        ],
+        "text": [
+         "Storey's triple debt model has three layers.",
+         "Technical debt lives in code, cognitive debt in people, intent debt in missing rationale."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "AI CODE",
+         "EXPLAIN",
+         "MERGE"
+        ],
+        "text": [
+         "An explanation gate asks the author to explain the change before merge.",
+         "If nobody can explain it, it does not merge."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "ai-04",
+      "title": "Keep your skills while you use AI",
+      "depth": "deep",
+      "outcome": "Use AI in a way that builds skill instead of replacing it.",
+      "keyPoints": [
+       "Anthropic 2026 trial: the AI group scored about 17% lower on a follow-up quiz (50% vs 65%) with no significant time saving.",
+       "The biggest drop was in debugging; code reading and concepts also fell.",
+       "People who used AI for conceptual questions and explanations kept their mastery.",
+       "Delegate skills you already have; learn new ones with AI as a tutor, not a ghostwriter."
+      ],
+      "terms": [
+       "skill formation",
+       "cognitive offloading",
+       "conceptual question",
+       "full delegation"
+      ],
+      "build": "Free: for your next unfamiliar library, ask the AI only why and how, then write the code yourself.",
+      "learn": [
+       {
+        "title": "Anthropic: how AI assistance impacts coding skill formation",
+        "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+        "kind": "blog"
+       },
+       {
+        "title": "How AI Impacts Skill Formation (paper)",
+        "url": "https://www.arxiv.org/pdf/2601.20245",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Keep your skills while you use AI explained",
+        "url": "https://www.youtube.com/results?search_query=Keep+your+skills+while+you+use+AI+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain keep your skills while you use ai as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "DELEGATE",
+         "ASK WHY"
+        ],
+        "text": [
+         "Full delegation finished the task but lowered quiz scores.",
+         "A conceptual question kept understanding high."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SPEED",
+         "MASTERY"
+        ],
+        "text": [
+         "In Anthropic's trial, the AI group finished about two minutes faster, which is not significant.",
+         "It scored about 17% lower on the quiz."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "NEW TASK",
+         "KNOWN SKILL",
+         "NEW SKILL"
+        ],
+        "text": [
+         "Sort each task first.",
+         "Delegate a known skill to the agent, and use AI as a tutor for a new skill."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "AI-Native Engineering",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "ai-05",
+      "title": "Spec-driven development",
+      "depth": "deep",
+      "outcome": "Write a spec an agent can build from and a reviewer can check.",
+      "keyPoints": [
+       "The spec states intent; code becomes a generated, verifiable artifact.",
+       "Three levels: spec-first, spec-anchored (kept up to date) and spec-as-source.",
+       "Never jump from spec to code: review the plan, then the tasks, then the code.",
+       "A kept spec needs an owner and an update rule, or it drifts from the code."
+      ],
+      "terms": [
+       "spec-first",
+       "spec-anchored",
+       "spec-as-source",
+       "acceptance criteria"
+      ],
+      "build": "Free: write SPEC.md, PLAN.md and TASKS.md for one small feature before you prompt an agent.",
+      "learn": [
+       {
+        "title": "Spec-driven development: from code to contract (paper)",
+        "url": "https://arxiv.org/html/2602.00180",
+        "kind": "doc"
+       },
+       {
+        "title": "What is spec-driven development?",
+        "url": "https://vercel.com/i/spec-driven-development",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Spec-driven development explained",
+        "url": "https://www.youtube.com/results?search_query=Spec-driven+development+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain spec-driven development as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "SPEC",
+         "PLAN",
+         "TASKS",
+         "CODE"
+        ],
+        "text": [
+         "Review each artifact before you start the next one.",
+         "An error costs less to fix in the plan than in the code."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RIGOR",
+         "UPKEEP"
+        ],
+        "text": [
+         "Spec-as-source gives the most control and needs the most upkeep.",
+         "Pick the lowest level that the risk needs, often spec-first."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CODE",
+         "SPEC CHECK",
+         "MERGE"
+        ],
+        "text": [
+         "A check compares the code with the acceptance criteria in the spec.",
+         "If they disagree, the merge stops."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "ai-06",
+      "title": "Harness engineering",
+      "depth": "deep",
+      "outcome": "Design the environment that keeps an agent on track for hours.",
+      "keyPoints": [
+       "A harness is the scaffolding around a model: tools, context, feedback loops, checks and hand-off artifacts.",
+       "Long tasks span many context windows; each session leaves artifacts (progress file, tests) for the next.",
+       "Separate the agent that does the work from the agent that judges it, and tune the judge to be skeptical.",
+       "A harness encodes assumptions about what the model cannot do; remove scaffolding as models improve."
+      ],
+      "terms": [
+       "harness",
+       "handoff artifact",
+       "evaluator",
+       "feedback loop"
+      ],
+      "build": "Free: add a progress file and one test command to a repo so an agent can resume in a new session.",
+      "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: effective harnesses for long-running agents",
+        "url": "https://anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: harness design for long-running app development",
+        "url": "https://anthropic.com/engineering/harness-design-long-running-apps",
+        "kind": "blog"
+       },
+       {
+        "title": "Agent harness design: 3 patterns",
+        "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Harness engineering explained",
+        "url": "https://www.youtube.com/results?search_query=Harness+engineering+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain harness engineering as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "PLANNER",
+         "GENERATOR",
+         "EVALUATOR"
+        ],
+        "text": [
+         "Anthropic's long-running harness uses a planner, a generator and an evaluator.",
+         "The loop repeats until the evaluator accepts the work."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SESSION 1",
+         "SESSION 2",
+         "PROGRESS FILE"
+        ],
+        "text": [
+         "Each session starts with no memory.",
+         "The previous session leaves a progress file and tests, and the next session reads them first."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "SELF-GRADE",
+         "EVALUATOR"
+        ],
+        "text": [
+         "A model is lenient when it grades its own work.",
+         "A separate, skeptical evaluator finds more defects."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "ai-07",
+      "title": "Orchestrating parallel agents",
+      "depth": "deep",
+      "outcome": "Split work into a task graph that several agents can run safely.",
+      "keyPoints": [
+       "Break work into a task graph with clear dependencies, not a flat checklist.",
+       "Give each agent an isolated workspace (branch or worktree) and its own area of files.",
+       "Ask for verifiers and tests before code, so each agent has a target.",
+       "Merge through one integration step that runs the full test suite."
+      ],
+      "terms": [
+       "task graph",
+       "worktree",
+       "integration step",
+       "verifier"
+      ],
+      "build": "Free: split one feature into 3 independent tasks and run them as parallel agent sessions.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Anthropic: 2026 Agentic Coding Trends Report",
+        "url": "https://resources.anthropic.com/2026-agentic-coding-trends-report",
+        "kind": "doc"
+       },
+       {
+        "title": "Eight trends defining how software gets built in 2026",
+        "url": "https://claude.com/blog/eight-trends-defining-how-software-gets-built-in-2026",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Orchestrating parallel agents explained",
+        "url": "https://www.youtube.com/results?search_query=Orchestrating+parallel+agents+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain orchestrating parallel agents as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "LEAD",
+         "TASK GRAPH",
+         "AGENT",
+         "RESULTS"
+        ],
+        "text": [
+         "The lead splits work into a task graph.",
+         "Independent tasks run on agents at the same time, and results return in any order."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "VERIFIER",
+         "CODE",
+         "TESTS PASS"
+        ],
+        "text": [
+         "Each agent writes the verifier first.",
+         "The code then has a target, and the agent stops when the tests pass."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "RESULTS",
+         "FULL SUITE",
+         "MAIN"
+        ],
+        "text": [
+         "Results merge through one integration step.",
+         "The full test suite decides what reaches the main branch."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "ai-08",
+      "title": "Reviewing agent code",
+      "depth": "deep",
+      "outcome": "Run a review process that scales with agent output.",
+      "keyPoints": [
+       "Keep changes small: large AI pull requests fail first review far more often.",
+       "Layer the review: tests, static analysis, security scans, independent AI review, then a human by risk.",
+       "Never let the agent that wrote the code be its only reviewer.",
+       "Review intent first: does the change match the spec and the ticket?"
+      ],
+      "terms": [
+       "independent review",
+       "layered review",
+       "size limit",
+       "intent"
+      ],
+      "build": "Free: write a one-page review policy: size limits, risk tiers and who must approve.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Addy Osmani: agentic code review",
+        "url": "https://addyosmani.com/blog/agentic-code-review/",
+        "kind": "blog"
+       },
+       {
+        "title": "GitHub: agent pull requests are everywhere, how to review them",
+        "url": "https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/",
+        "kind": "blog"
+       },
+       {
+        "title": "Agents writing and reviewing their own code (LeadDev report)",
+        "url": "https://venturebeat.com/technology/nearly-half-of-surveyed-engineers-and-leaders-say-the-ai-agents-that-write-their-code-also-review-it",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Reviewing agent code explained",
+        "url": "https://www.youtube.com/results?search_query=Reviewing+agent+code+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain reviewing agent code as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "TESTS",
+         "SCANS",
+         "AI REVIEW",
+         "HUMAN"
+        ],
+        "text": [
+         "Each layer catches a different class of defect.",
+         "The human layer reviews intent and risk, not style."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "SAME AGENT",
+         "INDEPENDENT"
+        ],
+        "text": [
+         "An agent that reviews its own code repeats its own blind spots.",
+         "An independent review uses different context and finds more."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "PR SIZE",
+         "REVIEW DEPTH"
+        ],
+        "text": [
+         "Reviewers skim large changes.",
+         "A size limit keeps each review deep enough to catch logic errors."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "AI-Native Engineering",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "ai-09",
+      "title": "Tests as the oracle",
+      "depth": "deep",
+      "outcome": "Use property-based and mutation testing to check code you did not write.",
+      "keyPoints": [
+       "Write acceptance criteria before the prompt: the test oracle must be something the coding model does not control.",
+       "Property-based tests check an invariant over many generated inputs (Hypothesis, fast-check).",
+       "Mutation testing plants small faults; each surviving mutant marks a weak test.",
+       "Watch for agents that edit or delete tests to make them pass."
+      ],
+      "terms": [
+       "test oracle",
+       "property-based testing",
+       "mutation score",
+       "invariant"
+      ],
+      "build": "Free: add 2 property tests and one mutation run to a module an agent wrote.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Validating AI models and agents with property-based testing",
+        "url": "https://www.infoworld.com/article/4227859/validating-ai-models-and-agents-with-property-based-testing.html",
+        "kind": "blog"
+       },
+       {
+        "title": "Testing AI-generated code",
+        "url": "https://www.sitepoint.com/testing-ai-generated-code/",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Tests as the oracle explained",
+        "url": "https://www.youtube.com/results?search_query=Tests+as+the+oracle+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain tests as the oracle as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "PROPERTY",
+         "GENERATOR",
+         "INPUT",
+         "FAILURES"
+        ],
+        "text": [
+         "A property-based test generates many inputs and checks one invariant on each.",
+         "A failing input comes back as a small example."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "MUTANT",
+         "TEST SUITE",
+         "SURVIVOR"
+        ],
+        "text": [
+         "Mutation testing plants small faults in the code.",
+         "A strong test suite stops them, and each survivor marks a weak test."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "COVERAGE",
+         "MUTATION SCORE"
+        ],
+        "text": [
+         "Coverage shows which lines ran.",
+         "The mutation score shows whether the tests notice wrong behavior."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "ai-10",
+      "title": "Durable execution for agents",
+      "depth": "deep",
+      "outcome": "Keep long-running agents correct through crashes and long waits.",
+      "keyPoints": [
+       "Agent loops that run for hours or days meet crashes, timeouts, deploys and waits for people.",
+       "Durable execution records each step in an event history and resumes after a failure.",
+       "Make side effects idempotent; run LLM and tool calls as recorded activities.",
+       "A human approval becomes a durable wait, not a blocked process."
+      ],
+      "terms": [
+       "durable execution",
+       "event history",
+       "activity",
+       "idempotency key"
+      ],
+      "build": "Free: sketch an agent that waits two days for approval; mark each step that must not run twice.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Martin Fowler site: long-horizon agents and durable execution",
+        "url": "https://martinfowler.com/articles/durable-execution-agents.html",
+        "kind": "blog"
+       },
+       {
+        "title": "Temporal docs: durable AI",
+        "url": "https://docs.temporal.io/ai",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Durable execution for agents explained",
+        "url": "https://www.youtube.com/results?search_query=Durable+execution+for+agents+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain durable execution for agents as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "LLM CALL",
+         "TOOL",
+         "RECORD"
+        ],
+        "text": [
+         "Each agent step runs as an activity, and its result goes into the event history.",
+         "After a crash, the workflow replays the history and continues."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "AGENT",
+         "HUMAN",
+         "REQUEST",
+         "APPROVAL"
+        ],
+        "text": [
+         "The agent asks a human for approval and waits durably.",
+         "The wait survives restarts and deploys, even for days."
+        ]
+       },
+       {
+        "scene": "dedupe",
+        "labels": [
+         "TOOL CALL",
+         "IDEMPOTENCY KEY"
+        ],
+        "text": [
+         "A retry after a crash can repeat a side effect.",
+         "An idempotency key makes the repeat harmless."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "ai-11",
+      "title": "Agent identity and delegated access",
+      "depth": "deep",
+      "outcome": "Give agents scoped, auditable access instead of shared keys.",
+      "keyPoints": [
+       "Treat each agent action as delegated user access, never as blanket agent access.",
+       "Interactive agents use user-delegated OAuth (authorization code + PKCE); headless agents use their own workload identity.",
+       "Exchange tokens for downstream calls (RFC 8693) instead of passing the raw user token.",
+       "MCP authorization (2026-07-28 spec) uses OAuth 2.1 with audience-bound tokens for one server."
+      ],
+      "terms": [
+       "delegated access",
+       "PKCE",
+       "token exchange",
+       "audience-bound token"
+      ],
+      "build": "Free: draw the token path for an agent that reads a user's tickets and posts a comment.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "MCP specification 2026-07-28: authorization",
+        "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#token-handling",
+        "kind": "doc"
+       },
+       {
+        "title": "What is MCP authorization? OAuth for AI agents",
+        "url": "https://workos.com/blog/what-is-mcp-authorization",
+        "kind": "blog"
+       },
+       {
+        "title": "Agent identity and delegated access in MCP systems",
+        "url": "https://aaif.io/blog/agent-identity-and-delegated-access-in-mcp-systems",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Agent identity and delegated access explained",
+        "url": "https://www.youtube.com/results?search_query=Agent+identity+and+delegated+access+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain agent identity and delegated access as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "AGENT",
+         "AUTH SERVER",
+         "CONSENT",
+         "TOKEN"
+        ],
+        "text": [
+         "The user consents, and the authorization server returns a scoped token.",
+         "The agent never holds the user's password."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "TOKEN",
+         "MCP SERVER",
+         "TOOL"
+        ],
+        "text": [
+         "The authorization server binds each token to one MCP server audience.",
+         "A token for one server fails on another."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "USER",
+         "AGENT",
+         "SUBAGENT",
+         "API"
+        ],
+        "text": [
+         "Each hop uses token exchange to get a narrower token.",
+         "Audit logs then show which user each agent acted for, through delegated access."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "ai-12",
+      "title": "OWASP Top 10 for agentic apps",
+      "depth": "deep",
+      "outcome": "Threat-model an agent with the OWASP agentic list.",
+      "keyPoints": [
+       "ASI01 Agent Goal Hijack and ASI02 Tool Misuse: untrusted input redirects goals or tools.",
+       "ASI03 Identity and Privilege Abuse, ASI04 Agentic Supply Chain, ASI05 Unexpected Code Execution.",
+       "ASI06 Memory and Context Poisoning, ASI07 Insecure Inter-Agent Communication, ASI08 Cascading Failures.",
+       "ASI09 Human-Agent Trust Exploitation, ASI10 Rogue Agents. Start with least privilege and a human gate on irreversible actions."
+      ],
+      "terms": [
+       "goal hijack",
+       "tool misuse",
+       "memory poisoning",
+       "least privilege"
+      ],
+      "build": "Free: threat-model one agent you use: list its tools, its data and the worst action each tool allows.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "OWASP Top 10 for Agentic Applications 2026",
+        "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "kind": "doc"
+       },
+       {
+        "title": "OWASP: the benchmark for agentic security",
+        "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: OWASP Top 10 for agentic apps explained",
+        "url": "https://www.youtube.com/results?search_query=OWASP+Top+10+for+agentic+apps+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain owasp top 10 for agentic apps as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "DATA",
+         "INSTRUCTION"
+        ],
+        "text": [
+         "Goal hijack happens when an agent treats untrusted data as an instruction.",
+         "Keep the two in separate channels."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "AGENT",
+         "POLICY",
+         "TOOL"
+        ],
+        "text": [
+         "Least privilege limits which tools an agent can call.",
+         "A human gate stops each irreversible action."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "AGENT A",
+         "AGENT B",
+         "AGENT C"
+        ],
+        "text": [
+         "In a chain, one hallucination flows into the next agent.",
+         "Validate output at each hand-off to stop a cascading failure."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "AI-Native Engineering",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "ai-13",
+      "title": "AI rules in regulated domains",
+      "depth": "deep",
+      "outcome": "Know which AI rules touch work in health care and in the EU.",
+      "keyPoints": [
+       "The EU AI Act applies where outputs are used in the EU; obligations depend on the risk tier.",
+       "Article 50 transparency duties apply from 2 Aug 2026; stand-alone high-risk (Annex III) moved to 2 Dec 2027, product-embedded (Annex I) to 2 Aug 2028.",
+       "US FDA: clinical decision support stays outside device rules only if it meets four criteria, including that a clinician can independently review the basis.",
+       "FDA relaxed parts of its CDS guidance in January 2026, while many US states pass their own health-AI laws."
+      ],
+      "terms": [
+       "risk tier",
+       "transparency duty",
+       "high-risk",
+       "clinical decision support"
+      ],
+      "build": "Free: classify 3 AI features you know by EU AI Act risk tier and by the FDA CDS criteria.",
+      "learn": [
+       {
+        "title": "European Commission: navigating the AI Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+        "kind": "doc"
+       },
+       {
+        "title": "EU AI Act summary after the Digital Omnibus",
+        "url": "https://www.softwareimprovementgroup.com/eu-ai-act-summary/",
+        "kind": "blog"
+       },
+       {
+        "title": "FDA's revised clinical decision support guidance (2026)",
+        "url": "https://www.cov.com/en/news-and-insights/insights/2026/01/5-key-takeaways-from-fdas-revised-clinical-decision-support-cds-software-guidance",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: AI rules in regulated domains explained",
+        "url": "https://www.youtube.com/results?search_query=AI+rules+in+regulated+domains+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain ai rules in regulated domains as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "branch",
+        "labels": [
+         "AI SYSTEM",
+         "PROHIBITED",
+         "HIGH-RISK",
+         "LIMITED",
+         "MINIMAL"
+        ],
+        "text": [
+         "The EU AI Act puts each AI system in one risk tier.",
+         "The tier decides the obligations."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "AUG 2026",
+         "DEC 2027",
+         "AUG 2028"
+        ],
+        "text": [
+         "Transparency duties apply from August 2026.",
+         "High-risk rules follow in December 2027 for stand-alone systems and August 2028 for products."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "CDS SOFTWARE",
+         "4 CRITERIA",
+         "NON-DEVICE"
+        ],
+        "text": [
+         "Clinical decision support avoids FDA device rules only when it meets all four criteria.",
+         "A clinician must be able to review the basis independently."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "ai-14",
+      "title": "Problem understanding beats typing",
+      "depth": "deep",
+      "outcome": "Grow the skills agents reward: domain, product and customer sense.",
+      "keyPoints": [
+       "Anthropic's study of about 400,000 Claude Code sessions: people decide what to build; the agent decides how.",
+       "Success depended on how well a person understood the problem, not on coding training.",
+       "Forward-deployed engineers sit with customers and turn models into working outcomes; postings rose sharply in 2026.",
+       "Deep domain knowledge (for example eligibility and claims workflows) is leverage that an agent cannot supply."
+      ],
+      "terms": [
+       "problem framing",
+       "forward-deployed engineer",
+       "domain knowledge",
+       "outcome"
+      ],
+      "build": "Free: write the problem statement, users and success metric for one feature before any code.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "Anthropic: agentic coding and persistent returns to expertise",
+        "url": "https://anthropic.com/research/claude-code-expertise",
+        "kind": "blog"
+       },
+       {
+        "title": "Why the forward-deployed engineer is tech's hottest job",
+        "url": "https://thenewstack.io/why-the-forward-deployed-engineer-is-techs-hottest-job/",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Problem understanding beats typing explained",
+        "url": "https://www.youtube.com/results?search_query=Problem+understanding+beats+typing+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain problem understanding beats typing as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "WHAT",
+         "HOW"
+        ],
+        "text": [
+         "People decide what to build, and the agent decides how.",
+         "Your judgment adds the most value in the what."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "CUSTOMER",
+         "ENGINEER",
+         "PROBLEM",
+         "OUTCOME"
+        ],
+        "text": [
+         "A forward-deployed engineer works inside the customer's workflow.",
+         "The engineer returns a working outcome, not a feature list."
+        ]
+       },
+       {
+        "scene": "growth",
+        "labels": [
+         "YEARS"
+        ],
+        "text": [
+         "Domain knowledge compounds over time.",
+         "An agent writes code fast, but it cannot supply years of context about your users."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "ai-15",
+      "title": "Staff+ and juniors in the agent era",
+      "depth": "deep",
+      "outcome": "Lead a team where agents write much of the code.",
+      "keyPoints": [
+       "Execution is no longer the bottleneck; verification and clear specs are.",
+       "Staff+ work moves to standards, safe agent infrastructure and explicit definitions of done (SLOs, rollback).",
+       "Junior hiring fell, but cutting the pipeline creates a future senior shortage; build it on purpose.",
+       "Teach juniors with agents: larger well-specified tasks, an explanation before merge, reviews as lessons."
+      ],
+      "terms": [
+       "definition of done",
+       "talent pipeline",
+       "verification",
+       "agent infrastructure"
+      ],
+      "build": "Free: write a one-page onboarding plan for a junior that uses agents but builds judgment.",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "How AI is changing my work as a staff+ engineer",
+        "url": "https://leaddev.com/ai/how-ai-is-changing-my-work-as-a-staff-engineer",
+        "kind": "blog"
+       },
+       {
+        "title": "The Pragmatic Engineer: the Staff Engineer role in 2027",
+        "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-what-will-the-staff-engineer",
+        "kind": "blog"
+       },
+       {
+        "title": "How do you go from junior to staff when AI writes the code?",
+        "url": "https://www.cio.com/article/4196339/how-do-you-go-from-junior-to-staff-engineer-when-ai-writes-the-code.html",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Staff+ and juniors in the agent era explained",
+        "url": "https://www.youtube.com/results?search_query=Staff%2B+and+juniors+in+the+agent+era+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain staff+ and juniors in the agent era as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "EXECUTION",
+         "VERIFICATION"
+        ],
+        "text": [
+         "Agents make execution cheap.",
+         "Staff+ value moves to verification, standards and safe agent infrastructure."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "SPEC",
+         "AGENT",
+         "EXPLAIN",
+         "MERGE"
+        ],
+        "text": [
+         "A junior specs the task, runs the agent and explains the result before merge.",
+         "Each step builds judgment."
+        ]
+       },
+       {
+        "scene": "growth",
+        "labels": [
+         "YEARS"
+        ],
+        "text": [
+         "Seniors grow from juniors over years.",
+         "A team that stops hiring juniors today has a thin talent pipeline later."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "ai-16",
+      "title": "Capstone: your AI-native operating model",
+      "depth": "deep",
+      "outcome": "Write the operating model you would propose to a team.",
+      "keyPoints": [
+       "Personal: which tasks you delegate, which you learn, and how you verify.",
+       "Team: spec template, PR size limit, review tiers and test oracle rules.",
+       "Safety: agent permissions, secrets, human gates and audit.",
+       "Measure: time to first review, change failure rate, incidents and comprehension checks."
+      ],
+      "terms": [
+       "operating model",
+       "review policy",
+       "agent permissions",
+       "change failure rate"
+      ],
+      "build": "Free: publish a 2-page AI-native operating model for a generic team (no client names).",
+      "learn": [
+       {
+        "title": "AWS News Blog: Introducing Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale",
+        "kind": "blog"
+       },
+       {
+        "title": "AWS docs: Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/",
+        "kind": "doc"
+       },
+       {
+        "title": "DORA 2025: State of AI-assisted Software Development",
+        "url": "https://dora.dev/dora-report-2025/",
+        "kind": "doc"
+       },
+       {
+        "title": "Anthropic: 2026 Agentic Coding Trends Report",
+        "url": "https://resources.anthropic.com/2026-agentic-coding-trends-report",
+        "kind": "doc"
+       },
+       {
+        "title": "Skills for the future software profession (2026 roundtables)",
+        "url": "https://arxiv.org/html/2606.21894v1",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Capstone: your AI-native operating model explained",
+        "url": "https://www.youtube.com/results?search_query=Capstone%3A+your+AI-native+operating+model+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain capstone: your ai-native operating model as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "AI-Native Engineering",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "PERSONAL",
+         "TEAM",
+         "SAFETY",
+         "METRICS"
+        ],
+        "text": [
+         "The operating model has four layers.",
+         "Each layer states rules that a reviewer can check."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MEASURE",
+         "ADJUST",
+         "RUN"
+        ],
+        "text": [
+         "Review the model each quarter.",
+         "Measure time to first review, change failure rate and incidents, then adjust the rules."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

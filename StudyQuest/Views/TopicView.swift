@@ -4,6 +4,7 @@ import SwiftData
 struct TopicView: View {
     @Query private var progress: [TopicProgress]
     @State private var playing = false
+    @State private var restart: StagePick? = nil
     private let goal: GoalPlan
     private let topic: Topic
 
@@ -50,14 +51,43 @@ struct TopicView: View {
                 }
             }
 
-            RetroPrimaryButton(title: record?.isDone == true ? "Replay" : "Start", color: color) {
+            RetroPrimaryButton(title: record?.isDone == true ? "Replay" : ((record?.roundsDone ?? 0) > 0 ? "Resume" : "Start"), color: color) {
                 Haptics.tap()
                 playing = true
+            }
+
+            RetroSection("Start at a stage", icon: "arrow.counterclockwise", color: .white.opacity(0.7)) {
+                Text("Jump to any stage. Only your place changes: XP and best scores are kept.")
+                    .font(.caption).foregroundStyle(.white.opacity(0.65))
+                HStack(spacing: 6) {
+                    ForEach(SessionView.Stage.playable, id: \.self) { st in
+                        Button {
+                            Haptics.tap()
+                            restart = StagePick(stage: st)
+                        } label: {
+                            VStack(spacing: 4) {
+                                Image(systemName: st.icon).font(.body.weight(.bold))
+                                Text(st.name).font(.system(size: 9, weight: .black, design: .monospaced))
+                                    .lineLimit(1).minimumScaleFactor(0.6)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                            .foregroundStyle(color)
+                            .background(color.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(color.opacity(0.5), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Restart at \(st.name.lowercased())")
+                        .accessibilityHint(st.hint)
+                    }
+                }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $playing) {
             SessionView(goal: goal, topic: topic)
+        }
+        .fullScreenCover(item: $restart) { pick in
+            SessionView(goal: goal, topic: topic, startAt: pick.stage)
         }
     }
 
@@ -68,4 +98,9 @@ struct TopicView: View {
         }
         .frame(maxWidth: .infinity)
     }
+}
+
+struct StagePick: Identifiable {
+    let stage: SessionView.Stage
+    var id: Int { stage.rawValue }
 }

@@ -2,8 +2,10 @@ import Foundation
 import Speech
 import AVFoundation
 
-/// Live speech-to-text for the 60-second explain drill. Uses on-device recognition when the
-/// device supports it, so recordings never leave the phone.
+/// Live speech-to-text for the 60-second explain drill. On-device only by default, so recordings never
+/// leave the phone. Apple's server recognition is used only when the user allows it in Settings
+/// (`allowServerSpeechKey`) on a device that cannot transcribe on-device.
+/// Audio is never saved; the transcript stays in memory for scoring and is not stored.
 @MainActor
 final class SpeechRecorder: ObservableObject {
     @Published var transcript = ""
@@ -16,6 +18,9 @@ final class SpeechRecorder: ObservableObject {
     private var task: SFSpeechRecognitionTask?
     private var timer: Timer?
     private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+
+    static let allowServerSpeechKey = "allowServerSpeech"
+    private var allowServer: Bool { UserDefaults.standard.bool(forKey: Self.allowServerSpeechKey) }
 
     func requestPermissions() async -> Bool {
         let speechOK = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
@@ -38,8 +43,13 @@ final class SpeechRecorder: ObservableObject {
             error = "Speech recognition is not available right now. Type your answer instead."
             return
         }
+        guard recognizer.supportsOnDeviceRecognition || allowServer else {
+            error = "This iPhone cannot turn speech into text on-device. Type your answer, or allow Apple server speech in Settings."
+            return
+        }
+        // Recording appends to what is already there, so typed text is never wiped.
+        let kept = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         do {
-            transcript = ""
             error = nil
             seconds = 0
             let session = AVAudioSession.sharedInstance()
@@ -48,7 +58,8 @@ final class SpeechRecorder: ObservableObject {
 
             let req = SFSpeechAudioBufferRecognitionRequest()
             req.shouldReportPartialResults = true
-            if recognizer.supportsOnDeviceRecognition { req.requiresOnDeviceRecognition = true }
+            req.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
+            req.addsPunctuation = true
             request = req
 
             let input = engine.inputNode
@@ -66,7 +77,7 @@ final class SpeechRecorder: ObservableObject {
                 let done = err != nil || (result?.isFinal ?? false)
                 Task { @MainActor in
                     guard let self else { return }
-                    if let text { self.transcript = text }
+                    if let text { self.transcript = kept.isEmpty ? text : kept + " " + text }
                     if done { self.stopAudio() }
                 }
             }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Tiny pixel-art sprites drawn in code (no image assets), same approach as Coin Quest.
 /// Each sprite is rows of characters; each character maps to a palette colour ('.' = empty).
@@ -11,16 +12,45 @@ struct PixelSprite: View {
     var body: some View {
         let width = CGFloat(rows.map(\.count).max() ?? 0) * pixel
         let height = CGFloat(rows.count) * pixel
-        Canvas { ctx, _ in
+        // Drawn once into a cached bitmap: scrolling and idle animations only move an image.
+        Image(uiImage: SpriteCache.image(rows: rows, pixel: pixel, palette: palette))
+            .interpolation(.none)
+            .resizable()
+            .frame(width: width, height: height)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Rendered pixel sprites, keyed by rows + pixel size + palette.
+enum SpriteCache {
+    private static let cache: NSCache<NSString, UIImage> = {
+        let c = NSCache<NSString, UIImage>()
+        c.countLimit = 200
+        return c
+    }()
+
+    static func image(rows: [String], pixel: CGFloat, palette: [Character: Color]) -> UIImage {
+        let paletteKey = palette == PixelArt.greyPalette ? "g" : (palette == PixelArt.palette ? "n" : "c\(palette.count)")
+        let key = "\(paletteKey)|\(pixel)|\(rows.joined(separator: "/"))" as NSString
+        if let hit = cache.object(forKey: key) { return hit }
+        let cols = rows.map(\.count).max() ?? 0
+        let size = CGSize(width: max(CGFloat(cols) * pixel, 1), height: max(CGFloat(rows.count) * pixel, 1))
+        var colors: [Character: CGColor] = [:]
+        for (k, v) in palette { colors[k] = UIColor(v).cgColor }
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.opaque = false
+        let img = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+            let cg = ctx.cgContext
             for (y, row) in rows.enumerated() {
                 for (x, ch) in row.enumerated() {
-                    guard let color = palette[ch] else { continue }
-                    let rect = CGRect(x: CGFloat(x) * pixel, y: CGFloat(y) * pixel, width: pixel + 0.25, height: pixel + 0.25)
-                    ctx.fill(Path(rect), with: .color(color))
+                    guard let c = colors[ch] else { continue }
+                    cg.setFillColor(c)
+                    cg.fill(CGRect(x: CGFloat(x) * pixel, y: CGFloat(y) * pixel, width: pixel + 0.25, height: pixel + 0.25))
                 }
             }
         }
-        .frame(width: width, height: height)
+        cache.setObject(img, forKey: key)
+        return img
     }
 }
 
@@ -50,9 +80,24 @@ enum PixelArt {
     static let hurtPalette: [Character: Color] = palette.mapValues { c in c }
         .merging(["C": Color(red: 1, green: 0.3, blue: 0.33), "W": Color(red: 1, green: 0.6, blue: 0.6)]) { _, new in new }
 
+    /// Hex for a plan colour name (used by the widget snapshot).
+    static func hex(_ colorName: String) -> String {
+        switch colorName {
+        case "neonPink": return "FF45AD"
+        case "neonYellow": return "FFD12E"
+        case "neonGreen": return "52FF85"
+        case "neonPurple": return "A16BFF"
+        case "neonOrange": return "FF942E"
+        case "neonRed": return "FF4D54"
+        default: return "2EEDFF"
+        }
+    }
+
     /// Hero sprite for a goal's class.
     static func hero(_ name: String?) -> [String] {
         switch name {
+        case "soldier": return soldier
+        case "commander": return commander
         case "knight": return knight
         case "bishop": return bishop
         case "pawn": return pawn
@@ -60,12 +105,15 @@ enum PixelArt {
         case "king": return king
         case "queen": return queen
         case "rook": return rook
+        case "captain": return captain
         default: return knight
         }
     }
 
     static func heroTitle(_ name: String?) -> String {
         switch name {
+        case "soldier": return "SOLDIER"
+        case "commander": return "COMMANDER"
         case "knight": return "KNIGHT"
         case "bishop": return "BISHOP"
         case "pawn": return "PAWN"
@@ -73,8 +121,32 @@ enum PixelArt {
         case "king": return "KING"
         case "queen": return "QUEEN"
         case "rook": return "ROOK"
+        case "captain": return "CAPTAIN"
         default: return "HERO"
         }
+    }
+
+    /// Rank ladder sprites (Campaign): soldier, captain, commander, knight, king.
+    static let soldier = [
+        "....KKKK....",
+        "...KbBBbK..K",
+        "..KBBBBBBK.A",
+        "..KSSSSSSK.A",
+        "..KSKSSKSK.b",
+        "..KSSSSSSK.b",
+        "...KSSSSK..b",
+        "..KbBBBBbK.b",
+        ".KSKBBBBKSKb",
+        ".KSKBYYBK.Kb",
+        "..KKBBBBKK.b",
+        "...KbBBbK..b",
+        "...KbK.KbK.b",
+        "..KKK..KKK.."
+    ]
+
+    /// Commander: the knight's armour with a red plume and a purple cape.
+    static let commander: [String] = knight.enumerated().map { i, row in
+        i < 2 ? row.replacingOccurrences(of: "O", with: "R") : row.replacingOccurrences(of: "O", with: "U")
     }
 
     static let knight = [
@@ -196,6 +268,23 @@ enum PixelArt {
         "KKKKKKKKKKK."
     ]
 
+    static let captain = [
+        ".....KK.....",
+        "....KYYK....",
+        "...KYYYYK...",
+        "..KAAAAAAK..",
+        "..KAKKKKAK..",
+        "..KAKCKCAK..",
+        "...KAAAAK...",
+        "..KYAAAAYK.K",
+        ".KYKAYYAKYKY",
+        ".KYKAUUAKYKY",
+        "..KKAAAAKK.K",
+        "...KAUUAK..K",
+        "...KaK.KaK.K",
+        "..KKK..KKK.."
+    ]
+
     static let coin = [
         ".KKKK.",
         "KYYYyK",
@@ -279,7 +368,8 @@ enum HeroReaction: Equatable {
 }
 
 /// Animated hero. Idles by state; plays a short cheer (jump) or hit (shake + red) when
-/// `reactionStart` changes.
+/// `reactionStart` changes (a future date delays it). The sprite is a cached bitmap and both
+/// animations are transforms on it, so many heroes on one screen stay cheap. Reduce Motion: still.
 struct HeroSprite: View {
     let rows: [String]
     var state: HeroState = .healthy
@@ -287,48 +377,104 @@ struct HeroSprite: View {
     var reaction: HeroReaction = .none
     var reactionStart: Date = .distantPast
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private struct Pose {
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rot: Double = 0
+        var red: Double = 0
+        var glow: Double = 0
+    }
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { tl in
-            let t = tl.date.timeIntervalSinceReferenceDate
-            let age = tl.date.timeIntervalSince(reactionStart)
-            let reacting = age >= 0 && age < 0.7
-            ZStack {
-                if reacting && reaction == .cheer {
-                    PixelSprite(rows: rows, pixel: pixel)
-                        .offset(y: -CGFloat(sin(min(age / 0.7, 1) * .pi)) * pixel * 5)
-                        .shadow(color: Theme.neonYellow, radius: 10)
-                } else if reacting && reaction == .hit {
-                    PixelSprite(rows: rows, pixel: pixel, palette: PixelArt.hurtPalette)
-                        .colorMultiply(Color(red: 1, green: 0.5, blue: 0.5))
-                        .offset(x: CGFloat(sin(age * 60)) * pixel * 1.2)
-                        .rotationEffect(.degrees(-8))
-                } else {
-                    idle(t: t)
+        idle
+            .keyframeAnimator(initialValue: Pose(), trigger: reactionStart) { content, p in
+                content
+                    .colorMultiply(Color(red: 1, green: 1 - 0.5 * p.red, blue: 1 - 0.5 * p.red))
+                    .brightness(0.25 * p.glow)
+                    .rotationEffect(.degrees(p.rot))
+                    .offset(x: p.x, y: p.y)
+            } keyframes: { _ in
+                let delay = max(0.001, reactionStart.timeIntervalSinceNow)
+                let live = reactionStart.timeIntervalSinceNow > -0.7 && !reduceMotion
+                let jump: CGFloat = live && reaction == .cheer ? 1 : 0
+                let shake: CGFloat = live && reaction == .hit ? 1 : 0
+                let amp = pixel * 1.2 * shake
+                KeyframeTrack(\.y) {
+                    LinearKeyframe(0, duration: delay)
+                    CubicKeyframe(-pixel * 5 * jump, duration: 0.35)
+                    CubicKeyframe(0, duration: 0.35)
+                }
+                KeyframeTrack(\.x) {
+                    LinearKeyframe(0, duration: delay)
+                    LinearKeyframe(amp, duration: 0.06)
+                    LinearKeyframe(-amp, duration: 0.12)
+                    LinearKeyframe(amp, duration: 0.12)
+                    LinearKeyframe(-amp, duration: 0.12)
+                    LinearKeyframe(0, duration: 0.1)
+                }
+                KeyframeTrack(\.rot) {
+                    LinearKeyframe(0, duration: delay)
+                    LinearKeyframe(-8 * Double(shake), duration: 0.06)
+                    LinearKeyframe(-8 * Double(shake), duration: 0.5)
+                    LinearKeyframe(0, duration: 0.14)
+                }
+                KeyframeTrack(\.red) {
+                    LinearKeyframe(0, duration: delay)
+                    LinearKeyframe(Double(shake), duration: 0.06)
+                    LinearKeyframe(Double(shake), duration: 0.5)
+                    LinearKeyframe(0, duration: 0.14)
+                }
+                KeyframeTrack(\.glow) {
+                    LinearKeyframe(0, duration: delay)
+                    LinearKeyframe(Double(jump), duration: 0.1)
+                    LinearKeyframe(Double(jump), duration: 0.45)
+                    LinearKeyframe(0, duration: 0.15)
                 }
             }
             .frame(width: pixel * 13, height: pixel * 15)
-        }
+            .accessibilityHidden(true)
     }
 
     @ViewBuilder
-    private func idle(t: Double) -> some View {
+    private var idle: some View {
         switch state {
         case .ko:
             PixelSprite(rows: rows, pixel: pixel, palette: PixelArt.greyPalette)
                 .rotationEffect(.degrees(90))
                 .offset(y: pixel * 3)
         case .critical:
-            PixelSprite(rows: rows, pixel: pixel, palette: PixelArt.hurtPalette)
-                .rotationEffect(.degrees(-6))
-                .colorMultiply(sin(t * 6) > 0 ? Color(red: 1, green: 0.6, blue: 0.6) : .white)
-                .offset(y: CGFloat(abs(sin(t * 6))) * 2)
+            if reduceMotion {
+                sprite.rotationEffect(.degrees(-6))
+            } else {
+                sprite.phaseAnimator([false, true]) { v, up in
+                    v.rotationEffect(.degrees(-6))
+                        .colorMultiply(up ? Color(red: 1, green: 0.6, blue: 0.6) : .white)
+                        .offset(y: up ? 2 : 0)
+                } animation: { _ in .easeInOut(duration: 0.3) }
+            }
         case .wounded:
-            PixelSprite(rows: rows, pixel: pixel, palette: PixelArt.hurtPalette)
-                .rotationEffect(.degrees(sin(t * 3) * 4))
-                .offset(y: CGFloat(abs(sin(t * 3))) * 3)
+            if reduceMotion {
+                sprite
+            } else {
+                sprite.phaseAnimator([false, true]) { v, up in
+                    v.rotationEffect(.degrees(up ? 4 : -4))
+                        .offset(y: up ? 3 : 0)
+                } animation: { _ in .easeInOut(duration: 0.6) }
+            }
         case .healthy:
-            PixelSprite(rows: rows, pixel: pixel)
-                .offset(y: CGFloat(sin(t * 2.5)) * 2)
+            if reduceMotion {
+                sprite
+            } else {
+                sprite.phaseAnimator([false, true]) { v, up in
+                    v.offset(y: up ? -2 : 2)
+                } animation: { _ in .easeInOut(duration: 0.9) }
+            }
         }
+    }
+
+    private var sprite: some View {
+        PixelSprite(rows: rows, pixel: pixel, palette: PixelArt.hurtPalette)
     }
 }

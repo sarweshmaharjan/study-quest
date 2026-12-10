@@ -177,7 +177,10 @@ enum AIScorer {
         let quiz = try await session.respond(to: prompt, generating: AIQuiz.self).content
         return quiz.questions.compactMap { q in
             guard q.choices.count >= 2, q.answerIndex >= 0, q.answerIndex < q.choices.count else { return nil }
-            return QuizQuestion(q: q.question, choices: q.choices, answer: q.answerIndex, why: q.why)
+            // Small models tend to put the right answer first: shuffle and track where it lands.
+            let right = q.choices[q.answerIndex]
+            let choices = q.choices.shuffled()
+            return QuizQuestion(q: q.question, choices: choices, answer: choices.firstIndex(of: right) ?? 0, why: q.why)
         }
     }
 }

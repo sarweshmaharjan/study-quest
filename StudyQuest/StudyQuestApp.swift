@@ -7,7 +7,7 @@ struct StudyQuestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
                 .environmentObject(store)
                 .gameFXOverlay()
                 .preferredColorScheme(.dark)
@@ -15,6 +15,6 @@ struct StudyQuestApp: App {
                 .tint(Theme.neonCyan)
                 .task { await store.refresh() }
         }
-        .modelContainer(for: TopicProgress.self)
+        .modelContainer(for: [TopicProgress.self, ReviewState.self])
     }
 }

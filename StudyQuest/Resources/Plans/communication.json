@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "communication",
+ "castle": "palace",
  "hero": "bard",
  "bonus": false,
  "title": "Technical Communication",
@@ -41,11 +42,41 @@
        "executive summary"
       ],
       "build": "Free: rewrite your last 3 Slack/Chat updates point-first.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Point first (BLUF) explained",
+        "url": "https://www.youtube.com/results?search_query=Point+first+%28BLUF%29+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain point first (bluf) in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "CONCLUSION",
+         "REASON",
+         "DETAIL"
+        ],
+        "text": [
+         "BLUF puts the conclusion first, then the reason, then detail.",
+         "Readers who stop after one line still get the answer."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "NARRATIVE",
+         "BLUF"
+        ],
+        "text": [
+         "Engineers often narrate chronologically.",
+         "Leaders read for the decision, so lead with it."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -74,11 +105,51 @@
        "fault tolerance"
       ],
       "build": "Free: explain your current service's availability in one sentence with a number.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Reliability vocabulary explained",
+        "url": "https://www.youtube.com/results?search_query=Reliability+vocabulary+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain reliability vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "AVAILABILITY",
+         "DURABILITY",
+         "RESILIENCE"
+        ],
+        "text": [
+         "Availability is the share of time a system serves requests.",
+         "Durability is the probability data survives."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RESILIENCE",
+         "FAULT TOLERANCE"
+        ],
+        "text": [
+         "Resilience is recovery after failure.",
+         "Fault tolerance keeps the system operating during a failure."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "VAGUE CLAIM",
+         "METRIC + WINDOW"
+        ],
+        "text": [
+         "Never say a system is reliable without the metric and the window."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -107,11 +178,41 @@
        "partition"
       ],
       "build": "Free: 60s explanation drill using all four terms.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Distributed-systems vocabulary explained",
+        "url": "https://www.youtube.com/results?search_query=Distributed-systems+vocabulary+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain distributed-systems vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "dedupe",
+        "labels": [
+         "REPEAT CALL",
+         "SAME STATE"
+        ],
+        "text": [
+         "Idempotent means repeated execution leaves the same state.",
+         "Eventual consistency means replicas converge after writes stop."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "WRITE",
+         "QUORUM",
+         "NODE"
+        ],
+        "text": [
+         "A quorum is the minimum agreeing nodes for a read or write.",
+         "A partition is a network split between nodes."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -138,12 +239,42 @@
        "recommendation",
        "ask"
       ],
-      "build": "Free: record a 90s explanation of the Cash Pharmacy-style migration in generic terms.",
-      "learn": [],
+      "build": "Free: record a 90s explanation of a system migration you know, in generic terms. Name no client, system or data.",
+      "learn": [
+       {
+        "title": "Videos: Explain a design in 90 seconds explained",
+        "url": "https://www.youtube.com/results?search_query=Explain+a+design+in+90+seconds+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain explain a design in 90 seconds in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "CONTEXT",
+         "PROBLEM",
+         "OPTIONS",
+         "ASK"
+        ],
+        "text": [
+         "Present a design in 90 seconds: one-line context, one-line problem, two options with trade-offs, recommendation, ask."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "NO ASK",
+         "CLEAR ASK"
+        ],
+        "text": [
+         "End with a clear ask.",
+         "Without one, the meeting produces discussion, not a decision."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -171,11 +302,42 @@
        "decision log"
       ],
       "build": "Free: in your next meeting, write the one question on top of your notes.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Staying on topic explained",
+        "url": "https://www.youtube.com/results?search_query=Staying+on+topic+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain staying on topic in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "QUESTION",
+         "DISCUSS",
+         "DECISION"
+        ],
+        "text": [
+         "State the single question at the start.",
+         "Capture side topics in a parking lot with owners."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "DRIFT",
+         "REDIRECT",
+         "DECIDE"
+        ],
+        "text": [
+         "Redirect drift politely and summarize decisions at the end.",
+         "This is facilitation, not control."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -203,11 +365,41 @@
        "rollback"
       ],
       "build": "Free: prepare 5 questions for the next design review.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Asking good questions in design reviews explained",
+        "url": "https://www.youtube.com/results?search_query=Asking+good+questions+in+design+reviews+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain asking good questions in design reviews in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "WHAT FAILS",
+         "HOW DETECTED",
+         "HOW ROLLED BACK"
+        ],
+        "text": [
+         "Strong review questions expose risk: what fails, how do we detect it, how do we roll back?"
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "REVIEWER",
+         "AUTHOR",
+         "ONE QUESTION"
+        ],
+        "text": [
+         "Ask about assumptions and limits, one question at a time.",
+         "Curiosity gets better answers than challenge."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -234,11 +426,40 @@
        "blocker"
       ],
       "build": "Free: use the format for every update this week.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Status updates that work explained",
+        "url": "https://www.youtube.com/results?search_query=Status+updates+that+work+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain status updates that work in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "DONE",
+         "NEXT",
+         "BLOCKED"
+        ],
+        "text": [
+         "Status updates report outcomes, the single next priority and blockers with an owner who can unblock."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ACTIVITY",
+         "OUTCOME"
+        ],
+        "text": [
+         "\"Worked on X\" is activity.",
+         "\"X shipped, error rate down 30%\" is outcome."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -266,11 +487,41 @@
        "postmortem"
       ],
       "build": "Free: write a template you can reuse.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Incident communication explained",
+        "url": "https://www.youtube.com/results?search_query=Incident+communication+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain incident communication in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "IMPACT",
+         "MITIGATION",
+         "NEXT UPDATE"
+        ],
+        "text": [
+         "Incident updates lead with customer impact, then current mitigation, then the next update time."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "UPDATE",
+         "WORK",
+         "UPDATE"
+        ],
+        "text": [
+         "Keep a fixed cadence even with no news.",
+         "Silence makes stakeholders assume the worst."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -297,11 +548,40 @@
        "evidence"
       ],
       "build": "Free: script one respectful pushback.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Disagree and commit explained",
+        "url": "https://www.youtube.com/results?search_query=Disagree+and+commit+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain disagree and commit in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "CONCERN",
+         "EVIDENCE"
+        ],
+        "text": [
+         "Disagree with evidence and an alternative, not with preference."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "DEBATE",
+         "DECISION",
+         "COMMIT"
+        ],
+        "text": [
+         "After the decision, commit fully and visibly.",
+         "Relitigating erodes trust."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -328,11 +608,40 @@
        "optimize for"
       ],
       "build": "Free: describe 3 past decisions with the X-at-the-cost-of-Y sentence.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Trade-off language explained",
+        "url": "https://www.youtube.com/results?search_query=Trade-off+language+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain trade-off language in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "OPTIMIZE X",
+         "COST Y"
+        ],
+        "text": [
+         "Frame every decision as optimizing one property at the cost of another.",
+         "\"Best\" without context is not an argument."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "DECISION",
+         "STAKEHOLDERS",
+         "TRADE-OFF"
+        ],
+        "text": [
+         "Naming the cost up front prevents surprise and shows judgment."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -360,11 +669,41 @@
        "unknown"
       ],
       "build": "Free: estimate your next task as a range and check later.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Estimates and uncertainty explained",
+        "url": "https://www.youtube.com/results?search_query=Estimates+and+uncertainty+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain estimates and uncertainty in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "LOW",
+         "HIGH"
+        ],
+        "text": [
+         "Give estimates as ranges with a confidence level.",
+         "Single numbers hide uncertainty."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ESTIMATE",
+         "LEARN",
+         "RE-ESTIMATE"
+        ],
+        "text": [
+         "Name the biggest unknown and the date you expect to resolve it.",
+         "Re-estimate as you learn."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -393,11 +732,42 @@
        "tail latency"
       ],
       "build": "Free: describe one endpoint's performance with p95 and throughput.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Performance vocabulary explained",
+        "url": "https://www.youtube.com/results?search_query=Performance+vocabulary+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain performance vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "P50",
+         "P95",
+         "P99"
+        ],
+        "text": [
+         "Report latency as percentiles.",
+         "Averages hide the tail that users feel."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "REQUESTS",
+         "SERVICE",
+         "THROUGHPUT"
+        ],
+        "text": [
+         "Throughput is work per second.",
+         "Saturation is how full a resource is, and it predicts latency spikes."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -426,11 +796,41 @@
        "blast radius"
       ],
       "build": "Free: explain one IAM role using these terms.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Security vocabulary explained",
+        "url": "https://www.youtube.com/results?search_query=Security+vocabulary+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain security vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "AUTHN: WHO",
+         "AUTHZ: WHAT"
+        ],
+        "text": [
+         "Authentication proves identity.",
+         "Authorization decides permitted actions."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "COMPROMISE",
+         "SYSTEM",
+         "BLAST RADIUS"
+        ],
+        "text": [
+         "Blast radius is the damage scope of one failure or breach.",
+         "Least privilege reduces it."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -459,11 +859,41 @@
        "backfill"
       ],
       "build": "Free: 60s explanation drill.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Data vocabulary explained",
+        "url": "https://www.youtube.com/results?search_query=Data+vocabulary+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain data vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "OLTP",
+         "OLAP"
+        ],
+        "text": [
+         "OLTP serves many small transactional reads and writes.",
+         "OLAP serves large analytical scans."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "SCHEMA CHANGE",
+         "MIGRATE",
+         "BACKFILL"
+        ],
+        "text": [
+         "Schema evolution changes structure without breaking readers.",
+         "A backfill applies new logic to historical data."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -491,11 +921,42 @@
        "owner"
       ],
       "build": "Free: run your next pod meeting this way.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Running a meeting explained",
+        "url": "https://www.youtube.com/results?search_query=Running+a+meeting+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain running a meeting in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "AGENDA",
+         "TIMEBOX",
+         "OUTCOMES"
+        ],
+        "text": [
+         "Send an agenda that names the decision needed.",
+         "Timebox each item."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "MEETING",
+         "ACTION ITEMS",
+         "OWNERS"
+        ],
+        "text": [
+         "Close with owners and dates.",
+         "A meeting without them was a conversation."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -523,11 +984,42 @@
        "suggestion"
       ],
       "build": "Free: label every review comment this week.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Code-review feedback explained",
+        "url": "https://www.youtube.com/results?search_query=Code-review+feedback+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain code-review feedback in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "COMMENT",
+         "LABEL",
+         "TYPE"
+        ],
+        "text": [
+         "Label review comments as blocking, nit or question.",
+         "Authors then prioritize correctly."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "REVIEWER",
+         "AUTHOR",
+         "WHY"
+        ],
+        "text": [
+         "Explain the why and suggest the how.",
+         "Specific praise reinforces good patterns."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -554,11 +1046,41 @@
        "impact"
       ],
       "build": "Free: explain one feature to a non-engineer and ask them to repeat it back.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Talking to non-engineers explained",
+        "url": "https://www.youtube.com/results?search_query=Talking+to+non-engineers+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain talking to non-engineers in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "ENGINEER",
+         "STAKEHOLDER",
+         "IMPACT"
+        ],
+        "text": [
+         "Lead with the impact on the listener's goals.",
+         "Define any necessary term once."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "JARGON",
+         "ANALOGY"
+        ],
+        "text": [
+         "One good analogy beats three technical paragraphs.",
+         "Check understanding by asking them to restate it."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -585,11 +1107,41 @@
        "consequence"
       ],
       "build": "Free: write one ADR in under 300 words.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Writing an ADR in plain words explained",
+        "url": "https://www.youtube.com/results?search_query=Writing+an+ADR+in+plain+words+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain writing an adr in plain words in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "CONTEXT",
+         "OPTIONS",
+         "DECISION"
+        ],
+        "text": [
+         "Write ADRs for a reader one year from now.",
+         "Put options in a table with trade-offs."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "UPSIDES",
+         "DOWNSIDES"
+        ],
+        "text": [
+         "List negative consequences too.",
+         "Hidden costs make the ADR useless later."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -617,11 +1169,40 @@
        "action item"
       ],
       "build": "Free: rewrite a past incident note blamelessly.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Blameless postmortem language explained",
+        "url": "https://www.youtube.com/results?search_query=Blameless+postmortem+language+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain blameless postmortem language in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "PERSON",
+         "SYSTEM"
+        ],
+        "text": [
+         "Blameless language describes systems and decisions, not people."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "INCIDENT",
+         "FACTORS",
+         "ACTIONS"
+        ],
+        "text": [
+         "Identify contributing factors, not one root cause.",
+         "Actions change the system, not the people."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -649,11 +1230,42 @@
        "deep dive"
       ],
       "build": "Free: one Hello Interview problem, recorded out loud.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: System design interview talk-track explained",
+        "url": "https://www.youtube.com/results?search_query=System+design+interview+talk-track+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain system design interview talk-track in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "REQUIREMENTS",
+         "ENTITIES",
+         "API",
+         "DESIGN"
+        ],
+        "text": [
+         "Drive the interview: functional and non-functional requirements, entities, API, high-level design, deep dives."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ASSUME",
+         "STATE",
+         "CHECK IN"
+        ],
+        "text": [
+         "State assumptions and numbers out loud.",
+         "Check in at each transition."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -680,11 +1292,39 @@
        "open question"
       ],
       "build": "Free: summarize one long thread this week.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Summarizing a long thread explained",
+        "url": "https://www.youtube.com/results?search_query=Summarizing+a+long+thread+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain summarizing a long thread in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "THREAD",
+         "SUMMARY",
+         "ITEM"
+        ],
+        "text": [
+         "Summarize a long thread as decision, open questions, owners and dates, with a link to the source."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "HISTORY",
+         "DECISION"
+        ],
+        "text": [
+         "Drop history that does not change the decision."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -711,11 +1351,41 @@
        "assumption"
       ],
       "build": "Free: practice the sentence in 3 situations.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Saying 'I don't know' well explained",
+        "url": "https://www.youtube.com/results?search_query=Saying+%27I+don%27t+know%27+well+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain saying 'i don't know' well in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "FACT",
+         "ASSUMPTION"
+        ],
+        "text": [
+         "Say \"I don't know yet\" instead of guessing.",
+         "Separate facts from assumptions."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "UNKNOWN",
+         "CHECK",
+         "FOLLOW-UP"
+        ],
+        "text": [
+         "Commit to what you check next and when you reply.",
+         "Then reply on time."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -741,11 +1411,30 @@
        "self-review"
       ],
       "build": "Free: use the app's explain drill.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Mock design review 1 explained",
+        "url": "https://www.youtube.com/results?search_query=Mock+design+review+1+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain mock design review 1 in 60 seconds: point first, then why, then an example.",
       "kind": "review",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "RECORD",
+         "SCORE",
+         "FIX"
+        ],
+        "text": [
+         "Record a three-minute design explanation.",
+         "Score clarity, precision and focus, then fix one thing."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -771,11 +1460,29 @@
        "self-review"
       ],
       "build": "Free: use the app's explain drill.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Mock design review 2 explained",
+        "url": "https://www.youtube.com/results?search_query=Mock+design+review+2+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain mock design review 2 in 60 seconds: point first, then why, then an example.",
       "kind": "review",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "PREVIOUS",
+         "CURRENT"
+        ],
+        "text": [
+         "Record a new topic and compare scores.",
+         "Track the trend, not one result."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -801,11 +1508,30 @@
        "mock interview"
       ],
       "build": "Free: Hello Interview (already paid).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Mock system design interview explained",
+        "url": "https://www.youtube.com/results?search_query=Mock+system+design+interview+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain mock system design interview in 60 seconds: point first, then why, then an example.",
       "kind": "review",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "REQUIREMENTS",
+         "DESIGN",
+         "DEEP DIVE"
+        ],
+        "text": [
+         "Run a full 45-minute mock with the same talk-track.",
+         "Score yourself on the rubric afterwards."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -831,11 +1557,27 @@
        "assessment"
       ],
       "build": "Free: app stats screen.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Final assessment explained",
+        "url": "https://www.youtube.com/results?search_query=Final+assessment+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain final assessment in 60 seconds: point first, then why, then an example.",
       "kind": "exam",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "WEEK"
+        ],
+        "text": [
+         "The exit criterion is a four-week average explain score of 8/10 or more."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

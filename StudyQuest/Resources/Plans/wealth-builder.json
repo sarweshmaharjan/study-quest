@@ -1,0 +1,1187 @@
+{
+ "schemaVersion": 1,
+ "id": "wealth-builder",
+ "castle": "mint",
+ "hero": "captain",
+ "bonus": true,
+ "title": "Wealth Builder",
+ "short": "WEALTH",
+ "color": "neonLime",
+ "icon": "chart.line.uptrend.xyaxis",
+ "deadline": {
+  "week": 4,
+  "label": "Bonus line: 16 quests on growing income and wealth in Nepal"
+ },
+ "doneDefinition": [
+  "16 quests cleared",
+  "5-year wealth plan written (numbers kept private)"
+ ],
+ "notes": [
+  "Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party.",
+  "Pairs with the Financial Literacy line: that line teaches the basics, this one grows income and wealth.",
+  "Educational, not financial advice. Rates and rules change every fiscal year: confirm on IRD, NRB and SEBON.",
+  "Researched December 2026 (Budget 2083/84). Keep your real numbers in your own notes, not in this app."
+ ],
+ "sources": [
+  {
+   "title": "Inland Revenue Department Nepal (verify current slabs)",
+   "url": "https://ird.gov.np"
+  },
+  {
+   "title": "Securities Board of Nepal (investor education)",
+   "url": "https://www.sebon.gov.np"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Wealth Building",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "wb-01",
+      "title": "Income is the biggest lever",
+      "depth": "deep",
+      "outcome": "Explain why raising income beats cutting costs for a mid-career engineer.",
+      "keyPoints": [
+       "Wealth grows from the gap between income and spending, invested over time.",
+       "Cutting costs has a floor; income has no fixed ceiling.",
+       "Nepal's salary and wage index rose 10.75% year on year in mid-October 2026, against 6.37% consumer inflation.",
+       "A raise only builds wealth if spending does not rise with it."
+      ],
+      "terms": [
+       "savings gap",
+       "human capital",
+       "real income",
+       "lifestyle creep"
+      ],
+      "build": "Free: list your last 3 raises and how much of each you invested versus spent.",
+      "learn": [
+       {
+        "title": "Inflation rises to 6.37% (wage index up 10.75%)",
+        "url": "https://thehimalayantimes.com/business/inflation-rises-to-637-as-food-and-transport-prices-climb",
+        "kind": "blog"
+       },
+       {
+        "title": "NRB: macroeconomic situation, three months of 2026/27",
+        "url": "https://www.nrb.org.np/red/current-macroeconomic-and-financial-situation-english-based-on-three-months-data-of-2026-27/",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Income is the biggest lever explained",
+        "url": "https://www.youtube.com/results?search_query=Income+is+the+biggest+lever+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain income is the biggest lever as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "YEARS"
+        ],
+        "text": [
+         "Wealth grows from the savings gap between income and spending, invested over time.",
+         "A larger gap each year compounds into much more wealth."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "CUT COSTS",
+         "RAISE INCOME"
+        ],
+        "text": [
+         "Cutting costs has a floor.",
+         "Raising income has no fixed ceiling, so for most engineers it is the larger lever."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "WAGE INDEX",
+         "INFLATION"
+        ],
+        "text": [
+         "In mid-October 2026, Nepal's wage index rose 10.75% and inflation 6.37%.",
+         "Real income grew only for people whose pay kept pace."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "wb-02",
+      "title": "Know your market value",
+      "depth": "deep",
+      "outcome": "Benchmark your pay and find the next step up.",
+      "keyPoints": [
+       "Compare total compensation, not base salary: bonus, equity, retirement contributions, leave.",
+       "Benchmark against the market you can reach, including remote roles paid in foreign currency.",
+       "Senior and staff roles grow in demand as AI makes code cheap; scope and judgment set pay.",
+       "A promotion raises your base for every future raise, so it compounds."
+      ],
+      "terms": [
+       "total compensation",
+       "market rate",
+       "scope",
+       "promotion"
+      ],
+      "build": "Free: collect 5 salary data points for your level (local and remote) and place yourself on the range.",
+      "learn": [
+       {
+        "title": "AI makes code cheap, and engineers more expensive",
+        "url": "https://builtin.com/articles/senior-hiring-software-engineering",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Know your market value explained",
+        "url": "https://www.youtube.com/results?search_query=Know+your+market+value+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain know your market value as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "BASE",
+         "BONUS",
+         "EQUITY",
+         "BENEFITS"
+        ],
+        "text": [
+         "Total compensation has several layers.",
+         "Compare offers on all of them, not on base salary alone."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SCOPE",
+         "PAY"
+        ],
+        "text": [
+         "Pay follows scope and judgment.",
+         "A promotion raises the base for every future raise, so its value compounds."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "wb-03",
+      "title": "Negotiating pay",
+      "depth": "deep",
+      "outcome": "Prepare and run a salary negotiation with evidence.",
+      "keyPoints": [
+       "Most candidates accept the first offer, even in well-paid fields, and leave money on the table.",
+       "The first number anchors the talk; research links the first offer to the final agreement.",
+       "A strong alternative (BATNA) makes it safer to name the first number.",
+       "Negotiate the package: base, title, scope, review date, learning budget, remote days."
+      ],
+      "terms": [
+       "anchoring",
+       "first offer",
+       "BATNA",
+       "package"
+      ],
+      "build": "Free: write your target, walk-away number and alternatives before your next review or offer.",
+      "learn": [
+       {
+        "title": "Most job seekers skip negotiation and pay a high price",
+        "url": "https://anderson-review.ucla.edu/most-job-seekers-skip-negotiation-and-pay-a-high-price/",
+        "kind": "blog"
+       },
+       {
+        "title": "Salary expectations and the anchoring effect",
+        "url": "https://www.pon.harvard.edu/daily/business-negotiations/meet-your-salary-expectations/",
+        "kind": "blog"
+       },
+       {
+        "title": "Power and negotiation: when to make the first offer",
+        "url": "https://www.pon.harvard.edu/daily/batna/power-and-negotiation-advice-on-first-offers",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Negotiating pay explained",
+        "url": "https://www.youtube.com/results?search_query=Negotiating+pay+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain negotiating pay as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "EMPLOYER",
+         "FIRST OFFER",
+         "COUNTER"
+        ],
+        "text": [
+         "The first number anchors the negotiation.",
+         "Research links the first offer to the final agreement."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "OFFER",
+         "WALK-AWAY",
+         "ACCEPT"
+        ],
+        "text": [
+         "Decide your walk-away number before the talk.",
+         "A strong BATNA lets you name the first number with less risk."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "SALARY ONLY",
+         "PACKAGE"
+        ],
+        "text": [
+         "Negotiate the whole package.",
+         "Title, scope, review date and remote days can be worth more than a small salary gain."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "wb-04",
+      "title": "Earning in foreign currency",
+      "depth": "deep",
+      "outcome": "Understand the rules for IT income paid from abroad.",
+      "keyPoints": [
+       "Nepal taxes individuals who export IT services at a 5% final rate when the money arrives in foreign currency through formal banking channels.",
+       "Budget 2083/84 cut the corporate IT export exemption from 75% to 50%; confirm limits for individuals each year.",
+       "Use a PAN-linked bank account, keep contracts and invoices, and track the exchange rate on the day of receipt.",
+       "Check your employment contract for side-work and IP clauses before you take outside clients."
+      ],
+      "terms": [
+       "service export",
+       "final tax",
+       "formal banking channel",
+       "PAN"
+      ],
+      "build": "Free: draft the paper trail for one foreign client: contract, invoice, bank inflow, tax deducted.",
+      "learn": [
+       {
+        "title": "IT service exports: tax incentives in Budget 2083/84",
+        "url": "https://www.nepalsaas.com/news/it-export-tax-nepal-budget-2083-84/",
+        "kind": "blog"
+       },
+       {
+        "title": "Foreign income and remittance tax in Nepal",
+        "url": "https://kharchapatra.com/blog/foreign-income-remittance-tax-nepal",
+        "kind": "blog"
+       },
+       {
+        "title": "Inland Revenue Department Nepal (verify current slabs)",
+        "url": "https://ird.gov.np"
+       },
+       {
+        "title": "Videos: Earning in foreign currency explained",
+        "url": "https://www.youtube.com/results?search_query=Earning+in+foreign+currency+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain earning in foreign currency as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CLIENT",
+         "BANK",
+         "USD",
+         "NPR"
+        ],
+        "text": [
+         "A foreign client pays in foreign currency into a PAN-linked bank account.",
+         "The bank converts it and deducts the service export tax."
+        ]
+       },
+       {
+        "scene": "versus",
+        "labels": [
+         "SERVICE EXPORT",
+         "SALARY"
+        ],
+        "text": [
+         "Nepal taxes IT service export income at a 5% final rate through formal banking channels.",
+         "Local salary uses the normal slabs."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "SIDE WORK",
+         "CONTRACT",
+         "CLIENT"
+        ],
+        "text": [
+         "Read your employment contract before you take a client.",
+         "Side-work and IP clauses decide what you may sell."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Wealth Building",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "wb-05",
+      "title": "Side income from your skills",
+      "depth": "deep",
+      "outcome": "Pick a side income that fits your time and your contract.",
+      "keyPoints": [
+       "Consulting trades hours for money: quick to start, capped by your time.",
+       "Products (apps, templates, courses) take longer but earn while you sleep.",
+       "Start with one paying customer before you build anything big.",
+       "Protect your main income: no conflict of interest, no use of employer code or data."
+      ],
+      "terms": [
+       "consulting",
+       "product income",
+       "conflict of interest",
+       "first customer"
+      ],
+      "build": "Free: write 3 offers you could sell from your skills and the first customer for each.",
+      "learn": [
+       {
+        "title": "IT service exports: tax incentives in Budget 2083/84",
+        "url": "https://www.nepalsaas.com/news/it-export-tax-nepal-budget-2083-84/",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Side income from your skills explained",
+        "url": "https://www.youtube.com/results?search_query=Side+income+from+your+skills+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain side income from your skills as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "CONSULTING",
+         "PRODUCT"
+        ],
+        "text": [
+         "Consulting pays quickly but stops when you stop.",
+         "A product earns after you build it, but it pays slowly at first."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "OFFER",
+         "FIRST CUSTOMER",
+         "BUILD"
+        ],
+        "text": [
+         "Sell one offer to one paying customer first.",
+         "Then build, because a buyer proves demand better than a plan."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "wb-06",
+      "title": "Leverage: code and content",
+      "depth": "deep",
+      "outcome": "Choose work that keeps paying after you stop working on it.",
+      "keyPoints": [
+       "Labour, capital, code and media are the main forms of leverage; code and media cost little to copy.",
+       "Recurring revenue (subscriptions) compounds; one-off sales restart at zero each month.",
+       "Nepal gives eligible startups an income tax holiday (five years for turnover up to Rs 100 million, per the 2082/83 budget).",
+       "Ship small, measure, and keep what earns."
+      ],
+      "terms": [
+       "leverage",
+       "recurring revenue",
+       "startup tax holiday",
+       "distribution"
+      ],
+      "build": "Free: price one small paid feature or product idea and estimate how many buyers covers a month of costs.",
+      "learn": [
+       {
+        "title": "Nepal's ICT budget: startup tax holiday and sweat equity",
+        "url": "https://www.b360nepal.com/detail/26031/nepals-ict-budget-the-road-to-2035",
+        "kind": "blog"
+       },
+       {
+        "title": "NBSM: Nepal Budget 2083/84 highlights",
+        "url": "https://nbsm.com.np/uploads/large/1781072196189564.pdf",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Leverage: code and content explained",
+        "url": "https://www.youtube.com/results?search_query=Leverage%3A+code+and+content+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain leverage: code and content as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "fanout",
+        "labels": [
+         "CODE",
+         "STORE",
+         "USER",
+         "PAYMENTS"
+        ],
+        "text": [
+         "Code is leverage: one build serves many users at the same time.",
+         "Recurring revenue then arrives without new work for each sale."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RECURRING",
+         "ONE-OFF"
+        ],
+        "text": [
+         "Recurring revenue compounds month after month.",
+         "One-off sales restart at zero each month."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "wb-07",
+      "title": "Equity: ESOPs and sweat equity",
+      "depth": "deep",
+      "outcome": "Value equity offers and understand the Nepal rules.",
+      "keyPoints": [
+       "An ESOP defines a vesting period and an exercise price; unvested equity is not yet yours.",
+       "Private-company equity is illiquid: value it at a discount and never count it as cash.",
+       "Budget 2083/84 exempts 100% of sweat equity received by IT sector workers from taxable income.",
+       "Industry groups still ask to tax sweat equity at sale rather than at grant or vesting, because early tax hurts liquidity."
+      ],
+      "terms": [
+       "ESOP",
+       "vesting",
+       "sweat equity",
+       "liquidity"
+      ],
+      "build": "Free: value a sample equity offer three ways: zero, a modest exit, a strong exit.",
+      "learn": [
+       {
+        "title": "Employee stock option plans in Nepal",
+        "url": "https://pioneerlaw.com/?p=1467",
+        "kind": "blog"
+       },
+       {
+        "title": "Budget 2083/84: 50% IT export exemption, 100% sweat-equity exemption",
+        "url": "https://ekantipur.com/business/2026/05/29/en/announcement-of-50-percent-tax-exemption-on-information-technology-service-exports-11-42.html",
+        "kind": "blog"
+       },
+       {
+        "title": "IT industry asks to tax sweat equity at sale, not at vesting",
+        "url": "https://kathmandupost.com/money/2026/04/27/it-industry-urges-double-taxation-avoidance-expansion-tax-reforms-to-attract-global-investment",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Equity: ESOPs and sweat equity explained",
+        "url": "https://www.youtube.com/results?search_query=Equity%3A+ESOPs+and+sweat+equity+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain equity: esops and sweat equity as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "sequence",
+        "labels": [
+         "GRANT",
+         "VESTING",
+         "EXERCISE",
+         "SALE"
+        ],
+        "text": [
+         "Equity becomes yours step by step.",
+         "Unvested equity is a promise, and illiquid equity is not cash."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "SWEAT EQUITY",
+         "IT SECTOR",
+         "EXEMPT"
+        ],
+        "text": [
+         "Budget 2083/84 exempts 100% of sweat equity that IT sector workers receive from taxable income."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "UPSIDE",
+         "LIQUIDITY"
+        ],
+        "text": [
+         "Private equity can grow a lot but cannot be sold easily.",
+         "Value it at a discount in every plan."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "wb-08",
+      "title": "Save the raise",
+      "depth": "deep",
+      "outcome": "Stop lifestyle creep with automatic rules.",
+      "keyPoints": [
+       "Lifestyle creep: spending rises with income, so the savings gap stays the same.",
+       "Rule: invest at least half of every raise before you see it.",
+       "Automate on payday: SIP, retirement contribution, then spending money.",
+       "Review fixed costs yearly; one fixed cost cut keeps paying every month."
+      ],
+      "terms": [
+       "lifestyle creep",
+       "automation",
+       "pay yourself first",
+       "fixed costs"
+      ],
+      "build": "Free: set a standing instruction that moves half of your next raise into an investment on payday.",
+      "learn": [
+       {
+        "title": "Videos: Save the raise explained",
+        "url": "https://www.youtube.com/results?search_query=Save+the+raise+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain save the raise as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "CREEP",
+         "SAVE THE RAISE"
+        ],
+        "text": [
+         "Lifestyle creep spends each raise, so the savings gap stays flat.",
+         "The save-the-raise rule invests half of each raise first."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "PAYDAY",
+         "SIP",
+         "RETIREMENT",
+         "SPENDING"
+        ],
+        "text": [
+         "Automation runs on payday.",
+         "Investments leave first, and you spend what remains."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Wealth Building",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "wb-09",
+      "title": "Real returns right now",
+      "depth": "deep",
+      "outcome": "Check whether your savings grow after inflation.",
+      "keyPoints": [
+       "Mid-October 2026: weighted average deposit rate 3.07%, consumer inflation 6.37%.",
+       "Real return is roughly the nominal return minus inflation, so most deposits lose purchasing power now.",
+       "Tax on interest makes the real return lower still.",
+       "Keep only the emergency fund and near-term money in deposits; long-term money needs growth assets."
+      ],
+      "terms": [
+       "real return",
+       "deposit rate",
+       "inflation",
+       "purchasing power"
+      ],
+      "build": "Free: compute the after-tax, after-inflation return of each account you hold.",
+      "learn": [
+       {
+        "title": "Inflation exceeds the central bank's forecast (deposit and lending rates)",
+        "url": "https://myrepublica.nagariknetwork.com/news/inflation-exceeds-central-banks-forecast-94-26.html",
+        "kind": "blog"
+       },
+       {
+        "title": "NRB: macroeconomic situation, three months of 2026/27",
+        "url": "https://www.nrb.org.np/red/current-macroeconomic-and-financial-situation-english-based-on-three-months-data-of-2026-27/",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: Real returns right now explained",
+        "url": "https://www.youtube.com/results?search_query=Real+returns+right+now+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain real returns right now as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "DEPOSIT RATE",
+         "INFLATION"
+        ],
+        "text": [
+         "In mid-October 2026, the average deposit rate was 3.07% and inflation 6.37%.",
+         "The real return on most deposits was negative."
+        ]
+       },
+       {
+        "scene": "branch",
+        "labels": [
+         "MONEY",
+         "EMERGENCY",
+         "NEAR-TERM",
+         "LONG-TERM"
+        ],
+        "text": [
+         "Sort each rupee by when you need it.",
+         "Only emergency and near-term money belongs in deposits."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "wb-10",
+      "title": "Mutual funds and SIPs, done right",
+      "depth": "deep",
+      "outcome": "Choose a fund on evidence, not on the bank counter.",
+      "keyPoints": [
+       "SIP funds put about 75 to 80% of money into shares, so a flat market gives flat returns.",
+       "Of the 14 closed-end schemes that had matured by May 2026, 11 beat the NEPSE index.",
+       "Most fund managers are bank subsidiaries, so a branch may push its own fund: compare returns and charges first.",
+       "Judge a fund over a full market cycle, not one year."
+      ],
+      "terms": [
+       "SIP",
+       "NAV",
+       "expense",
+       "market cycle"
+      ],
+      "build": "Free: compare 3 open-ended funds on 3-year return, charges and manager; write why you would pick one.",
+      "learn": [
+       {
+        "title": "Mutual fund boom in Nepal: wealth tool or operator trap?",
+        "url": "https://www.sharesansar.com/newsdetail/mutual-fund-boom-in-nepal-wealth-tool-or-operator-trap-2026-12-07",
+        "kind": "blog"
+       },
+       {
+        "title": "How matured mutual funds performed in Nepal",
+        "url": "https://www.sharesansar.com/newsdetail/how-matured-mutual-funds-performed-in-nepal-a-dividend-trend-study-2026-05-20",
+        "kind": "blog"
+       },
+       {
+        "title": "Securities Board of Nepal (investor education)",
+        "url": "https://www.sebon.gov.np"
+       },
+       {
+        "title": "Videos: Mutual funds and SIPs, done right explained",
+        "url": "https://www.youtube.com/results?search_query=Mutual+funds+and+SIPs%2C+done+right+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain mutual funds and sips, done right as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "SIP",
+         "FUND",
+         "SHARES"
+        ],
+        "text": [
+         "A SIP puts about 75 to 80% of your money into shares.",
+         "A flat market therefore gives flat fund returns."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "FUND",
+         "EVIDENCE",
+         "BUY"
+        ],
+        "text": [
+         "Pick a fund on its full-cycle return and charges.",
+         "A bank branch may push its own group's fund."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "wb-11",
+      "title": "Debentures and fixed income",
+      "depth": "deep",
+      "outcome": "Use debentures for steady income and know their risks.",
+      "keyPoints": [
+       "A debenture is a loan to the issuer: you receive a fixed coupon and the face value at maturity.",
+       "Coupons are usually above fixed deposit rates.",
+       "Trading volume is low, so plan to hold to maturity.",
+       "The risk is the issuer's health: check its capital and bad-loan ratios."
+      ],
+      "terms": [
+       "debenture",
+       "coupon",
+       "maturity",
+       "credit risk"
+      ],
+      "build": "Free: pick one listed debenture and note its coupon, maturity, issuer health and what you would earn after tax.",
+      "learn": [
+       {
+        "title": "Debentures in Nepal: fixed returns in an uncertain market",
+        "url": "https://www.sharesansar.com/newsdetail/debentures-in-nepal-fixed-returns-in-an-uncertain-market-2026-06-24",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Debentures and fixed income explained",
+        "url": "https://www.youtube.com/results?search_query=Debentures+and+fixed+income+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain debentures and fixed income as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "ISSUER",
+         "PRINCIPAL",
+         "COUPON"
+        ],
+        "text": [
+         "A debenture is a loan to the issuer.",
+         "The issuer pays a fixed coupon and returns the face value at maturity."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "COUPON",
+         "LIQUIDITY"
+        ],
+        "text": [
+         "Debenture coupons usually beat fixed deposits.",
+         "Trading volume is low, so plan to hold each one to maturity."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "wb-12",
+      "title": "Concentration risk: job, land, country",
+      "depth": "deep",
+      "outcome": "Spot where all your eggs sit in one basket.",
+      "keyPoints": [
+       "Your salary, your house or land and your shares may all depend on one economy and one currency.",
+       "NEPSE rose from 2487 to 2634 between mid-October 2025 and 2026; one market can stay flat for years.",
+       "The 1964 Act Restricting Investment Abroad still limits individuals, with narrow exceptions such as funds earned abroad; from December 2025 companies may invest up to USD 20,000 abroad without NRB approval.",
+       "Spread risk with the means you have: skills paid in foreign currency, several asset types, and a strong emergency fund."
+      ],
+      "terms": [
+       "concentration risk",
+       "currency risk",
+       "outward investment",
+       "diversification"
+      ],
+      "build": "Free: draw your wealth map: what share depends on your employer, on land, on NEPSE and on NPR.",
+      "learn": [
+       {
+        "title": "Third month of FY 2083/84: a quick macro summary (NEPSE, inflation, USD rate)",
+        "url": "https://www.sharesansar.com/newsdetail/how-did-we-perform-as-a-nation-in-third-month-of-fiscal-year-208384-a-quick-macroeconomic-summary-2026-11-19",
+        "kind": "blog"
+       },
+       {
+        "title": "NRB eases outward investment (USD 20,000 for companies)",
+        "url": "https://www.mondaq.com/inward-foreign-investment/1727272/nrb-eases-equity-inflows-repatriation-and-outward-investment",
+        "kind": "blog"
+       },
+       {
+        "title": "It's time to go global (the 1964 investment-abroad ban)",
+        "url": "https://kathmandupost.com/columns/2026/01/25/it-s-time-to-go-global",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Concentration risk: job, land, country explained",
+        "url": "https://www.youtube.com/results?search_query=Concentration+risk%3A+job%2C+land%2C+country+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain concentration risk: job, land, country as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "JOB",
+         "LAND",
+         "NEPSE",
+         "NPR"
+        ],
+        "text": [
+         "Your salary, land and shares can all depend on one economy and one currency.",
+         "That stack is concentration risk."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "RUPEES",
+         "NRB RULES",
+         "ABROAD"
+        ],
+        "text": [
+         "A 1964 Act still limits investment abroad by individuals, with narrow exceptions.",
+         "Since December 2025, companies may invest up to USD 20,000 abroad without NRB approval."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Wealth Building",
+   "days": [
+    {
+     "weekday": 1,
+     "topic": {
+      "id": "wb-13",
+      "title": "The wealth equation",
+      "depth": "deep",
+      "outcome": "Model net worth from income, savings rate, return and time.",
+      "keyPoints": [
+       "Future wealth depends on income, savings rate, real return and years.",
+       "Early on, savings rate and income growth matter more than return.",
+       "Later, return and time dominate, so protect against big losses.",
+       "Model a slow, a base and a fast case; plan on the slow one."
+      ],
+      "terms": [
+       "savings rate",
+       "real return",
+       "time horizon",
+       "scenario"
+      ],
+      "build": "Free: build a 10-year net worth model in your expense tracker or a sheet with three scenarios.",
+      "learn": [
+       {
+        "title": "NRB: macroeconomic situation, three months of 2026/27",
+        "url": "https://www.nrb.org.np/red/current-macroeconomic-and-financial-situation-english-based-on-three-months-data-of-2026-27/",
+        "kind": "doc"
+       },
+       {
+        "title": "Videos: The wealth equation explained",
+        "url": "https://www.youtube.com/results?search_query=The+wealth+equation+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain the wealth equation as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "YEARS"
+        ],
+        "text": [
+         "Net worth grows from income, savings rate, real return and time.",
+         "Early on, savings rate and income growth matter most."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SAVINGS RATE",
+         "RETURN"
+        ],
+        "text": [
+         "Later, return and time dominate.",
+         "Model slow, base and fast scenarios, and plan on the slow one."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 2,
+     "topic": {
+      "id": "wb-14",
+      "title": "Protect the downside",
+      "depth": "deep",
+      "outcome": "Avoid the losses that undo years of growth.",
+      "keyPoints": [
+       "A 50% loss needs a 100% gain to recover, so avoiding ruin comes first.",
+       "Households are moving away from cooperatives and other options that lost their shine; check the regulator and the audit before you deposit.",
+       "Insurance and an emergency fund keep a shock from forcing you to sell investments.",
+       "Promised high, fixed returns with no clear source are a warning sign."
+      ],
+      "terms": [
+       "ruin",
+       "counterparty risk",
+       "emergency fund",
+       "red flag"
+      ],
+      "build": "Free: list every place your money sits and the regulator that supervises each one.",
+      "learn": [
+       {
+        "title": "Mutual fund boom in Nepal: wealth tool or operator trap?",
+        "url": "https://www.sharesansar.com/newsdetail/mutual-fund-boom-in-nepal-wealth-tool-or-operator-trap-2026-12-07",
+        "kind": "blog"
+       },
+       {
+        "title": "Securities Board of Nepal (investor education)",
+        "url": "https://www.sebon.gov.np"
+       },
+       {
+        "title": "Videos: Protect the downside explained",
+        "url": "https://www.youtube.com/results?search_query=Protect+the+downside+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain protect the downside as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "versus",
+        "labels": [
+         "50% LOSS",
+         "100% GAIN"
+        ],
+        "text": [
+         "A 50% loss needs a 100% gain to recover.",
+         "Avoiding ruin protects more wealth than chasing a high return."
+        ]
+       },
+       {
+        "scene": "gate",
+        "labels": [
+         "DEPOSIT",
+         "REGULATOR",
+         "AUDIT"
+        ],
+        "text": [
+         "Check the regulator and the latest audit before you deposit anywhere.",
+         "A promised high, fixed return with no clear source is a red flag."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 3,
+     "topic": {
+      "id": "wb-15",
+      "title": "Compounding skills",
+      "depth": "deep",
+      "outcome": "Invest in skills that raise your market value fastest.",
+      "keyPoints": [
+       "Your future earnings are your largest asset early in a career.",
+       "Pick skills the market pays for now: cloud, AI-native engineering, leadership.",
+       "Certifications open doors; shipped results and written impact stories close offers.",
+       "Spend a fixed share of time and income on learning, like any other investment."
+      ],
+      "terms": [
+       "human capital",
+       "market value",
+       "impact story",
+       "learning budget"
+      ],
+      "build": "Free: pick the one skill that would raise your pay most in 12 months and plan 3 quests for it.",
+      "learn": [
+       {
+        "title": "AI makes code cheap, and engineers more expensive",
+        "url": "https://builtin.com/articles/senior-hiring-software-engineering",
+        "kind": "blog"
+       },
+       {
+        "title": "Videos: Compounding skills explained",
+        "url": "https://www.youtube.com/results?search_query=Compounding+skills+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain compounding skills as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "growth",
+        "labels": [
+         "YEARS"
+        ],
+        "text": [
+         "Human capital is your largest asset early in a career.",
+         "Skills that the market pays for raise every future paycheck."
+        ]
+       },
+       {
+        "scene": "sequence",
+        "labels": [
+         "SKILL",
+         "PROOF",
+         "OFFER"
+        ],
+        "text": [
+         "Learn the skill, show proof with shipped results, then use the proof in your next pay talk."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "weekday": 4,
+     "topic": {
+      "id": "wb-16",
+      "title": "Capstone: your 5-year wealth plan",
+      "depth": "deep",
+      "outcome": "Write a plan you can review every quarter.",
+      "keyPoints": [
+       "Income: target pay, promotion date, foreign-currency or side income goal.",
+       "Saving: savings rate target and the 'save the raise' rule.",
+       "Investing: allocation across deposits, debentures, funds and shares, with rebalancing dates.",
+       "Protection and review: emergency fund, insurance, quarterly check of the numbers."
+      ],
+      "terms": [
+       "wealth plan",
+       "allocation",
+       "rebalancing",
+       "quarterly review"
+      ],
+      "build": "Free: write a 2-page wealth plan (numbers stay private, in your own notes, not in this app).",
+      "learn": [
+       {
+        "title": "Inland Revenue Department Nepal (verify current slabs)",
+        "url": "https://ird.gov.np"
+       },
+       {
+        "title": "Securities Board of Nepal (investor education)",
+        "url": "https://www.sebon.gov.np"
+       },
+       {
+        "title": "Videos: Capstone: your 5-year wealth plan explained",
+        "url": "https://www.youtube.com/results?search_query=Capstone%3A+your+5-year+wealth+plan+explained"
+       }
+      ],
+      "questions": [],
+      "explainPrompt": "Explain capstone: your 5-year wealth plan as you would in a design review: point first, then trade-offs.",
+      "kind": "learn",
+      "domain": "Wealth Building",
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "INCOME",
+         "SAVING",
+         "INVESTING",
+         "PROTECTION"
+        ],
+        "text": [
+         "The wealth plan has four layers.",
+         "Each layer states a number and a rule that you can check."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MEASURE",
+         "REVIEW",
+         "REBALANCE"
+        ],
+        "text": [
+         "Review the plan each quarter.",
+         "Measure the savings rate and net worth, then rebalance to your allocation."
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
